@@ -44,6 +44,7 @@ docs/
 | 排查一次操作（点击 → 后端动作） | [操作记录与后端日志](guides/operation-records.md)、[GitHub #114](https://github.com/AiKiAi-stack/Lisca/issues/114) |
 | 运行回归、浏览器或真实验收 | [测试说明](../tests/README.md) |
 | 复核长片中的字幕修订与等待 | [11-21 播放事件、同源重连与实测记录](research/2026-11-21-caption-playback-followup.md) |
+| 核对故障等待门槛撤销与本地长片现状 | [11-29 等待实测与 Issue 收口核对](research/2026-11-29-local-long-wait-observations.md)、[现行准备预算](adr/0010-sentence-caption-preparation-budgets.md) |
 | 构建和发布便携二进制 | [发布流程](guides/releasing.md) |
 | 采集真实播放器证据 | [浏览器采集指南](guides/real-browser-collector.md) |
 | 本地新闻回放 | [回放方法与证据](research/p0-local-news-2026-11-04.md) |
