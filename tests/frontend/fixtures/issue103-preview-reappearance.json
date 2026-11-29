@@ -1,0 +1,2990 @@
+{
+ "source": {
+  "recording": "zh-local-managed16.recording.json",
+  "recording_sha256": "1c35c24805202e387a8876ca36f1cf293d59c876b6b73fc891583279059a52f5",
+  "report": "zh-local-managed16.report.json",
+  "report_sha256": "a7556038908e383ad597a0082bececb1a4a2ed9c292744d07cba39c6bd14fb69",
+  "sentence_id": 51,
+  "evidence_date": "2026-11-29",
+  "events": "sentence 51 preview rev3..rev29 + subtitle rev20/rev28/rev29"
+ },
+ "layout": {
+  "playerWidth": 1216,
+  "fontSize": 30,
+  "cssMaxWidth": "24em"
+ },
+ "expected": {
+  "readPage": "你好，喝什么了？仔细询问客人点的饮料品项，从收\n钱到转身制作客人的手摇饮，",
+  "readPageLastObservedAfterMs": 919001,
+  "clearedAtObservedAfterMs": [
+   919051,
+   919101
+  ],
+  "replayWindowObservedAfterMs": [
+   919151,
+   919501
+  ],
+  "nextPage": "每个步骤都需要靠员工来完成。想维持饮料店门市正常\n运作，业者往往同时聘请兼职和正职人员",
+  "nextPageObservedAfterMs": 919551
+ },
+ "steps": [
+  {
+   "observed_after_ms": 900622,
+   "media_time": 885.929518,
+   "message": {
+    "type": "preview",
+    "beg": 898.06,
+    "end": 899.14,
+    "text": "你好，喝什么呢？",
+    "sentence_id": 51,
+    "words": [
+     [
+      898.1,
+      898.38,
+      "你好"
+     ],
+     [
+      898.46,
+      898.66,
+      "喝"
+     ],
+     [
+      898.66,
+      899.14,
+      "什么呢"
+     ]
+    ],
+    "source_text": "你好，喝什么呢？仔细询问客人点的饮料",
+    "source_start": 0,
+    "source_end": 8,
+    "commit_reason": "sentence_end",
+    "commit_id": 0,
+    "revision": 3,
+    "is_final": false,
+    "observed_after_ms": 900622
+   }
+  },
+  {
+   "observed_after_ms": 902322,
+   "media_time": 887.629532,
+   "message": {
+    "type": "preview",
+    "beg": 898.06,
+    "end": 899.14,
+    "text": "你好，喝什么了？",
+    "sentence_id": 51,
+    "words": [
+     [
+      898.1,
+      898.38,
+      "你好"
+     ],
+     [
+      898.46,
+      898.66,
+      "喝"
+     ],
+     [
+      898.66,
+      898.9,
+      "什么"
+     ],
+     [
+      898.9,
+      899.14,
+      "了"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项从收錢到轉",
+    "source_start": 0,
+    "source_end": 8,
+    "commit_reason": "sentence_end",
+    "commit_id": 0,
+    "revision": 5,
+    "is_final": false,
+    "observed_after_ms": 902322
+   }
+  },
+  {
+   "observed_after_ms": 904721,
+   "media_time": 890.028832,
+   "message": {
+    "type": "preview",
+    "beg": 899.14,
+    "end": 904.06,
+    "text": "仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇",
+    "sentence_id": 51,
+    "words": [
+     [
+      899.54,
+      899.86,
+      "仔细"
+     ],
+     [
+      899.86,
+      900.14,
+      "询问"
+     ],
+     [
+      900.14,
+      900.46,
+      "客人"
+     ],
+     [
+      900.46,
+      900.62,
+      "点"
+     ],
+     [
+      900.62,
+      900.74,
+      "的"
+     ],
+     [
+      900.74,
+      901.06,
+      "饮料"
+     ],
+     [
+      901.06,
+      901.22,
+      "品"
+     ],
+     [
+      901.22,
+      901.42,
+      "项"
+     ],
+     [
+      901.54,
+      901.74,
+      "从"
+     ],
+     [
+      901.74,
+      901.94,
+      "收"
+     ],
+     [
+      901.94,
+      902.14,
+      "钱"
+     ],
+     [
+      902.14,
+      902.3,
+      "到"
+     ],
+     [
+      902.3,
+      902.82,
+      "转身"
+     ],
+     [
+      902.82,
+      903.22,
+      "制作"
+     ],
+     [
+      903.22,
+      903.38,
+      "客"
+     ],
+     [
+      903.38,
+      903.62,
+      "人的"
+     ],
+     [
+      903.62,
+      903.82,
+      "手"
+     ],
+     [
+      903.82,
+      904.06,
+      "摇"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇飲每",
+    "source_start": 8,
+    "source_end": 34,
+    "commit_reason": "timeout",
+    "commit_id": 1,
+    "revision": 8,
+    "is_final": false,
+    "observed_after_ms": 904721
+   }
+  },
+  {
+   "observed_after_ms": 904921,
+   "media_time": 890.229534,
+   "message": {
+    "type": "preview",
+    "beg": 899.54,
+    "end": 904.06,
+    "text": "仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇",
+    "sentence_id": 51,
+    "words": [
+     [
+      899.54,
+      899.86,
+      "仔细"
+     ],
+     [
+      899.86,
+      900.14,
+      "询问"
+     ],
+     [
+      900.14,
+      900.46,
+      "客人"
+     ],
+     [
+      900.46,
+      900.62,
+      "点"
+     ],
+     [
+      900.62,
+      900.74,
+      "的"
+     ],
+     [
+      900.74,
+      901.06,
+      "饮料"
+     ],
+     [
+      901.06,
+      901.22,
+      "品"
+     ],
+     [
+      901.22,
+      901.42,
+      "项"
+     ],
+     [
+      901.54,
+      901.74,
+      "从"
+     ],
+     [
+      901.74,
+      901.94,
+      "收"
+     ],
+     [
+      901.94,
+      902.14,
+      "钱"
+     ],
+     [
+      902.14,
+      902.3,
+      "到"
+     ],
+     [
+      902.3,
+      902.82,
+      "转身"
+     ],
+     [
+      902.82,
+      903.22,
+      "制作"
+     ],
+     [
+      903.22,
+      903.38,
+      "客"
+     ],
+     [
+      903.38,
+      903.62,
+      "人的"
+     ],
+     [
+      903.62,
+      903.82,
+      "手"
+     ],
+     [
+      903.82,
+      904.06,
+      "摇"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇飲每個步驟都需",
+    "source_start": 8,
+    "source_end": 34,
+    "commit_reason": "timeout",
+    "commit_id": 1,
+    "revision": 9,
+    "is_final": false,
+    "observed_after_ms": 904921
+   }
+  },
+  {
+   "observed_after_ms": 904922,
+   "media_time": 890.229534,
+   "message": {
+    "type": "preview",
+    "beg": 904.06,
+    "end": 904.62,
+    "text": "飲每",
+    "sentence_id": 51,
+    "words": [
+     [
+      904.06,
+      904.5,
+      "飲"
+     ],
+     [
+      904.5,
+      904.62,
+      "每"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇飲每個步驟都需",
+    "source_start": 34,
+    "source_end": 36,
+    "commit_reason": "timeout",
+    "commit_id": 2,
+    "revision": 9,
+    "is_final": false,
+    "observed_after_ms": 904922
+   }
+  },
+  {
+   "observed_after_ms": 906823,
+   "media_time": 892.129542,
+   "message": {
+    "type": "preview",
+    "beg": 904.06,
+    "end": 904.74,
+    "text": "饮，每个",
+    "sentence_id": 51,
+    "words": [
+     [
+      904.06,
+      904.26,
+      "饮"
+     ],
+     [
+      904.5,
+      904.74,
+      "每个"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来來完成",
+    "source_start": 34,
+    "source_end": 38,
+    "commit_reason": "timeout",
+    "commit_id": 2,
+    "revision": 11,
+    "is_final": false,
+    "observed_after_ms": 906823
+   }
+  },
+  {
+   "observed_after_ms": 906823,
+   "media_time": 892.129542,
+   "message": {
+    "type": "preview",
+    "beg": 904.74,
+    "end": 905.94,
+    "text": "步骤都需要靠员工来",
+    "sentence_id": 51,
+    "words": [
+     [
+      904.74,
+      905.1,
+      "步骤"
+     ],
+     [
+      905.1,
+      905.46,
+      "都需要"
+     ],
+     [
+      905.46,
+      905.66,
+      "靠"
+     ],
+     [
+      905.66,
+      905.9,
+      "员工"
+     ],
+     [
+      905.9,
+      905.94,
+      "来"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来來完成",
+    "source_start": 38,
+    "source_end": 47,
+    "commit_reason": "timeout",
+    "commit_id": 3,
+    "revision": 11,
+    "is_final": false,
+    "observed_after_ms": 906823
+   }
+  },
+  {
+   "observed_after_ms": 906922,
+   "media_time": 892.229527,
+   "message": {
+    "type": "preview",
+    "beg": 905.94,
+    "end": 906.82,
+    "text": "來完成",
+    "sentence_id": 51,
+    "words": [
+     [
+      905.94,
+      906.1,
+      "來"
+     ],
+     [
+      906.1,
+      906.22,
+      "完"
+     ],
+     [
+      906.22,
+      906.82,
+      "成"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来來完成維持",
+    "source_start": 47,
+    "source_end": 50,
+    "commit_reason": "timeout",
+    "commit_id": 4,
+    "revision": 12,
+    "is_final": false,
+    "observed_after_ms": 906922
+   }
+  },
+  {
+   "observed_after_ms": 907921,
+   "media_time": 893.229542,
+   "message": {
+    "type": "preview",
+    "beg": 904.74,
+    "end": 906.1,
+    "text": "步骤都需要靠员工来",
+    "sentence_id": 51,
+    "words": [
+     [
+      904.74,
+      905.1,
+      "步骤"
+     ],
+     [
+      905.1,
+      905.46,
+      "都需要"
+     ],
+     [
+      905.46,
+      905.66,
+      "靠"
+     ],
+     [
+      905.66,
+      905.94,
+      "员工"
+     ],
+     [
+      905.94,
+      906.1,
+      "来"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市",
+    "source_start": 38,
+    "source_end": 47,
+    "commit_reason": "timeout",
+    "commit_id": 3,
+    "revision": 13,
+    "is_final": false,
+    "observed_after_ms": 907921
+   }
+  },
+  {
+   "observed_after_ms": 908622,
+   "media_time": 893.929522,
+   "message": {
+    "type": "preview",
+    "beg": 906.1,
+    "end": 906.54,
+    "text": "完成",
+    "sentence_id": 51,
+    "words": [
+     [
+      906.1,
+      906.54,
+      "完成"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常運",
+    "source_start": 47,
+    "source_end": 49,
+    "commit_reason": "timeout",
+    "commit_id": 4,
+    "revision": 14,
+    "is_final": false,
+    "observed_after_ms": 908622
+   }
+  },
+  {
+   "observed_after_ms": 908622,
+   "media_time": 893.929522,
+   "message": {
+    "type": "preview",
+    "beg": 906.54,
+    "end": 908.42,
+    "text": "。想维持饮料店门市",
+    "sentence_id": 51,
+    "words": [
+     [
+      906.86,
+      907.1,
+      "想"
+     ],
+     [
+      907.1,
+      907.5,
+      "维持"
+     ],
+     [
+      907.5,
+      907.82,
+      "饮料"
+     ],
+     [
+      907.82,
+      907.98,
+      "店"
+     ],
+     [
+      907.98,
+      908.1,
+      "门"
+     ],
+     [
+      908.1,
+      908.42,
+      "市"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常運",
+    "source_start": 49,
+    "source_end": 58,
+    "commit_reason": "timeout",
+    "commit_id": 5,
+    "revision": 14,
+    "is_final": false,
+    "observed_after_ms": 908622
+   }
+  },
+  {
+   "observed_after_ms": 909222,
+   "media_time": 894.529437,
+   "message": {
+    "type": "preview",
+    "beg": 906.86,
+    "end": 908.42,
+    "text": "。想维持饮料店门市",
+    "sentence_id": 51,
+    "words": [
+     [
+      906.86,
+      907.1,
+      "想"
+     ],
+     [
+      907.1,
+      907.5,
+      "维持"
+     ],
+     [
+      907.5,
+      907.82,
+      "饮料"
+     ],
+     [
+      907.82,
+      907.98,
+      "店"
+     ],
+     [
+      907.98,
+      908.1,
+      "门"
+     ],
+     [
+      908.1,
+      908.42,
+      "市"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常運作业",
+    "source_start": 49,
+    "source_end": 58,
+    "commit_reason": "timeout",
+    "commit_id": 5,
+    "revision": 15,
+    "is_final": false,
+    "observed_after_ms": 909222
+   }
+  },
+  {
+   "observed_after_ms": 909222,
+   "media_time": 894.529437,
+   "message": {
+    "type": "preview",
+    "beg": 908.42,
+    "end": 908.98,
+    "text": "正常運",
+    "sentence_id": 51,
+    "words": [
+     [
+      908.42,
+      908.58,
+      "正"
+     ],
+     [
+      908.58,
+      908.86,
+      "常"
+     ],
+     [
+      908.86,
+      908.98,
+      "運"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常運作业",
+    "source_start": 58,
+    "source_end": 61,
+    "commit_reason": "timeout",
+    "commit_id": 6,
+    "revision": 15,
+    "is_final": false,
+    "observed_after_ms": 909222
+   }
+  },
+  {
+   "observed_after_ms": 910422,
+   "media_time": 895.729525,
+   "message": {
+    "type": "preview",
+    "beg": 908.42,
+    "end": 909.26,
+    "text": "正常运作",
+    "sentence_id": 51,
+    "words": [
+     [
+      908.42,
+      908.86,
+      "正常"
+     ],
+     [
+      908.86,
+      909.26,
+      "运作"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时請",
+    "source_start": 58,
+    "source_end": 62,
+    "commit_reason": "timeout",
+    "commit_id": 6,
+    "revision": 17,
+    "is_final": false,
+    "observed_after_ms": 910422
+   }
+  },
+  {
+   "observed_after_ms": 910422,
+   "media_time": 895.729525,
+   "message": {
+    "type": "preview",
+    "beg": 909.26,
+    "end": 910.78,
+    "text": "，业者往往同时",
+    "sentence_id": 51,
+    "words": [
+     [
+      909.5,
+      909.62,
+      "业"
+     ],
+     [
+      909.62,
+      909.82,
+      "者"
+     ],
+     [
+      909.82,
+      910.18,
+      "往往"
+     ],
+     [
+      910.18,
+      910.78,
+      "同时"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时請",
+    "source_start": 62,
+    "source_end": 69,
+    "commit_reason": "timeout",
+    "commit_id": 7,
+    "revision": 17,
+    "is_final": false,
+    "observed_after_ms": 910422
+   }
+  },
+  {
+   "observed_after_ms": 911221,
+   "media_time": 896.528569,
+   "message": {
+    "type": "preview",
+    "beg": 909.5,
+    "end": 910.58,
+    "text": "，业者往往同时",
+    "sentence_id": 51,
+    "words": [
+     [
+      909.5,
+      909.62,
+      "业"
+     ],
+     [
+      909.62,
+      909.82,
+      "者"
+     ],
+     [
+      909.82,
+      910.18,
+      "往往"
+     ],
+     [
+      910.18,
+      910.58,
+      "同时"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时請請兼职和",
+    "source_start": 62,
+    "source_end": 69,
+    "commit_reason": "timeout",
+    "commit_id": 7,
+    "revision": 18,
+    "is_final": false,
+    "observed_after_ms": 911221
+   }
+  },
+  {
+   "observed_after_ms": 911222,
+   "media_time": 896.528569,
+   "message": {
+    "type": "preview",
+    "beg": 910.58,
+    "end": 910.78,
+    "text": "請",
+    "sentence_id": 51,
+    "words": [
+     [
+      910.58,
+      910.78,
+      "請"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时請請兼职和",
+    "source_start": 69,
+    "source_end": 70,
+    "commit_reason": "timeout",
+    "commit_id": 8,
+    "revision": 18,
+    "is_final": false,
+    "observed_after_ms": 911222
+   }
+  },
+  {
+   "observed_after_ms": 912801,
+   "media_time": 898.129552
+  },
+  {
+   "observed_after_ms": 912851,
+   "media_time": 898.179566
+  },
+  {
+   "observed_after_ms": 912901,
+   "media_time": 898.229523
+  },
+  {
+   "observed_after_ms": 912922,
+   "media_time": 898.229523,
+   "message": {
+    "type": "preview",
+    "beg": 910.58,
+    "end": 911.246,
+    "text": "聘请",
+    "sentence_id": 51,
+    "words": [
+     [
+      910.58,
+      911.1,
+      "聘"
+     ],
+     [
+      911.1,
+      911.246,
+      "请"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员碰上",
+    "source_start": 69,
+    "source_end": 71,
+    "commit_reason": "timeout",
+    "commit_id": 8,
+    "revision": 20,
+    "is_final": false,
+    "observed_after_ms": 912922
+   }
+  },
+  {
+   "observed_after_ms": 912922,
+   "media_time": 898.229523,
+   "message": {
+    "type": "subtitle",
+    "beg": 898.1,
+    "end": null,
+    "text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员碰上",
+    "words": [
+     [
+      898.1,
+      898.38,
+      "你好"
+     ],
+     [
+      898.46,
+      898.66,
+      "喝"
+     ],
+     [
+      898.66,
+      898.9,
+      "什么"
+     ],
+     [
+      898.9,
+      899.14,
+      "了"
+     ],
+     [
+      899.54,
+      899.86,
+      "仔细"
+     ],
+     [
+      899.86,
+      900.14,
+      "询问"
+     ],
+     [
+      900.14,
+      900.46,
+      "客人"
+     ],
+     [
+      900.46,
+      900.62,
+      "点"
+     ],
+     [
+      900.62,
+      900.74,
+      "的"
+     ],
+     [
+      900.74,
+      901.06,
+      "饮料"
+     ],
+     [
+      901.06,
+      901.22,
+      "品"
+     ],
+     [
+      901.22,
+      901.42,
+      "项"
+     ],
+     [
+      901.54,
+      901.74,
+      "从"
+     ],
+     [
+      901.74,
+      901.94,
+      "收"
+     ],
+     [
+      901.94,
+      902.14,
+      "钱"
+     ],
+     [
+      902.14,
+      902.3,
+      "到"
+     ],
+     [
+      902.3,
+      902.82,
+      "转身"
+     ],
+     [
+      902.82,
+      903.22,
+      "制作"
+     ],
+     [
+      903.22,
+      903.38,
+      "客"
+     ],
+     [
+      903.38,
+      903.62,
+      "人的"
+     ],
+     [
+      903.62,
+      903.82,
+      "手"
+     ],
+     [
+      903.82,
+      904.06,
+      "摇"
+     ],
+     [
+      904.06,
+      904.26,
+      "饮"
+     ],
+     [
+      904.5,
+      904.74,
+      "每个"
+     ],
+     [
+      904.74,
+      905.1,
+      "步骤"
+     ],
+     [
+      905.1,
+      905.46,
+      "都需要"
+     ],
+     [
+      905.46,
+      905.66,
+      "靠"
+     ],
+     [
+      905.66,
+      905.94,
+      "员工"
+     ],
+     [
+      905.94,
+      906.1,
+      "来"
+     ],
+     [
+      906.1,
+      906.54,
+      "完成"
+     ],
+     [
+      906.86,
+      907.1,
+      "想"
+     ],
+     [
+      907.1,
+      907.5,
+      "维持"
+     ],
+     [
+      907.5,
+      907.82,
+      "饮料"
+     ],
+     [
+      907.82,
+      907.98,
+      "店"
+     ],
+     [
+      907.98,
+      908.1,
+      "门"
+     ],
+     [
+      908.1,
+      908.42,
+      "市"
+     ],
+     [
+      908.42,
+      908.86,
+      "正常"
+     ],
+     [
+      908.86,
+      909.26,
+      "运作"
+     ],
+     [
+      909.5,
+      909.62,
+      "业"
+     ],
+     [
+      909.62,
+      909.82,
+      "者"
+     ],
+     [
+      909.82,
+      910.18,
+      "往往"
+     ],
+     [
+      910.18,
+      910.58,
+      "同时"
+     ],
+     [
+      910.58,
+      911.1,
+      "聘"
+     ],
+     [
+      911.1,
+      911.246,
+      "请"
+     ],
+     [
+      911.246,
+      911.393,
+      "兼"
+     ],
+     [
+      911.393,
+      911.54,
+      "职"
+     ],
+     [
+      911.54,
+      911.78,
+      "和"
+     ],
+     [
+      911.78,
+      912.02,
+      "正"
+     ],
+     [
+      912.02,
+      912.22,
+      "职"
+     ],
+     [
+      912.22,
+      912.94,
+      "人员"
+     ],
+     [
+      912.94,
+      913.1,
+      "碰"
+     ],
+     [
+      913.1,
+      913.22,
+      "上"
+     ]
+    ],
+    "is_final": false,
+    "sentence_id": 51,
+    "revision": 20,
+    "observed_after_ms": 912922
+   }
+  },
+  {
+   "observed_after_ms": 912923,
+   "media_time": 898.229523,
+   "message": {
+    "type": "preview",
+    "beg": 911.246,
+    "end": 912.94,
+    "text": "兼职和正职人员",
+    "sentence_id": 51,
+    "words": [
+     [
+      911.246,
+      911.393,
+      "兼"
+     ],
+     [
+      911.393,
+      911.54,
+      "职"
+     ],
+     [
+      911.54,
+      911.78,
+      "和"
+     ],
+     [
+      911.78,
+      912.02,
+      "正"
+     ],
+     [
+      912.02,
+      912.22,
+      "职"
+     ],
+     [
+      912.22,
+      912.94,
+      "人员"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员碰上",
+    "source_start": 71,
+    "source_end": 78,
+    "commit_reason": "timeout",
+    "commit_id": 9,
+    "revision": 20,
+    "is_final": false,
+    "observed_after_ms": 912923
+   }
+  },
+  {
+   "observed_after_ms": 912951,
+   "media_time": 898.279546
+  },
+  {
+   "observed_after_ms": 913001,
+   "media_time": 898.329547
+  },
+  {
+   "observed_after_ms": 913051,
+   "media_time": 898.37954
+  },
+  {
+   "observed_after_ms": 913101,
+   "media_time": 898.429515
+  },
+  {
+   "observed_after_ms": 913151,
+   "media_time": 898.479536
+  },
+  {
+   "observed_after_ms": 913201,
+   "media_time": 898.529009
+  },
+  {
+   "observed_after_ms": 913251,
+   "media_time": 898.579537
+  },
+  {
+   "observed_after_ms": 913301,
+   "media_time": 898.62951
+  },
+  {
+   "observed_after_ms": 913351,
+   "media_time": 898.679469
+  },
+  {
+   "observed_after_ms": 913401,
+   "media_time": 898.729542
+  },
+  {
+   "observed_after_ms": 913451,
+   "media_time": 898.779553
+  },
+  {
+   "observed_after_ms": 913501,
+   "media_time": 898.829498
+  },
+  {
+   "observed_after_ms": 913551,
+   "media_time": 898.879549
+  },
+  {
+   "observed_after_ms": 913601,
+   "media_time": 898.929528
+  },
+  {
+   "observed_after_ms": 913651,
+   "media_time": 898.97954
+  },
+  {
+   "observed_after_ms": 913701,
+   "media_time": 899.028956
+  },
+  {
+   "observed_after_ms": 913723,
+   "media_time": 899.028956,
+   "message": {
+    "type": "preview",
+    "beg": 912.94,
+    "end": 913.3,
+    "text": "碰上",
+    "sentence_id": 51,
+    "words": [
+     [
+      912.94,
+      913.1,
+      "碰"
+     ],
+     [
+      913.1,
+      913.3,
+      "上"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员碰上明年最低工",
+    "source_start": 78,
+    "source_end": 80,
+    "commit_reason": "timeout",
+    "commit_id": 10,
+    "revision": 21,
+    "is_final": false,
+    "observed_after_ms": 913723
+   }
+  },
+  {
+   "observed_after_ms": 913751,
+   "media_time": 899.079527
+  },
+  {
+   "observed_after_ms": 913801,
+   "media_time": 899.12955
+  },
+  {
+   "observed_after_ms": 913851,
+   "media_time": 899.179542
+  },
+  {
+   "observed_after_ms": 913901,
+   "media_time": 899.229562
+  },
+  {
+   "observed_after_ms": 913951,
+   "media_time": 899.279538
+  },
+  {
+   "observed_after_ms": 914001,
+   "media_time": 899.329536
+  },
+  {
+   "observed_after_ms": 914051,
+   "media_time": 899.379538
+  },
+  {
+   "observed_after_ms": 914101,
+   "media_time": 899.429537
+  },
+  {
+   "observed_after_ms": 914151,
+   "media_time": 899.479533
+  },
+  {
+   "observed_after_ms": 914201,
+   "media_time": 899.528567
+  },
+  {
+   "observed_after_ms": 914251,
+   "media_time": 899.579546
+  },
+  {
+   "observed_after_ms": 914301,
+   "media_time": 899.629533
+  },
+  {
+   "observed_after_ms": 914351,
+   "media_time": 899.679558
+  },
+  {
+   "observed_after_ms": 914401,
+   "media_time": 899.729519
+  },
+  {
+   "observed_after_ms": 914451,
+   "media_time": 899.779533
+  },
+  {
+   "observed_after_ms": 914501,
+   "media_time": 899.829532
+  },
+  {
+   "observed_after_ms": 914551,
+   "media_time": 899.879542
+  },
+  {
+   "observed_after_ms": 914601,
+   "media_time": 899.929578
+  },
+  {
+   "observed_after_ms": 914651,
+   "media_time": 899.979488
+  },
+  {
+   "observed_after_ms": 914701,
+   "media_time": 900.027463
+  },
+  {
+   "observed_after_ms": 914722,
+   "media_time": 900.027463,
+   "message": {
+    "type": "preview",
+    "beg": 911.246,
+    "end": 912.66,
+    "text": "兼职和正职人员",
+    "sentence_id": 51,
+    "words": [
+     [
+      911.246,
+      911.393,
+      "兼"
+     ],
+     [
+      911.393,
+      911.54,
+      "职"
+     ],
+     [
+      911.54,
+      911.78,
+      "和"
+     ],
+     [
+      911.78,
+      912.02,
+      "正"
+     ],
+     [
+      912.02,
+      912.22,
+      "职"
+     ],
+     [
+      912.22,
+      912.66,
+      "人员"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要",
+    "source_start": 71,
+    "source_end": 78,
+    "commit_reason": "timeout",
+    "commit_id": 9,
+    "revision": 22,
+    "is_final": false,
+    "observed_after_ms": 914722
+   }
+  },
+  {
+   "observed_after_ms": 914751,
+   "media_time": 900.079539
+  },
+  {
+   "observed_after_ms": 914801,
+   "media_time": 900.129542
+  },
+  {
+   "observed_after_ms": 914851,
+   "media_time": 900.179537
+  },
+  {
+   "observed_after_ms": 914901,
+   "media_time": 900.229529
+  },
+  {
+   "observed_after_ms": 914951,
+   "media_time": 900.279519
+  },
+  {
+   "observed_after_ms": 915001,
+   "media_time": 900.329536
+  },
+  {
+   "observed_after_ms": 915051,
+   "media_time": 900.379546
+  },
+  {
+   "observed_after_ms": 915101,
+   "media_time": 900.429499
+  },
+  {
+   "observed_after_ms": 915121,
+   "media_time": 900.429499,
+   "message": {
+    "type": "preview",
+    "beg": 912.94,
+    "end": 913.3,
+    "text": "。碰上",
+    "sentence_id": 51,
+    "words": [
+     [
+      912.94,
+      913.1,
+      "碰"
+     ],
+     [
+      913.1,
+      913.3,
+      "上"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要漲，也加",
+    "source_start": 78,
+    "source_end": 81,
+    "commit_reason": "timeout",
+    "commit_id": 10,
+    "revision": 23,
+    "is_final": false,
+    "observed_after_ms": 915121
+   }
+  },
+  {
+   "observed_after_ms": 915122,
+   "media_time": 900.429499,
+   "message": {
+    "type": "preview",
+    "beg": 913.3,
+    "end": 914.7,
+    "text": "明年最低工资又要",
+    "sentence_id": 51,
+    "words": [
+     [
+      913.3,
+      913.62,
+      "明年"
+     ],
+     [
+      913.62,
+      913.94,
+      "最低"
+     ],
+     [
+      913.94,
+      914.3,
+      "工资"
+     ],
+     [
+      914.3,
+      914.7,
+      "又要"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要漲，也加",
+    "source_start": 81,
+    "source_end": 89,
+    "commit_reason": "timeout",
+    "commit_id": 11,
+    "revision": 23,
+    "is_final": false,
+    "observed_after_ms": 915122
+   }
+  },
+  {
+   "observed_after_ms": 915151,
+   "media_time": 900.479542
+  },
+  {
+   "observed_after_ms": 915201,
+   "media_time": 900.529601
+  },
+  {
+   "observed_after_ms": 915251,
+   "media_time": 900.579531
+  },
+  {
+   "observed_after_ms": 915301,
+   "media_time": 900.629528
+  },
+  {
+   "observed_after_ms": 915351,
+   "media_time": 900.67953
+  },
+  {
+   "observed_after_ms": 915401,
+   "media_time": 900.729533
+  },
+  {
+   "observed_after_ms": 915451,
+   "media_time": 900.779539
+  },
+  {
+   "observed_after_ms": 915501,
+   "media_time": 900.829543
+  },
+  {
+   "observed_after_ms": 915551,
+   "media_time": 900.879544
+  },
+  {
+   "observed_after_ms": 915601,
+   "media_time": 900.929534
+  },
+  {
+   "observed_after_ms": 915651,
+   "media_time": 900.979545
+  },
+  {
+   "observed_after_ms": 915701,
+   "media_time": 901.029545
+  },
+  {
+   "observed_after_ms": 915751,
+   "media_time": 901.079524
+  },
+  {
+   "observed_after_ms": 915801,
+   "media_time": 901.129544
+  },
+  {
+   "observed_after_ms": 915851,
+   "media_time": 901.179536
+  },
+  {
+   "observed_after_ms": 915901,
+   "media_time": 901.229523
+  },
+  {
+   "observed_after_ms": 915923,
+   "media_time": 901.229523,
+   "message": {
+    "type": "preview",
+    "beg": 914.7,
+    "end": 915.42,
+    "text": "漲，也加",
+    "sentence_id": 51,
+    "words": [
+     [
+      914.7,
+      914.9,
+      "漲"
+     ],
+     [
+      915.1,
+      915.3,
+      "也"
+     ],
+     [
+      915.3,
+      915.42,
+      "加"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要漲，也加深業者人",
+    "source_start": 89,
+    "source_end": 93,
+    "commit_reason": "timeout",
+    "commit_id": 12,
+    "revision": 24,
+    "is_final": false,
+    "observed_after_ms": 915923
+   }
+  },
+  {
+   "observed_after_ms": 915951,
+   "media_time": 901.279552
+  },
+  {
+   "observed_after_ms": 916001,
+   "media_time": 901.329536
+  },
+  {
+   "observed_after_ms": 916051,
+   "media_time": 901.379537
+  },
+  {
+   "observed_after_ms": 916101,
+   "media_time": 901.429535
+  },
+  {
+   "observed_after_ms": 916151,
+   "media_time": 901.479534
+  },
+  {
+   "observed_after_ms": 916201,
+   "media_time": 901.5295
+  },
+  {
+   "observed_after_ms": 916251,
+   "media_time": 901.57954
+  },
+  {
+   "observed_after_ms": 916301,
+   "media_time": 901.629528
+  },
+  {
+   "observed_after_ms": 916351,
+   "media_time": 901.679544
+  },
+  {
+   "observed_after_ms": 916401,
+   "media_time": 901.72952
+  },
+  {
+   "observed_after_ms": 916451,
+   "media_time": 901.779528
+  },
+  {
+   "observed_after_ms": 916501,
+   "media_time": 901.829538
+  },
+  {
+   "observed_after_ms": 916551,
+   "media_time": 901.879539
+  },
+  {
+   "observed_after_ms": 916601,
+   "media_time": 901.929546
+  },
+  {
+   "observed_after_ms": 916651,
+   "media_time": 901.979539
+  },
+  {
+   "observed_after_ms": 916701,
+   "media_time": 902.029528
+  },
+  {
+   "observed_after_ms": 916751,
+   "media_time": 902.079535
+  },
+  {
+   "observed_after_ms": 916801,
+   "media_time": 902.129576
+  },
+  {
+   "observed_after_ms": 916851,
+   "media_time": 902.179549
+  },
+  {
+   "observed_after_ms": 916901,
+   "media_time": 902.229556
+  },
+  {
+   "observed_after_ms": 916951,
+   "media_time": 902.279518
+  },
+  {
+   "observed_after_ms": 917001,
+   "media_time": 902.329549
+  },
+  {
+   "observed_after_ms": 917051,
+   "media_time": 902.37953
+  },
+  {
+   "observed_after_ms": 917101,
+   "media_time": 902.429543
+  },
+  {
+   "observed_after_ms": 917151,
+   "media_time": 902.479539
+  },
+  {
+   "observed_after_ms": 917201,
+   "media_time": 902.529554
+  },
+  {
+   "observed_after_ms": 917222,
+   "media_time": 902.529554,
+   "message": {
+    "type": "preview",
+    "beg": 914.7,
+    "end": 915.62,
+    "text": "涨，也加深",
+    "sentence_id": 51,
+    "words": [
+     [
+      914.7,
+      914.9,
+      "涨"
+     ],
+     [
+      915.1,
+      915.3,
+      "也"
+     ],
+     [
+      915.3,
+      915.62,
+      "加深"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本壓力。成",
+    "source_start": 89,
+    "source_end": 94,
+    "commit_reason": "timeout",
+    "commit_id": 12,
+    "revision": 26,
+    "is_final": false,
+    "observed_after_ms": 917222
+   }
+  },
+  {
+   "observed_after_ms": 917223,
+   "media_time": 902.529554,
+   "message": {
+    "type": "preview",
+    "beg": 915.62,
+    "end": 916.86,
+    "text": "业者人事成本",
+    "sentence_id": 51,
+    "words": [
+     [
+      915.62,
+      915.78,
+      "业"
+     ],
+     [
+      915.78,
+      916.02,
+      "者"
+     ],
+     [
+      916.02,
+      916.5,
+      "人事"
+     ],
+     [
+      916.5,
+      916.86,
+      "成本"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本壓力。成",
+    "source_start": 94,
+    "source_end": 100,
+    "commit_reason": "timeout",
+    "commit_id": 13,
+    "revision": 26,
+    "is_final": false,
+    "observed_after_ms": 917223
+   }
+  },
+  {
+   "observed_after_ms": 917251,
+   "media_time": 902.579535
+  },
+  {
+   "observed_after_ms": 917301,
+   "media_time": 902.629499
+  },
+  {
+   "observed_after_ms": 917351,
+   "media_time": 902.679542
+  },
+  {
+   "observed_after_ms": 917401,
+   "media_time": 902.729539
+  },
+  {
+   "observed_after_ms": 917451,
+   "media_time": 902.779544
+  },
+  {
+   "observed_after_ms": 917501,
+   "media_time": 902.829525
+  },
+  {
+   "observed_after_ms": 917551,
+   "media_time": 902.879541
+  },
+  {
+   "observed_after_ms": 917601,
+   "media_time": 902.929544
+  },
+  {
+   "observed_after_ms": 917622,
+   "media_time": 902.929544,
+   "message": {
+    "type": "preview",
+    "beg": 914.7,
+    "end": 915.66,
+    "text": "涨，也加深",
+    "sentence_id": 51,
+    "words": [
+     [
+      914.7,
+      914.9,
+      "涨"
+     ],
+     [
+      915.1,
+      915.3,
+      "也"
+     ],
+     [
+      915.3,
+      915.66,
+      "加深"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本壓力。成本上升",
+    "source_start": 89,
+    "source_end": 94,
+    "commit_reason": "timeout",
+    "commit_id": 12,
+    "revision": 27,
+    "is_final": false,
+    "observed_after_ms": 917622
+   }
+  },
+  {
+   "observed_after_ms": 917622,
+   "media_time": 902.929544,
+   "message": {
+    "type": "preview",
+    "beg": 915.66,
+    "end": 916.82,
+    "text": "业者人事成本",
+    "sentence_id": 51,
+    "words": [
+     [
+      915.66,
+      915.78,
+      "业"
+     ],
+     [
+      915.78,
+      916.02,
+      "者"
+     ],
+     [
+      916.02,
+      916.5,
+      "人事"
+     ],
+     [
+      916.5,
+      916.82,
+      "成本"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本壓力。成本上升",
+    "source_start": 94,
+    "source_end": 100,
+    "commit_reason": "timeout",
+    "commit_id": 13,
+    "revision": 27,
+    "is_final": false,
+    "observed_after_ms": 917622
+   }
+  },
+  {
+   "observed_after_ms": 917623,
+   "media_time": 902.929544,
+   "message": {
+    "type": "preview",
+    "beg": 916.82,
+    "end": 917.14,
+    "text": "壓力。",
+    "sentence_id": 51,
+    "words": [
+     [
+      916.82,
+      916.94,
+      "壓"
+     ],
+     [
+      916.94,
+      917.14,
+      "力"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本壓力。成本上升",
+    "source_start": 100,
+    "source_end": 103,
+    "commit_reason": "sentence_end",
+    "commit_id": 14,
+    "revision": 27,
+    "is_final": false,
+    "observed_after_ms": 917623
+   }
+  },
+  {
+   "observed_after_ms": 917624,
+   "media_time": 902.929544,
+   "message": {
+    "type": "preview",
+    "beg": 917.14,
+    "end": 917.5,
+    "text": "成",
+    "sentence_id": 51,
+    "words": [
+     [
+      917.38,
+      917.5,
+      "成"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本壓力。成本上升",
+    "source_start": 103,
+    "source_end": 104,
+    "commit_reason": "timeout",
+    "commit_id": 15,
+    "revision": 27,
+    "is_final": false,
+    "observed_after_ms": 917624
+   }
+  },
+  {
+   "observed_after_ms": 917651,
+   "media_time": 902.979533
+  },
+  {
+   "observed_after_ms": 917701,
+   "media_time": 903.029538
+  },
+  {
+   "observed_after_ms": 917751,
+   "media_time": 903.07952
+  },
+  {
+   "observed_after_ms": 917801,
+   "media_time": 903.129523
+  },
+  {
+   "observed_after_ms": 917851,
+   "media_time": 903.179531
+  },
+  {
+   "observed_after_ms": 917901,
+   "media_time": 903.229516
+  },
+  {
+   "observed_after_ms": 917951,
+   "media_time": 903.279533
+  },
+  {
+   "observed_after_ms": 918001,
+   "media_time": 903.329545
+  },
+  {
+   "observed_after_ms": 918051,
+   "media_time": 903.379579
+  },
+  {
+   "observed_after_ms": 918101,
+   "media_time": 903.42953
+  },
+  {
+   "observed_after_ms": 918151,
+   "media_time": 903.479524
+  },
+  {
+   "observed_after_ms": 918201,
+   "media_time": 903.529517
+  },
+  {
+   "observed_after_ms": 918251,
+   "media_time": 903.57954
+  },
+  {
+   "observed_after_ms": 918301,
+   "media_time": 903.629539
+  },
+  {
+   "observed_after_ms": 918351,
+   "media_time": 903.679551
+  },
+  {
+   "observed_after_ms": 918401,
+   "media_time": 903.729568
+  },
+  {
+   "observed_after_ms": 918451,
+   "media_time": 903.779534
+  },
+  {
+   "observed_after_ms": 918501,
+   "media_time": 903.829532
+  },
+  {
+   "observed_after_ms": 918551,
+   "media_time": 903.879509
+  },
+  {
+   "observed_after_ms": 918601,
+   "media_time": 903.929514
+  },
+  {
+   "observed_after_ms": 918651,
+   "media_time": 903.979553
+  },
+  {
+   "observed_after_ms": 918701,
+   "media_time": 904.029535
+  },
+  {
+   "observed_after_ms": 918751,
+   "media_time": 904.079519
+  },
+  {
+   "observed_after_ms": 918801,
+   "media_time": 904.129538
+  },
+  {
+   "observed_after_ms": 918822,
+   "media_time": 904.129538,
+   "message": {
+    "type": "subtitle",
+    "beg": 898.1,
+    "end": null,
+    "text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本压力。成本上升是一定的",
+    "words": [
+     [
+      898.1,
+      898.38,
+      "你好"
+     ],
+     [
+      898.46,
+      898.66,
+      "喝"
+     ],
+     [
+      898.66,
+      898.9,
+      "什么"
+     ],
+     [
+      898.9,
+      899.14,
+      "了"
+     ],
+     [
+      899.54,
+      899.86,
+      "仔细"
+     ],
+     [
+      899.86,
+      900.14,
+      "询问"
+     ],
+     [
+      900.14,
+      900.46,
+      "客人"
+     ],
+     [
+      900.46,
+      900.62,
+      "点"
+     ],
+     [
+      900.62,
+      900.74,
+      "的"
+     ],
+     [
+      900.74,
+      901.06,
+      "饮料"
+     ],
+     [
+      901.06,
+      901.22,
+      "品"
+     ],
+     [
+      901.22,
+      901.42,
+      "项"
+     ],
+     [
+      901.54,
+      901.74,
+      "从"
+     ],
+     [
+      901.74,
+      901.94,
+      "收"
+     ],
+     [
+      901.94,
+      902.14,
+      "钱"
+     ],
+     [
+      902.14,
+      902.3,
+      "到"
+     ],
+     [
+      902.3,
+      902.82,
+      "转身"
+     ],
+     [
+      902.82,
+      903.22,
+      "制作"
+     ],
+     [
+      903.22,
+      903.38,
+      "客"
+     ],
+     [
+      903.38,
+      903.62,
+      "人的"
+     ],
+     [
+      903.62,
+      903.82,
+      "手"
+     ],
+     [
+      903.82,
+      904.06,
+      "摇"
+     ],
+     [
+      904.06,
+      904.26,
+      "饮"
+     ],
+     [
+      904.5,
+      904.74,
+      "每个"
+     ],
+     [
+      904.74,
+      905.1,
+      "步骤"
+     ],
+     [
+      905.1,
+      905.46,
+      "都需要"
+     ],
+     [
+      905.46,
+      905.66,
+      "靠"
+     ],
+     [
+      905.66,
+      905.94,
+      "员工"
+     ],
+     [
+      905.94,
+      906.1,
+      "来"
+     ],
+     [
+      906.1,
+      906.54,
+      "完成"
+     ],
+     [
+      906.86,
+      907.1,
+      "想"
+     ],
+     [
+      907.1,
+      907.5,
+      "维持"
+     ],
+     [
+      907.5,
+      907.82,
+      "饮料"
+     ],
+     [
+      907.82,
+      907.98,
+      "店"
+     ],
+     [
+      907.98,
+      908.1,
+      "门"
+     ],
+     [
+      908.1,
+      908.42,
+      "市"
+     ],
+     [
+      908.42,
+      908.86,
+      "正常"
+     ],
+     [
+      908.86,
+      909.26,
+      "运作"
+     ],
+     [
+      909.5,
+      909.62,
+      "业"
+     ],
+     [
+      909.62,
+      909.82,
+      "者"
+     ],
+     [
+      909.82,
+      910.18,
+      "往往"
+     ],
+     [
+      910.18,
+      910.58,
+      "同时"
+     ],
+     [
+      910.58,
+      911.1,
+      "聘"
+     ],
+     [
+      911.1,
+      911.246,
+      "请"
+     ],
+     [
+      911.246,
+      911.393,
+      "兼"
+     ],
+     [
+      911.393,
+      911.54,
+      "职"
+     ],
+     [
+      911.54,
+      911.78,
+      "和"
+     ],
+     [
+      911.78,
+      912.02,
+      "正"
+     ],
+     [
+      912.02,
+      912.22,
+      "职"
+     ],
+     [
+      912.22,
+      912.66,
+      "人员"
+     ],
+     [
+      912.94,
+      913.1,
+      "碰"
+     ],
+     [
+      913.1,
+      913.3,
+      "上"
+     ],
+     [
+      913.3,
+      913.62,
+      "明年"
+     ],
+     [
+      913.62,
+      913.94,
+      "最低"
+     ],
+     [
+      913.94,
+      914.3,
+      "工资"
+     ],
+     [
+      914.3,
+      914.7,
+      "又要"
+     ],
+     [
+      914.7,
+      914.9,
+      "涨"
+     ],
+     [
+      915.1,
+      915.3,
+      "也"
+     ],
+     [
+      915.3,
+      915.66,
+      "加深"
+     ],
+     [
+      915.66,
+      915.78,
+      "业"
+     ],
+     [
+      915.78,
+      916.02,
+      "者"
+     ],
+     [
+      916.02,
+      916.5,
+      "人事"
+     ],
+     [
+      916.5,
+      916.82,
+      "成本"
+     ],
+     [
+      916.82,
+      917.14,
+      "压力"
+     ],
+     [
+      917.38,
+      917.78,
+      "成本"
+     ],
+     [
+      917.78,
+      918.26,
+      "上升"
+     ],
+     [
+      918.26,
+      918.54,
+      "是"
+     ],
+     [
+      918.54,
+      918.98,
+      "一定的"
+     ]
+    ],
+    "is_final": false,
+    "sentence_id": 51,
+    "revision": 28,
+    "observed_after_ms": 918822
+   }
+  },
+  {
+   "observed_after_ms": 918851,
+   "media_time": 904.179537
+  },
+  {
+   "observed_after_ms": 918901,
+   "media_time": 904.229534
+  },
+  {
+   "observed_after_ms": 918951,
+   "media_time": 904.279539
+  },
+  {
+   "observed_after_ms": 919001,
+   "media_time": 904.329561
+  },
+  {
+   "observed_after_ms": 919051,
+   "media_time": 904.379542
+  },
+  {
+   "observed_after_ms": 919101,
+   "media_time": 904.429581
+  },
+  {
+   "observed_after_ms": 919125,
+   "media_time": 904.429581,
+   "message": {
+    "type": "preview",
+    "beg": 916.82,
+    "end": 917.14,
+    "text": "压力。",
+    "sentence_id": 51,
+    "words": [
+     [
+      916.82,
+      917.14,
+      "压力"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本压力。成本上升是一定的嘛基本",
+    "source_start": 100,
+    "source_end": 103,
+    "commit_reason": "sentence_end",
+    "commit_id": 14,
+    "revision": 29,
+    "is_final": false,
+    "observed_after_ms": 919125
+   }
+  },
+  {
+   "observed_after_ms": 919129,
+   "media_time": 904.479543,
+   "message": {
+    "type": "preview",
+    "beg": 917.38,
+    "end": 917.78,
+    "text": "成本",
+    "sentence_id": 51,
+    "words": [
+     [
+      917.38,
+      917.78,
+      "成本"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本压力。成本上升是一定的嘛基本",
+    "source_start": 103,
+    "source_end": 105,
+    "commit_reason": "timeout",
+    "commit_id": 15,
+    "revision": 29,
+    "is_final": false,
+    "observed_after_ms": 919129
+   }
+  },
+  {
+   "observed_after_ms": 919129,
+   "media_time": 904.479543,
+   "message": {
+    "type": "subtitle",
+    "beg": 898.1,
+    "end": null,
+    "text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本压力。成本上升是一定的嘛基本",
+    "words": [
+     [
+      898.1,
+      898.38,
+      "你好"
+     ],
+     [
+      898.46,
+      898.66,
+      "喝"
+     ],
+     [
+      898.66,
+      898.9,
+      "什么"
+     ],
+     [
+      898.9,
+      899.14,
+      "了"
+     ],
+     [
+      899.54,
+      899.86,
+      "仔细"
+     ],
+     [
+      899.86,
+      900.14,
+      "询问"
+     ],
+     [
+      900.14,
+      900.46,
+      "客人"
+     ],
+     [
+      900.46,
+      900.62,
+      "点"
+     ],
+     [
+      900.62,
+      900.74,
+      "的"
+     ],
+     [
+      900.74,
+      901.06,
+      "饮料"
+     ],
+     [
+      901.06,
+      901.22,
+      "品"
+     ],
+     [
+      901.22,
+      901.42,
+      "项"
+     ],
+     [
+      901.54,
+      901.74,
+      "从"
+     ],
+     [
+      901.74,
+      901.94,
+      "收"
+     ],
+     [
+      901.94,
+      902.14,
+      "钱"
+     ],
+     [
+      902.14,
+      902.3,
+      "到"
+     ],
+     [
+      902.3,
+      902.82,
+      "转身"
+     ],
+     [
+      902.82,
+      903.22,
+      "制作"
+     ],
+     [
+      903.22,
+      903.38,
+      "客"
+     ],
+     [
+      903.38,
+      903.62,
+      "人的"
+     ],
+     [
+      903.62,
+      903.82,
+      "手"
+     ],
+     [
+      903.82,
+      904.06,
+      "摇"
+     ],
+     [
+      904.06,
+      904.26,
+      "饮"
+     ],
+     [
+      904.5,
+      904.74,
+      "每个"
+     ],
+     [
+      904.74,
+      905.1,
+      "步骤"
+     ],
+     [
+      905.1,
+      905.46,
+      "都需要"
+     ],
+     [
+      905.46,
+      905.66,
+      "靠"
+     ],
+     [
+      905.66,
+      905.94,
+      "员工"
+     ],
+     [
+      905.94,
+      906.1,
+      "来"
+     ],
+     [
+      906.1,
+      906.54,
+      "完成"
+     ],
+     [
+      906.86,
+      907.1,
+      "想"
+     ],
+     [
+      907.1,
+      907.5,
+      "维持"
+     ],
+     [
+      907.5,
+      907.82,
+      "饮料"
+     ],
+     [
+      907.82,
+      907.98,
+      "店"
+     ],
+     [
+      907.98,
+      908.1,
+      "门"
+     ],
+     [
+      908.1,
+      908.42,
+      "市"
+     ],
+     [
+      908.42,
+      908.86,
+      "正常"
+     ],
+     [
+      908.86,
+      909.26,
+      "运作"
+     ],
+     [
+      909.5,
+      909.62,
+      "业"
+     ],
+     [
+      909.62,
+      909.82,
+      "者"
+     ],
+     [
+      909.82,
+      910.18,
+      "往往"
+     ],
+     [
+      910.18,
+      910.58,
+      "同时"
+     ],
+     [
+      910.58,
+      911.1,
+      "聘"
+     ],
+     [
+      911.1,
+      911.246,
+      "请"
+     ],
+     [
+      911.246,
+      911.393,
+      "兼"
+     ],
+     [
+      911.393,
+      911.54,
+      "职"
+     ],
+     [
+      911.54,
+      911.78,
+      "和"
+     ],
+     [
+      911.78,
+      912.02,
+      "正"
+     ],
+     [
+      912.02,
+      912.22,
+      "职"
+     ],
+     [
+      912.22,
+      912.66,
+      "人员"
+     ],
+     [
+      912.94,
+      913.1,
+      "碰"
+     ],
+     [
+      913.1,
+      913.3,
+      "上"
+     ],
+     [
+      913.3,
+      913.62,
+      "明年"
+     ],
+     [
+      913.62,
+      913.94,
+      "最低"
+     ],
+     [
+      913.94,
+      914.3,
+      "工资"
+     ],
+     [
+      914.3,
+      914.7,
+      "又要"
+     ],
+     [
+      914.7,
+      914.9,
+      "涨"
+     ],
+     [
+      915.1,
+      915.3,
+      "也"
+     ],
+     [
+      915.3,
+      915.66,
+      "加深"
+     ],
+     [
+      915.66,
+      915.78,
+      "业"
+     ],
+     [
+      915.78,
+      916.02,
+      "者"
+     ],
+     [
+      916.02,
+      916.5,
+      "人事"
+     ],
+     [
+      916.5,
+      916.82,
+      "成本"
+     ],
+     [
+      916.82,
+      917.14,
+      "压力"
+     ],
+     [
+      917.38,
+      917.78,
+      "成本"
+     ],
+     [
+      917.78,
+      918.3,
+      "上升"
+     ],
+     [
+      918.3,
+      918.54,
+      "是"
+     ],
+     [
+      918.54,
+      919.1,
+      "一定的"
+     ],
+     [
+      919.1,
+      919.46,
+      "嘛"
+     ],
+     [
+      919.46,
+      919.58,
+      "基"
+     ],
+     [
+      919.58,
+      919.7,
+      "本"
+     ]
+    ],
+    "is_final": false,
+    "sentence_id": 51,
+    "revision": 29,
+    "observed_after_ms": 919129
+   }
+  },
+  {
+   "observed_after_ms": 919134,
+   "media_time": 904.479543,
+   "message": {
+    "type": "preview",
+    "beg": 917.78,
+    "end": 919.1,
+    "text": "上升是一定的",
+    "sentence_id": 51,
+    "words": [
+     [
+      917.78,
+      918.3,
+      "上升"
+     ],
+     [
+      918.3,
+      918.54,
+      "是"
+     ],
+     [
+      918.54,
+      919.1,
+      "一定的"
+     ]
+    ],
+    "source_text": "你好，喝什么了？仔细询问客人点的饮料品项，从收钱到转身制作客人的手摇饮，每个步骤都需要靠员工来完成。想维持饮料店门市正常运作，业者往往同时聘请兼职和正职人员。碰上明年最低工资又要涨，也加深业者人事成本压力。成本上升是一定的嘛基本",
+    "source_start": 105,
+    "source_end": 111,
+    "commit_reason": "timeout",
+    "commit_id": 16,
+    "revision": 29,
+    "is_final": false,
+    "observed_after_ms": 919134
+   }
+  },
+  {
+   "observed_after_ms": 919151,
+   "media_time": 904.479543
+  },
+  {
+   "observed_after_ms": 919201,
+   "media_time": 904.529531
+  },
+  {
+   "observed_after_ms": 919251,
+   "media_time": 904.579538
+  },
+  {
+   "observed_after_ms": 919301,
+   "media_time": 904.629539
+  },
+  {
+   "observed_after_ms": 919351,
+   "media_time": 904.679555
+  },
+  {
+   "observed_after_ms": 919401,
+   "media_time": 904.72953
+  },
+  {
+   "observed_after_ms": 919451,
+   "media_time": 904.779539
+  },
+  {
+   "observed_after_ms": 919501,
+   "media_time": 904.829523
+  },
+  {
+   "observed_after_ms": 919551,
+   "media_time": 904.879572
+  },
+  {
+   "observed_after_ms": 919601,
+   "media_time": 904.929535
+  },
+  {
+   "observed_after_ms": 919651,
+   "media_time": 904.979535
+  },
+  {
+   "observed_after_ms": 919701,
+   "media_time": 905.029534
+  },
+  {
+   "observed_after_ms": 919751,
+   "media_time": 905.079568
+  },
+  {
+   "observed_after_ms": 919801,
+   "media_time": 905.12955
+  },
+  {
+   "observed_after_ms": 919851,
+   "media_time": 905.179536
+  },
+  {
+   "observed_after_ms": 919901,
+   "media_time": 905.229509
+  },
+  {
+   "observed_after_ms": 919951,
+   "media_time": 905.27955
+  },
+  {
+   "observed_after_ms": 920001,
+   "media_time": 905.329567
+  },
+  {
+   "observed_after_ms": 920051,
+   "media_time": 905.379535
+  },
+  {
+   "observed_after_ms": 920101,
+   "media_time": 905.429533
+  },
+  {
+   "observed_after_ms": 920151,
+   "media_time": 905.479532
+  }
+ ]
+}

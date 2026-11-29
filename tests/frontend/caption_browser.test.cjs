@@ -558,6 +558,25 @@ test('a preview retired by a final cannot reappear after a seek or outlast its r
  c.player.currentTime=2.1;b.tick(0);
  c.player.currentTime=1.5;b.tick(0);assert.equal(b.current.textContent,'');
 });
+test('a preview revision after a read page ended never replays that page',()=>{
+ const fixture=require('./fixtures/issue103-preview-reappearance.json');
+ const b=browser(fixture.layout),c=b.context;
+ const normalize=text=>String(text??'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+ const shown=[];let previous=null;
+ for(const step of fixture.steps){
+  c.player.currentTime=step.media_time;c.now=step.observed_after_ms;
+  if(step.message){if(step.message.type==='preview')b.preview(step.message);else b.push({...step.message,translated:false});}
+  b.tick(step.observed_after_ms);
+  const text=c.currentEl.textContent;
+  if(text!==previous){if(text)shown.push({at:step.observed_after_ms,text});previous=text;}
+ }
+ assert.equal(shown[0]?.text,fixture.expected.readPage,'the read page is visible first');
+ assert.deepEqual(Array.from(shown.slice(1),page=>page.text),[fixture.expected.nextPage],
+  `an already read page reappeared: ${JSON.stringify(shown)}`);
+ const source=fixture.steps.map(step=>step.message).filter(message=>message?.type==='preview').at(-1).source_text;
+ assert.ok(normalize(source).startsWith(normalize(fixture.expected.readPage)+normalize(fixture.expected.nextPage)),
+  'the read page and the next page cover the source prefix without a gap or duplicate');
+});
 test('word-timed original pages retain quotes, punctuation, and symbols outside ASR tokens',()=>{
  const b=browser({playerWidth:260,fontSize:30});
  const text='“One very long sentence reached 100% on Friday, then every durable filter passed.”';

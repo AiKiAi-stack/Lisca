@@ -1,0 +1,160 @@
+# #103：已读预览页在后续 preview 修订中重现（离线回归与修复）
+
+日期：2026-11-29（Asia/Shanghai）。执行者：DSH worker（启动信息可见模型 `deepseek-flash`；effort 未在本 shell 暴露，记为 unknown）。Codex 负责研究、派发与最终 Review。本切片只处理一个已见像素的内容连续性缺陷：只驱动相关前端原文 preview 路径，未启动浏览器/真实媒体解码/真实 ASR，未改 8002，未 push/PR/merge。
+
+## 结论
+
+- 已建立快速、确定、只驱动真实页面的 RED：用 managed16 第 51 句真实的 preview/subtitle 事件与 50 ms 媒体采样，经 `index.html` 的 VM/public `onPreview`/`onSubtitle`/`syncSubtitle` 边界重放，基线会重现“已读页消失后再次显示同一页”，RED 失败点为 `919134 ms` 处该页重现；修复后同一命令 GREEN。
+- 原因已确认（候选 2 的机制，候选 1 是其下游表现；候选 3 被事件证据排除）：preview 修订 `rev29 / commit 16`（`source [105,111)` = `上升是一定的`）拼出的累计文本在 `completeRange()` 处回退到 110，文本保留 `…一定`，但词过滤器丢弃了整个 provider word `一定的`（normalized 101 vs 99）。`cue.text` 与 `cue.words` 因此不一致，已读边界 remap 与分页都退回 `estimatedCaptionWords` 估算时间：旧页结束从 904.26 秒被推到 904.79 秒，已读页重新成为 candidate 并显示 904.48–904.83 秒。
+- 修复只改 `lisca/web/static/index.html` 的 preview 范围收尾逻辑：当 `completeRange()` 停在 provider word 内部时，把 `cue.text` 与 `cue.words` 一起对齐到最后一个完整 provider word 的结尾，让后续 remap/分页继续使用真实词时间；没有改分页算法、wait/预算、采样、词时间/源文本、provider、collector 或 spec。
+- 回归：目标用例 1/1，`caption_layout.test.cjs` 15/15，`caption_browser.test.cjs` 124/124，全前端 202/202 pass、0 skip（使用既有约定的 managed14 recording 身份）。本修复只支持该缺陷场景，不授予 #103 通过或全片可读性。
+
+## 候选与输入身份
+
+- 隔离子树：`/home/wbb/orca/workspaces/stream-with-asr/issue103-preview-reappearance`，起点 `b9f030397591ca22fb7023cb3cda83c349fdc808`，`git rev-parse HEAD` 核对一致；父工作树、8002 与 managed16 原件均只读。
+- 只读输入：`/media/wbb/KEKE/LiscaAcceptance/caption-rd-20261129/zh-local-managed16/`。
+  - recording `zh-local-managed16.recording.json` SHA-256 `1c35c24805202e387a8876ca36f1cf293d59c876b6b73fc891583279059a52f5`（与派发值一致）。
+  - report `zh-local-managed16.report.json` SHA-256 `a7556038908e383ad597a0082bececb1a4a2ed9c292744d07cba39c6bd14fb69`（与派发值一致）。
+  - 定位输入只读：`dom-segment-analysis.json`、`short-preview-events.json`；未覆盖或改写。
+- 全前端录制回放沿用既有约定：`/media/wbb/KEKE/LiscaAcceptance/caption-rd-20261128/zh-local-managed14/zh-local-managed14.recording.json`，SHA-256 `822946e549c3da1d8bd159fd334ff7574d4d2b2caf4afedffbc9ec15f1cae996`。
+- Node `v26.13.0`；未启动浏览器、无真实 Canvas 测量、无 ASR、无 8002 操作。
+
+## 真实症状定位
+
+真实 DOM 50 ms 采样与 Codex 独立查看原 WebM 的连续 25 fps crop 都显示：
+
+- 媒体 898.18–904.33 秒，旧页 `你好，喝什么了？仔细询问客人点的饮料品项，从收\n钱到转身制作客人的手摇饮，` 可见约 6.2 秒。
+- 904.38–904.43 秒清空；904.48–904.83 秒同一页重现；904.88 秒才切到下一页 `每个步骤都需要靠员工来完成。想维持饮料店门市正常\n运作，业者往往同时聘请兼职和正职人员`。
+
+在 recording 中，第 51 句在窗口内只有 preview 与 `is_final:false` 的 subtitle partial，没有 final；该句 final 在更晚的 `observed_after_ms=927722`。窗口内 preview 触点为：
+
+| observed_after_ms | 修订 | commit | source 范围 | 文本 |
+| --- | --- | --- | --- | --- |
+| 919125 | 29 | 14 | [100,103) | `压力。` |
+| 919129 | 29 | 15 | [103,105) | `成本` |
+| 919134 | 29 | 16 | [105,111) | `上升是一定的` |
+
+## RED
+
+新增单测与小型 fixture：
+
+- `tests/frontend/caption_browser.test.cjs`：`a preview revision after a read page ended never replays that page`。复用现有 `browser()` 的真实 HTML VM 切片，逐步设置 `player.currentTime`、投递真实 preview/subtitle 消息并调用公开 `syncSubtitle` 边界，只断言 `currentEl.textContent` 的可见页序列。
+- `tests/frontend/fixtures/issue103-preview-reappearance.json`：从 recording/report 抽取第 51 句 `preview rev3–rev29`（33 条）与同句 subtitle partial（rev20/rev28/rev29，3 条），所有公开字段保留；配 912800–920200 ms 的 50 ms 媒体采样，合并为 184 步。fixture 无 session/URL/key，也不含原件绝对路径。派生脚本为 `logs/issue103-preview-reappearance/extract-fixture.cjs`。
+- 断言：旧页先在 898.13 秒可见；随后可见页只能出现一次，下一页必须是真实 DOM 的下一页；旧页 + 下一页的 normalized 文本必须是源文本前缀（不缺失、不重复）。基线在 919134 ms 重现旧页，序列为 `[旧页, 旧页, 下一页]`。
+
+单条复跑命令：
+
+```sh
+node --test --test-name-pattern="preview revision after a read page" tests/frontend/caption_browser.test.cjs
+```
+
+基线 RED（`index.html` blob `a3f1026d4415390ae12aab8ddba5abc883268bf0`，SHA-256 `c86364ea6254f58a7d77174cc3a00eac499d55ab205c7b62f26eeec07953fb29`）原文见 `logs/issue103-preview-reappearance/red-target.log`，退出码 1，失败信息为 `an already read page reappeared: [{"at":912801,...},{"at":919134,...},{"at":919501,...}]`。
+
+## 原因候选与区分
+
+| 候选 | 可区分预测 | 观察 | 判定 |
+| --- | --- | --- | --- |
+| 1. 已读文本边界 remap 在旧页消失后移动 | 若只是 remap 漂移，`cue.text`/`cue.words` 应不变，只有 `visibleThrough`/break 改变 | 919134 时 `cue.text` 103→110、`cue.words` 65→67 同时变化，且 normalized 词/文本不一致 | 不是初始原因；是候选 2 的下游表现 |
+| 2. preview commit 重组/word timing 调整重新分页却未保留消费边界 | 若 commit 重组导致文本与词时间失配，分页应退回估算时间并把已读页结束推后 | 确认：`completeRange()` 把 `[0,111)` 回退到 110；词过滤器丢弃 `一定的`；`remapReadBoundary` 改用 `estimatedCaptionWords`，旧页结束 904.26→904.789；分页也走估算时间 | 确认原因 |
+| 3. final 接替或迟到输入 | 若为 final 路径，窗口内应有该句 final 或 final 先于/伴随重现 | 窗口内第 51 句无 final（final 在 927722），重现由 919134 的 preview 触发 | 排除 |
+
+机制链（已用离线探针逐步核对）：
+
+1. `commit 16` 的 source 范围结束在 111，紧接下一个 commit 的 `嘛`；`captionTokens()` 把跨 commit 的 `的|嘛` 合成一个显示 token。
+2. `CaptionLayout.completeRange()` 认为 111 落在 token 内部，回退 `safeEnd` 到 110。
+3. 文本保留 `…一定`，但 provider word `一定的` 的 normalized 终点 102 超出 `through=101`，整词被丢弃（joining 后 99，文本 101）。
+4. `onPreview` 中 `readWords` 因 `cue.words` 与 `cue.text` 不一致而改用 `estimatedCaptionWords()`；`remapReadBoundary` 返回估算的 904.789 秒，写入 `previewBreaks` 与 `visibleThrough`。
+5. `captionSegments()` 同样因词/文本不一致退回估算时间，首段结束变为 904.789 秒；此时 904.48 秒的已读页重新满足 `beg <= t < end`，于是重现到 904.83 秒。
+
+## 修复
+
+`lisca/web/static/index.html` 的 `onPreview()` 内（约 1326–1360 行）：
+
+- 计算 `safe` 后，先按 provider words 的 normalized 覆盖找出最后一个完整落入 `completeRange()` 范围的词终点 `wordThrough`。
+- 若 `completeRange()` 的回退让范围尾部停在 provider word 内部（`wordThrough < safeThrough`），把文本尾部一起裁到该完整词终点（保留其后标点），而不是只保留半个词。
+- `timedWords` 与 `cue.text` 从此共用同一边界；`remapReadBoundary()` 与分页继续使用真实 ASR word 时间。
+
+修复没有改 `completeRange()`、`captionTokens()`、分页/词边界算法，也没有改 `caption_presenter.js`（已审的测宽优化保持原样）、wait/预算（6/10/15 秒、15 秒保护、2 秒运行时行为）、50/100 ms 采样、词时间/源文本、provider、collector 或 spec。被暂时留到下一个 commit 的尾词实测在 `observed_after_ms=920123` 的下一 preview 恢复（`tail-restoration.log`：`…成本上升是一定的嘛`，normalized 103=103，aligned true），早于该页计划显示的媒体 912.78 秒，观看上无丢失。
+
+## GREEN 与回归
+
+修复后 `index.html` blob `d83a7ec29c7d7baa9812f0634dad094a668fdb19`，SHA-256 `d616cccbc241b10c72bb23a93ecddf736409c96ff7243774deb12dd9fc48eefe`。
+
+| 检查 | 命令 | 结果 | 原始日志 |
+| --- | --- | --- | --- |
+| 目标回归 | 上方单测命令 | 1/1 pass，exit 0 | `green-target.log` |
+| 分页小测试 | `node --test tests/frontend/caption_layout.test.cjs` | 15/15 pass | `green-caption-layout.log` |
+| 现有前端文件 | `LISCA_ISSUE103_RECORDING=<managed14> node --test tests/frontend/caption_browser.test.cjs` | 124/124 pass，0 skip | `green-caption-browser.log` |
+| 全前端 | `LISCA_ISSUE103_RECORDING=<managed14> node --test tests/frontend/*.test.cjs` | 202/202 pass，0 skip | `green-all-frontend.log` |
+
+RED 到 GREEN 的测试只新增这一条缺陷场景用例；未宽放 deadline/断言，未改既有 expected，未加固定 sleep。现有语义（活动页稳定、preview→final、撤回/源端修订、宽度/字距重排、跳转回看、后续新页/未读内容）由上述现有用例覆盖并通过。
+
+## 产物、blob 与 hash
+
+| 文件 | blob | SHA-256 |
+| --- | --- | --- |
+| 基线 `lisca/web/static/index.html` | `a3f1026d4415390ae12aab8ddba5abc883268bf0` | `c86364ea6254f58a7d77174cc3a00eac499d55ab205c7b62f26eeec07953fb29` |
+| 修复后 `lisca/web/static/index.html` | `d83a7ec29c7d7baa9812f0634dad094a668fdb19` | `d616cccbc241b10c72bb23a93ecddf736409c96ff7243774deb12dd9fc48eefe` |
+| `tests/frontend/caption_browser.test.cjs` | `66f2ad0c622d7d203957559758143629089417de` | `b82efaf06ae3a154b7247344ac9a2efadcd7649733b99c92dd02baea209165e5` |
+| `tests/frontend/fixtures/issue103-preview-reappearance.json` | `23793799cd8e58d0292209ac7468aa33808e4712` | `369f0c334364b8fd9f2a01def3b9873bf2d5699034358bebc8f503e4428c859c` |
+
+`logs/issue103-preview-reappearance/`（本机忽略目录）保存 RED/GREEN 原始日志、`fix-index.patch`、fixture 抽取脚本与尾词恢复探针：
+
+- `red-target.log` SHA-256 `829a49f4c6ac6cf223f87998f2051e0dac67be43b39bb44e5ddd9877c3acbb8d`
+- `green-target.log` SHA-256 `dc757454feb0fa3c222d2a4aec54087b70722c3b9f0a2b90e93c360c3938d50d`
+- `green-caption-layout.log` SHA-256 `c1491c56e0f7ff701f588e8a93c161cee8f1a1439d0ace2f1fdb6db4bb9c2867`
+- `green-caption-browser.log` SHA-256 `886282f5af22f8606e7be9da4dd01b1fc1a1648033434e158db08e0adadf823d`
+- `green-all-frontend.log` SHA-256 `4f1dd581cdcb9f1ca5fe42a14eadae6ac775d6de7d8ad16d8630a8cba05396cb`
+- `tail-restoration.log` SHA-256 `a7ece5ecc2110f165736dab712713a8ce541edd62b2c768d9abdaaebc400db1a`
+- `fix-index.patch` SHA-256 `5abc0638058f20ab3ce5754ca8c99fd96320506d8ad6b23700a394bd488a7561`
+
+## 保留未知与边界
+
+- 只证明该输入、该句、该事件的离线 VM 行为；Node 文本替身没有真实 Canvas。该场景在 1216 px 播放器、30 px 字号、`24em` 最大宽度下复现了真实 DOM 的两行文本与换行（23/13 字），但未在真实 Chrome 重放验证修复后的像素时间；本轮未启动浏览器/媒体解码。
+- 只覆盖 preview 路径的“已读页重现”缺陷；final 路径、跳转回看、宽度/字距变化等由现有回归覆盖，未新增真实观看证据。
+- 修复杂志只处理尾部 provider word 对齐；preview 范围**起点**落在 provider word 内部时的既有行为未改、本任务未触发，保留为未知。
+- 未修改 `dom-segment-analysis.json`、`short-preview-events.json` 或任何 managed16 原件；未操作 8002、PID 402361、真实 ASR。
+- 本结果不支持全片可读性、其余 7 段短状态/60 秒空白或 #103 通过判定；这些由 Codex 继续审核。
+
+## 补充：逐字复现、真实字段/采样顺序与兼容边界（2026-11-29，Codex 像素 Review 后）
+
+Codex 已完成 managed16 全部 256 状态图、8 短段连续帧及 1589 范围的独立看图，确认重复页，原修复范围不变；本轮新增授权仍是同一离线定向回归，不是新的长诊断。本次补充不改产品/测试/fixture，只核对 RED 的逐字复现与真实输入保真，并核对 Codex 指出的兼容边界。
+
+### RED 是否逐字复现旧页
+
+是。基线探针逐步对照真实 DOM 文本（`baseline-boundaries.log`）：
+
+- 媒体 898.13 秒显示真实旧页 `你好，喝什么了？仔细询问客人点的饮料品项，从收\n钱到转身制作客人的手摇饮，`（与 report 912851 ms 的 `visible_text` 逐字相同）。
+- 媒体 904.48 秒再次显示**同一字符串**（`readPage` 与重现页 `JSON.stringify` 相等）；904.83 秒才切到真实下一页 `每个步骤都需要靠员工来完成。想维持饮料店门市正常\n运作，业者往往同时聘请兼职和正职人员`。
+- `green-target.log` 的失败/通过断言都以真实 DOM 文本作 expected，而不是用实现自身输出当答案。
+
+### 真实字段与采样顺序是否保留
+
+`verify-evidence.cjs` / `verify-evidence.log` 逐项核对（exit 0）：
+
+- 36/36 条消息与 recording 事件逐字节相同（`JSON.stringify(event)` 完全相等），包括 `type/beg/end/text/words/source_text/source_start/source_end/commit_reason/commit_id/revision/is_final/observed_after_ms/sentence_id` 等公开字段；没有裁剪或改写。
+- 事件到达顺序按 `observed_after_ms` 单调不减；同一时刻的消息保持 recording 原顺序。RED/GREEN 的投递顺序与真实到达顺序一致。
+- 148 个 tick 与 report `timeline_samples` 的 `observed_after_ms`/`media_time` 精确配对，未插值、未改采样点；期望文本等于 report 同一时刻的真实 `visible_text`。
+- 与 RED 直接相关的采样 919051/919101 为空、919151–919501 为旧页、919551 为下一页，均来自真实 DOM。
+- **明确边界**：fixture 是刻意子集，不是完整窗口。包含 sentence 51 的 `preview rev3–rev29` 全部 33 条与同句 subtitle partial 3/30 条（rev20/rev28/rev29），不含 `buffer`/`ready`/`end` 与其他句子。未投递的 subtitle partial 是非终稿原文，按现有代码不进视频叠层；buffer/ready/end 不参与该句普通原文的呈现路径。fixture 无 session/URL/key，也未写入原件绝对路径。
+
+### Codex 指出的兼容边界：基线与修复 A/B
+
+同一探针在基线与修复代码上跑真实事件窗口，`baseline-boundaries.log` 与 `fixed-boundaries.log` 只在 s51 窗口不同：
+
+| 窗口 | 基线（blob `a3f1026`） | 修复（blob `d83a7ec`） | 结论 |
+| --- | --- | --- | --- |
+| s51 898–905 秒 | 旧页→旧页重现(904.48)→下一页(904.83) | 旧页→下一页(904.53) | 只消除已确认的重复；下一页落在其词起点 904.5 秒后 |
+| s8 “明”尾字 25.13→25.68 秒 | `…涌现人潮明` → `…涌现人潮`（线→县修订） | 逐字相同 | 未改词语重组行为 |
+| s57 “旗”撤回 1065.9–1069.2 秒 | `…新会期2` → `旗` → `…会期29号开议前…` | 逐字相同 | 空 commit 撤回语义未变，未复活“旗” |
+| s59 “达到”尾词 1129.8–1130.5 秒 | `如何透过制度化达到` → `如何透过制度化` | 逐字相同 | 源文本仍保留“达到”的缩尾行为未变，未误判为撤回 |
+
+因此本修复没有通过放宽 `completeRange()` 或绕过完整词保护来消除重复：`completeRange()` 与撤回/提交逻辑均未改；改动只在 `onPreview()` 收尾处，当 `completeRange()` 停在 provider word 内部时，把 `cue.text` 与 `cue.words` 一起对齐到最后一个完整 provider word（比原实现更严格地保留完整词），使已读边界和分页继续使用真实词时间。受保护词、活动页稳定、未读内容完整与真实源端撤回语义由既有前端回归（124/124、202/202）与本 A/B 探针共同核对；本 A/B 只是离线 VM 对照，不把“明”/“达到”等归因判定为通过，仍按 Codex 的 unknown 保留。
+
+新增产物（均在 `logs/issue103-preview-reappearance/`）：
+
+- `verify-evidence.cjs` SHA-256 `8326b04361293d8943044733920f6df831b90e7522debf06db6cbe4363e006b0`
+- `verify-evidence.log` SHA-256 `e25e6b13359ad5886c1cafcdcac2b766c31c345dfce5e366b1695bbb60c91c8f`
+- `baseline-boundaries.log` SHA-256 `15455591c193242eb21b0afeeefeb4e9f5ac84d4fa8da39cab3ceb0a1472ea7f`
+- `fixed-boundaries.log` SHA-256 `2793bee8cd91bcf59f225c2a6c5e8bdb0be65a65238ffd4a58af0d13eb3b90d8`
+- `probe-boundaries.cjs` SHA-256 `2dddeed9e188f77f8ec5f36fc7a2dcb6b6199942f80a7aa152b14e8c10468bc6`

@@ -1322,13 +1322,36 @@
         !furthest.length || candidate.at(-1).source_end > furthest.at(-1).source_end
           ? candidate : furthest, []);
       const rangeStart = contiguous[0]?.source_start ?? rangeEnd;
-      const safe = CaptionLayout.completeRange(msg.source_text, rangeStart, rangeEnd);
       const normalize = text => text.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+      const allWords = contiguous.flatMap(item => item.words || []).filter(word =>
+        Array.isArray(word) && typeof word[2] === 'string');
+      const safe = CaptionLayout.completeRange(msg.source_text, rangeStart, rangeEnd);
       const before = normalize(sourceChars.slice(rangeStart, safe.start).join('')).length;
-      const through = normalize(sourceChars.slice(rangeStart, safe.end).join('')).length;
-      let offset = 0;
-      const timedWords = contiguous.flatMap(item => item.words || []).filter(word => {
-        if (!Array.isArray(word) || typeof word[2] !== 'string') return false;
+      const safeThrough = normalize(sourceChars.slice(rangeStart, safe.end).join('')).length;
+      let offset = 0, wordThrough = before;
+      for (const word of allWords) {
+        const start = offset;
+        offset += normalize(word[2]).length;
+        if (start >= before && offset <= safeThrough) wordThrough = offset;
+      }
+      let safeEnd = safe.end;
+      if (wordThrough < safeThrough) {
+        // completeRange() can stop inside a provider word when captionTokens()
+        // joins two single-character words across a commit boundary (e.g. 的|嘛).
+        // Keeping that partial word in cue.text would make it disagree with
+        // cue.words; the next preview revision would then repaginate on
+        // estimated times and replay a page the viewer already read. Reserve the
+        // incomplete word for the next commit instead.
+        safeEnd = safe.start;
+        for (let count = 0; safeEnd < safe.end && count < wordThrough - before;) {
+          count += normalize(sourceChars[safeEnd]).length;
+          safeEnd++;
+        }
+        while (safeEnd < safe.end && !normalize(sourceChars[safeEnd]).length) safeEnd++;
+      }
+      const through = wordThrough;
+      offset = 0;
+      const timedWords = allWords.filter(word => {
         const start = offset;
         offset += normalize(word[2]).length;
         return start >= before && offset <= through;
@@ -1336,7 +1359,7 @@
       const displayed = currentEl.originalPage;
       if (displayed?.source === cue && player.currentTime >= displayed.beg && player.currentTime < displayed.end)
         cue.previewBreaks = [...new Set([...(cue.previewBreaks || []), displayed.end])];
-      cue.text = sourceChars.slice(safe.start, safe.end).join('');
+      cue.text = sourceChars.slice(safe.start, safeEnd).join('');
       cue.words = timedWords;
       cue.beg = timedWords[0]?.[0] ?? contiguous[0]?.beg ?? msg.beg;
       cue.end = timedWords.at(-1)?.[1] ?? contiguous.at(-1)?.end ?? msg.end;
