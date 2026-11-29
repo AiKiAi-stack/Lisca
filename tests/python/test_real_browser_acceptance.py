@@ -374,6 +374,21 @@ def test_playback_evidence_cli_treats_absolute_windows_paths_as_local(media):
     assert not args.media.startswith(("http://", "https://"))
 
 
+def test_readability_video_cli_is_opt_in_without_audio_or_clock_modes(tmp_path):
+    media = tmp_path / "film.wav"
+    media.write_bytes(b"synthetic parser-only input")
+
+    default = acceptance.parse_args(["--media", str(media), "--label", "no-video"])
+    enabled = acceptance.parse_args([
+        "--media", str(media), "--label", "video", "--capture-readability-video",
+    ])
+
+    assert default.capture_readability_video is False
+    assert enabled.capture_readability_video is True
+    assert enabled.capture_acoustic_sync is False
+    assert enabled.capture_playback_evidence is False
+
+
 def test_error_message_presence_survives_recording_sanitization_without_raw_text(tmp_path):
     event = acceptance.sanitize_ws_event({"type": "error",
         "message": "private provider details must not be saved"}, 30)
@@ -389,7 +404,10 @@ def test_error_message_presence_survives_recording_sanitization_without_raw_text
 
 def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_start,
                                    observe_recovery=True, media=None,
-                                   playback_evidence=False, browser_clock_samples=None,
+                                   playback_evidence=False, readability_video=False,
+                                   video_failure=None, candidate_identity=None,
+                                   max_session_posts=None,
+                                   browser_clock_samples=None,
                                    monotonic_ns_samples=None, captured_audio=None, installation=None, pixel_failure=False, runtime_audio_failure=False, runtime_clock_failure=False,
                                    acoustic_sync=False, save_failure=False, status_sequence=None,
                                    stop_file=None, observe_completed_playback=False,
@@ -409,6 +427,18 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
             self.request = request
             self.url = request.url
             self.status = status
+
+    class Route:
+        def __init__(self, request):
+            self.request = request
+            self.continued = False
+            self.aborted = False
+
+        def continue_(self):
+            self.continued = True
+
+        def abort(self):
+            self.aborted = True
 
     class Socket:
         def __init__(self, url="ws://127.0.0.1:8002/ws?session=TEST_ONLY_SOCKET_CAPABILITY"):
@@ -448,6 +478,24 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
                 self.page._request("POST")
             return None
 
+    class Context:
+        def __init__(self, page):
+            self.page = page
+
+        def close(self):
+            self.page.capture_order.append("context_close")
+
+    class Video:
+        def __init__(self, page):
+            self.page = page
+
+        def save_as(self, path):
+            self.page.capture_order.append("video_save")
+            if video_failure == "save_error":
+                raise RuntimeError("video save failed")
+            if video_failure != "missing_file":
+                Path(path).write_bytes(b"webm video")
+
     class Page:
         def __init__(self):
             self.handlers = {}
@@ -466,6 +514,11 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
             self.ended = False
             self.duration = 1802.0
             self.current_time = 0.0
+            self.new_page_options = {}
+            self.capture_order = []
+            self.request_routes = []
+            self.context = Context(self)
+            self.video = None if video_failure == "no_object" else Video(self)
 
         def on(self, name, callback):
             self.handlers.setdefault(name, []).append(callback)
@@ -544,11 +597,12 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
             path = path or ("/api/cloud/sessions" if method == "POST" else
                             "/api/cloud/sessions/TEST_ONLY_SESSION_CAPABILITY")
             request = Request(method, acceptance.BASE + path)
+            route = Route(request)
             if method == "POST":
+                self.request_routes.append(route)
                 for callback in self.routes:
-                    callback(type("Route", (), {"request": request,
-                                                    "continue_": lambda _self: None})())
-            if status is not None:
+                    callback(route)
+            if status is not None and not route.aborted:
                 for callback in self.handlers.get("response", []):
                     callback(Response(request, status))
 
@@ -594,7 +648,8 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
     page = Page()
 
     class Browser:
-        def new_page(self, **_kwargs):
+        def new_page(self, **kwargs):
+            page.new_page_options = kwargs
             return page
 
         def close(self):
@@ -613,6 +668,8 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
         monkeypatch.setattr(acceptance.time, "monotonic_ns", lambda: next(ns_values))
     monkeypatch.setattr(acceptance, "sync_playwright", Playwright)
     monkeypatch.setattr(acceptance, "launch_browser", lambda _playwright: Browser())
+    if candidate_identity is not None:
+        monkeypatch.setattr(acceptance, "_candidate_identity", lambda: candidate_identity)
 
     def stop_if_active(active_page):
         if active_page.locator("#stop").is_visible():
@@ -659,6 +716,8 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
         argv.append("--observe-completed-playback")
     if playback_evidence:
         argv.append("--capture-playback-evidence")
+    if readability_video:
+        argv.append("--capture-readability-video")
     if acoustic_sync:
         argv.extend(["--capture-acoustic-sync", "--reference", str(tmp_path / "ref.json"),
                      "--language", "en"])
@@ -666,11 +725,156 @@ def _run_collect_with_fake_browser(monkeypatch, tmp_path, *, label, seconds, on_
         argv.extend(["--stop-file", str(stop_file)])
     if checkpoints is not None:
         argv.extend(["--checkpoints", ",".join(str(point) for point in checkpoints)])
+    if max_session_posts is not None:
+        argv.extend(["--max-session-posts", str(max_session_posts)])
     args = acceptance.parse_args(argv)
     result = acceptance.collect(args)
     report = json.loads((tmp_path / f"{label}.report.json").read_text(encoding="utf-8"))
     recording = json.loads((tmp_path / f"{label}.recording.json").read_text(encoding="utf-8"))
     return result, report, recording, page, clock
+
+
+def _end_local_playback(page):
+    page.ended = True
+    page.open_session().send({"type": "end", "reason": "completed"})
+
+
+def test_readability_video_records_viewport_and_saves_after_context_close(tmp_path, monkeypatch):
+    media = tmp_path / "film.wav"
+    media.write_bytes(b"synthetic local identity")
+
+    result, report, recording, page, _clock = _run_collect_with_fake_browser(
+        monkeypatch, tmp_path, label="readability", seconds=1,
+        on_start=_end_local_playback, observe_recovery=False, media=str(media),
+        readability_video=True, candidate_identity=("candidate-sha", True))
+
+    assert result["exit_ok"] is True
+    assert page.new_page_options["viewport"] == {"width": 1280, "height": 800}
+    assert page.new_page_options["record_video_size"] == {"width": 1280, "height": 800}
+    assert page.new_page_options["record_video_dir"] == str(
+        tmp_path / "readability.readability-frames")
+    assert page.capture_order == ["context_close", "video_save"]
+    saved = tmp_path / "readability.readability.webm"
+    video = report["readability_video"]
+    assert video["status"] == "captured"
+    assert video["path"] == str(saved)
+    assert video["size_bytes"] == len(b"webm video")
+    assert video["sha256"] == acceptance.sha256_file(saved)
+    assert video["viewport"] == {"width": 1280, "height": 800}
+    assert video["playwright_default_fps"] == 25
+    assert video["actual_fps_verified"] is False
+    assert video["candidate_revision"] == "candidate-sha"
+    assert video["candidate_worktree_dirty"] is True
+    relation = video["clock_relation"]
+    assert relation["status"] == "unknown"
+    assert relation["video_pts_zero_confirmed"] is False
+    assert (relation["dom_sampler_start_after_context_creation_ms"]["min"]
+            <= relation["dom_sampler_start_after_context_creation_ms"]["max"])
+    assert video["input"] == {
+        "source_kind": "local_file", "value": str(media.resolve()),
+        "sha256": acceptance.sha256_file(media),
+        "identity_before": recording["input_identity_before"],
+        "identity_after": recording["input_identity_after"], "unchanged": True}
+    assert "playback_evidence" not in report
+    assert "acoustic_capture" not in report
+
+
+def test_readability_video_refuses_existing_target_before_browser_start(tmp_path, monkeypatch):
+    media = tmp_path / "film.wav"
+    media.write_bytes(b"synthetic local identity")
+    target = tmp_path / "readability.readability.webm"
+    target.write_bytes(b"original readability evidence")
+
+    result, report, recording, page, _clock = _run_collect_with_fake_browser(
+        monkeypatch, tmp_path, label="readability", seconds=1,
+        on_start=_end_local_playback, observe_recovery=False, media=str(media),
+        readability_video=True)
+
+    assert target.read_bytes() == b"original readability evidence"
+    assert page.start_clicks == 0
+    assert page.new_page_options == {}
+    assert report["session_post_start_count"] == 0
+    assert report["readability_video"]["status"] == "failed"
+    assert "already exists" in report["readability_video"]["reason"]
+    assert any(error["type"] == "readability_video_target_exists"
+               for error in recording["errors"])
+    assert result["exit_ok"] is False
+
+
+def test_default_collection_does_not_enable_readability_video(tmp_path, monkeypatch):
+    media = tmp_path / "film.wav"
+    media.write_bytes(b"synthetic local identity")
+
+    result, report, _recording, page, _clock = _run_collect_with_fake_browser(
+        monkeypatch, tmp_path, label="no-video", seconds=1,
+        on_start=_end_local_playback, observe_recovery=False, media=str(media))
+
+    assert result["exit_ok"] is True
+    assert "record_video_dir" not in page.new_page_options
+    assert "readability_video" not in report
+
+
+@pytest.mark.parametrize("video_failure", ["save_error", "missing_file", "no_object"])
+def test_readability_video_capture_failure_cannot_report_success(
+        tmp_path, monkeypatch, video_failure):
+    media = tmp_path / "film.wav"
+    media.write_bytes(b"synthetic local identity")
+
+    result, report, recording, page, _clock = _run_collect_with_fake_browser(
+        monkeypatch, tmp_path, label="video-failed", seconds=1,
+        on_start=_end_local_playback, observe_recovery=False, media=str(media),
+        readability_video=True, video_failure=video_failure)
+
+    assert result["exit_ok"] is False
+    assert result["recording_status"] == "failed"
+    assert report["readability_video"]["status"] == "failed"
+    assert any(error["type"] == "readability_video_unavailable"
+               for error in report["errors"])
+    assert "readability_video_unavailable" in {error["type"]
+                                               for error in recording["errors"]}
+    assert page.capture_order == ([] if video_failure == "no_object" else
+                                  ["context_close", "video_save"])
+
+
+def test_max_session_posts_allows_first_post_and_refuses_second_before_forwarding(
+        tmp_path, monkeypatch):
+    def on_start(page):
+        page._request("POST")
+        page._request("POST")
+
+    result, report, _recording, page, _clock = _run_collect_with_fake_browser(
+        monkeypatch, tmp_path, label="post-limit", seconds=5, on_start=on_start,
+        observe_recovery=False, max_session_posts=1)
+
+    first, second = page.request_routes
+    assert (first.continued, first.aborted) == (True, False)
+    assert (second.continued, second.aborted) == (False, True)
+    assert report["session_post_start_count"] == 1
+    assert report["session_post_rejected_count"] == 1
+    assert report["max_session_posts"] == 1
+    assert any(error["type"] == "session_post_limit_exceeded"
+               for error in report["errors"])
+    assert result["recording_status"] == "failed"
+    assert result["exit_ok"] is False
+
+
+def test_max_session_posts_cli_requires_a_positive_integer(tmp_path):
+    media = tmp_path / "film.wav"
+    media.write_bytes(b"synthetic parser-only input")
+
+    limited = acceptance.parse_args([
+        "--media", str(media), "--label", "limited", "--max-session-posts", "1",
+    ])
+    default = acceptance.parse_args(["--media", str(media), "--label", "default"])
+
+    assert limited.max_session_posts == 1
+    assert default.max_session_posts is None
+    for value in ("0", "-3"):
+        with pytest.raises(SystemExit):
+            acceptance.parse_args([
+                "--media", str(media), "--label", "bad-limit",
+                "--max-session-posts", value,
+            ])
 
 
 @pytest.mark.parametrize("observe_recovery", [False, True])

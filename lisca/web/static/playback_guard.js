@@ -8,6 +8,8 @@
       this.live = live;
       this.lastProgress = now;
       this.through = -Infinity;
+      this.captionThrough = -Infinity;
+      this.silenceThrough = -Infinity;
       this.captionSpans = new Map();
       this.silenceSpans = [];
       this.nextAnonymousSpan = 0;
@@ -34,19 +36,19 @@
       this.preparationHolding = false;
     }
     progress(through, now) {
-      this.noteProgress(through, now);
+      this.noteProgress(through, now, 'caption');
     }
     captionProgress(sentenceId, beg, end, now) {
       if (!Number.isFinite(beg) || !Number.isFinite(end) || end < beg) return false;
       const key = sentenceId == null ? `anonymous:${++this.nextAnonymousSpan}` : `caption:${String(sentenceId)}`;
       this.captionSpans.set(key, {beg, end});
       if (this.captionSpans.size > 500) this.captionSpans.delete(this.captionSpans.keys().next().value);
-      this.noteProgress(end, now);
+      this.noteProgress(end, now, 'caption');
       return true;
     }
     verifiedSilence(from, through, now) {
       if (!Number.isFinite(from) || !Number.isFinite(through) || through < from) return false;
-      this.noteProgress(through, now);
+      this.noteProgress(through, now, 'silence');
       const next = {beg:from, end:through};
       const merged = [];
       for (const span of this.silenceSpans) {
@@ -66,11 +68,13 @@
       if (sentenceId == null || !this.captionSpans.delete(`caption:${String(sentenceId)}`)) return;
       this.recoveryCandidate = null;
     }
-    noteProgress(through, now) {
-      if (Number.isFinite(through) && through > this.through) {
-        this.through = through;
-        this.lastProgress = now;
-      }
+    noteProgress(through, now, source) {
+      if (!Number.isFinite(through)) return;
+      const watermark = source === 'silence' ? 'silenceThrough' : 'captionThrough';
+      if (through <= this[watermark]) return;
+      this[watermark] = through;
+      if (through > this.through) this.through = through;
+      this.lastProgress = now;
     }
     tick({now, time, limit, ready, userPaused, sourceBuffering = false}) {
       if (this.done || this.failed) return 'none';

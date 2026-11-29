@@ -278,19 +278,30 @@
     if (pending.length) groups.push(pending);
     return groups;
   }
+  // Candidate loops re-measure the same rows. Widths are constant for one
+  // synchronous pagination call, so share them and release the map on return.
+  function memoizedMeasurement(measureText) {
+    const widths = new Map();
+    return text => {
+      if (!widths.has(text)) widths.set(text, measureText(text));
+      return widths.get(text);
+    };
+  }
   function paginateText(text, {maxWidth, measureText, maxLines=2} = {}) {
     if (typeof measureText !== 'function') throw new TypeError('measureText callback is required');
     maxWidth = Math.max(1, Number(maxWidth) || 1);
     maxLines = Math.max(1, Math.floor(Number(maxLines) || 2));
-    const pages = naturalGroups(captionTokens(String(text || '')), maxWidth, measureText, maxLines)
-      .flatMap(tokens => balancedTextPages(tokens, maxWidth, measureText, maxLines));
+    const measure = memoizedMeasurement(measureText);
+    const pages = naturalGroups(captionTokens(String(text || '')), maxWidth, measure, maxLines)
+      .flatMap(tokens => balancedTextPages(tokens, maxWidth, measure, maxLines));
     return pages.map(rows => ({text:rows.join('\n'),
-      weight:Math.max(1, rows.reduce((sum, row) => sum + measureText(row), 0))}));
+      weight:Math.max(1, rows.reduce((sum, row) => sum + measure(row), 0))}));
   }
   function paginateTimedWords(sourceText, words, {maxWidth, measureText, maxLines=2, breakTimes=[]} = {}) {
     if (typeof measureText !== 'function') throw new TypeError('measureText callback is required');
     maxWidth = Math.max(1, Number(maxWidth) || 1);
     maxLines = Math.max(1, Math.floor(Number(maxLines) || 2));
+    const measure = memoizedMeasurement(measureText);
     // Provider timestamps can describe characters or spelling fragments. Derive
     // reading units from the sentence before assigning those original times.
     const readingWords = [];
@@ -318,7 +329,7 @@
     }
     words = readingWords.flatMap(word => {
       const text = sourceText.slice(word.rawStart, word.rawEnd);
-      const rows = splitWideToken(text, maxWidth, measureText);
+      const rows = splitWideToken(text, maxWidth, measure);
       if (rows.length <= maxLines) return [word];
       // An indivisible unit that exceeds a page must split at graphemes. Its
       // original interval is apportioned explicitly, rather than replayed.
@@ -348,7 +359,7 @@
         const word = words[end - 1];
         if (end > start + 1) tokens.push(sourceText.slice(words[end - 2].rawEnd, word.rawStart));
         tokens.push(sourceText.slice(word.rawStart, word.rawEnd));
-        const rows = wrapTokens(tokens, maxWidth, measureText);
+        const rows = wrapTokens(tokens, maxWidth, measure);
         if (rows.length > maxLines) break;
         const duration = word.end - words[start].beg;
         const shortPenalty = duration + 1e-7 < .6 ? 100000 + (.6 - duration) * 1000 : 0;
@@ -363,7 +374,7 @@
       const {end, rows} = choices[start];
       const splitUnit = words.slice(start, end).some(word => word.splitUnit);
       pages.push({beg:words[start].beg, end:words[end - 1].end,
-        text:rows.join('\n'), weight:Math.max(1, rows.reduce((sum, row) => sum + measureText(row), 0)),
+        text:rows.join('\n'), weight:Math.max(1, rows.reduce((sum, row) => sum + measure(row), 0)),
         ...(splitUnit ? {splitUnit:true, timing:'estimated'} : {})});
       start = end;
     }
@@ -379,8 +390,14 @@
     }
     const size = Number.parseFloat(String(font).match(/([\d.]+)px/)?.[1]) || 30;
     const spacing = Number(letterSpacing) || 0;
+    let fontApplied = false;
     const measure = text => {
-      if (context) { context.font = font; return context.measureText(text).width + Math.max(0, Array.from(text).length - 1) * spacing; }
+      if (context) {
+        // This private canvas keeps one font. Widths are not cached here, so a
+        // font that loads later still applies to subsequent measurements.
+        if (!fontApplied) { context.font = font; fontApplied = true; }
+        return context.measureText(text).width + Math.max(0, Array.from(text).length - 1) * spacing;
+      }
       return Array.from(text).reduce((sum, char) => sum + size * (/[^\x00-\xff]/u.test(char) ? 1 : 0.55) + spacing, 0);
     };
     if (textMeasurers.size >= 12) textMeasurers.delete(textMeasurers.keys().next().value);

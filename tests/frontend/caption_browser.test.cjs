@@ -558,6 +558,133 @@ test('a preview retired by a final cannot reappear after a seek or outlast its r
  c.player.currentTime=2.1;b.tick(0);
  c.player.currentTime=1.5;b.tick(0);assert.equal(b.current.textContent,'');
 });
+test('a preview revision after a read page ended never replays that page',()=>{
+ const fixture=require('./fixtures/issue103-preview-reappearance.json');
+ const b=browser(fixture.layout),c=b.context;
+ const normalize=text=>String(text??'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+ const shown=[];let previous=null;const textAt=new Map();
+ for(const step of fixture.steps){
+  c.player.currentTime=step.media_time;c.now=step.observed_after_ms;
+  if(step.message){if(step.message.type==='preview')b.preview(step.message);else b.push({...step.message,translated:false});}
+  b.tick(step.observed_after_ms);
+  const text=c.currentEl.textContent;
+  textAt.set(step.observed_after_ms,text);
+  if(text!==previous){if(text)shown.push({at:step.observed_after_ms,text});previous=text;}
+ }
+ assert.equal(shown[0]?.text,fixture.expected.readPage,'the read page is visible first');
+ assert.ok(shown[0].at<=fixture.expected.readPageLastObservedAfterMs,
+  'the read page is visible within its real observation window');
+ for(const at of fixture.expected.clearedAtObservedAfterMs)
+  assert.equal(textAt.get(at),'',`the real clear sample at ${at} ms is empty`);
+ const clearedAt=Math.min(...fixture.expected.clearedAtObservedAfterMs);
+ for(const at of fixture.expected.replayWindowObservedAfterMs)
+  assert.notEqual(textAt.get(at),fixture.expected.readPage,
+   `the read page is still replayed at ${at} ms`);
+ for(const [at,text] of textAt)
+  if(at>=clearedAt)assert.notEqual(text,fixture.expected.readPage,
+   `the read page reappeared after its clear at ${at} ms`);
+ assert.deepEqual(Array.from(shown.slice(1),page=>page.text),[fixture.expected.nextPage],
+  `an already read page reappeared: ${JSON.stringify(shown)}`);
+ const source=fixture.steps.map(step=>step.message).filter(message=>message?.type==='preview').at(-1).source_text;
+ assert.ok(normalize(source).startsWith(normalize(fixture.expected.readPage)+normalize(fixture.expected.nextPage)),
+  'the read page and the next page cover the source prefix without a gap or duplicate');
+});
+test('a preview with a real source range but missing or unmatched word times keeps its text',()=>{
+ const variants=[
+  ['empty words',[]],
+  ['absent words',undefined],
+  ['unmatched words',[[0,1,'Goodbye']]],
+ ];
+ for(const [name,words] of variants){
+  const b=browser(),c=b.context;c.player.currentTime=.5;
+  const message={sentence_id:'missing-timestamps',commit_id:0,revision:1,
+   source_text:'Hello world.',source_start:0,source_end:12,text:'Hello world.',beg:0,end:2,
+   ...(words===undefined?{}:{words})};
+  assert.ok(b.preview(message),`${name}: preview cue`);
+  assert.equal(b.current.textContent,'Hello world',name);
+  b.tick(0);
+  assert.equal(b.current.textContent,'Hello world',`${name}: after sync`);
+ }
+});
+function replayTailFixture(fixtureCase){
+ const fixture=require('./fixtures/issue103-tail-duplicates.json');
+ const b=browser(fixture.layout),c=b.context;
+ const textAt=new Map();
+ for(const step of fixtureCase.steps){
+  c.player.currentTime=step.media_time;c.now=step.observed_after_ms;
+  if(step.message){if(step.message.type==='preview')b.preview(step.message);else b.push({...step.message,translated:false});}
+  b.tick(step.observed_after_ms);
+  textAt.set(step.observed_after_ms,c.currentEl.textContent);
+ }
+ const transitions=[];let previous=null;
+ for(const step of fixtureCase.steps){
+  const text=textAt.get(step.observed_after_ms);
+  if(text!==previous){if(text)transitions.push(text);previous=text;}
+ }
+ return {textAt,transitions};
+}
+test('a preview tail fragment does not appear early and then again inside its full word',()=>{
+ const fixture=require('./fixtures/issue103-tail-duplicates.json');
+ const fixtureCase=fixture.cases.find(item=>item.id==='s8-ming-tail');
+ const expected=fixtureCase.expected;
+ const {textAt,transitions}=replayTailFixture(fixtureCase);
+ const early=textAt.get(expected.early.observed_after_ms);
+ assert.equal(early,expected.early.text,
+  `the incomplete tail was shown before its full word: ${JSON.stringify(early)}`);
+ assert.equal(textAt.get(expected.later.observed_after_ms),expected.later.text,
+  'the completed word is missing from the later page');
+ assert.deepEqual(transitions,[expected.early.text,expected.later.text],
+  `the early fragment was replayed later: ${JSON.stringify(transitions)}`);
+});
+test('a short provisional preview tail does not show before its page',()=>{
+ const fixture=require('./fixtures/issue103-tail-duplicates.json');
+ const fixtureCase=fixture.cases.find(item=>item.id==='s59-dadao-tail');
+ const expected=fixtureCase.expected;
+ const {textAt,transitions}=replayTailFixture(fixtureCase);
+ assert.equal(textAt.get(expected.first.observed_after_ms),expected.first.text);
+ assert.equal(textAt.get(expected.before.observed_after_ms),expected.before.text);
+ for(const step of fixtureCase.steps){
+  if(step.observed_after_ms>=expected.later.observed_after_ms)break;
+  const text=textAt.get(step.observed_after_ms);
+  assert.ok(!text.includes('达到')||text.includes('达到减税'),
+   `a bare provisional tail was shown early at ${step.observed_after_ms} ms: ${JSON.stringify(text)}`);
+ }
+ assert.equal(textAt.get(expected.early.observed_after_ms),expected.early.text,
+  'the page lost the prefix when its provisional tail was held back');
+ assert.equal(textAt.get(expected.later.observed_after_ms),expected.later.text);
+ assert.deepEqual(transitions,[expected.first.text,expected.before.text,expected.early.text,expected.later.text],
+  `the provisional tail was replayed in a separate page: ${JSON.stringify(transitions)}`);
+ assert.equal(transitions.filter(text=>text.includes('达到减税')).length,1,
+  `the completed phrase appears more than once: ${JSON.stringify(transitions)}`);
+});
+test('a preview range crossing a provider word start keeps the visible complete token',()=>{
+ const b=browser(),c=b.context;c.player.currentTime=.5;
+ const message={type:'preview',sentence_id:1,commit_id:0,revision:1,
+  source_text:'abc def ghi',source_start:1,source_end:10,text:'bc def gh',
+  words:[[0,1,'bc def'],[1,2,'gh']],beg:0,end:2};
+ const cue=b.preview(message);
+ assert.ok(cue,'the preview is not dropped when safe.start crosses a provider word');
+ assert.equal(b.current.textContent,'def');
+ b.tick(0);
+ assert.equal(b.current.textContent,'def');
+});
+test('a fully prepared short phrase keeps its single page instead of splitting at the last commit',()=>{
+ const b=browser(),c=b.context;c.player.currentTime=0;
+ b.preview({type:'preview',sentence_id:1,commit_id:0,revision:1,
+  source_text:'Hello world.',source_start:0,source_end:5,text:'Hello',beg:10,end:12,
+  words:[[10,12,'Hello']]});
+ b.preview({type:'preview',sentence_id:1,commit_id:1,revision:2,
+  source_text:'Hello world.',source_start:5,source_end:12,text:' world.',beg:12,end:12.4,
+  words:[[12,12.4,'world']]});
+ c.player.currentTime=0.5;b.tick(0);
+ assert.equal(b.current.textContent,'');
+ for(const at of [10.5,11.9,12.01,12.39]){
+  c.player.currentTime=at;b.tick(0);
+  assert.equal(b.current.textContent,'Hello world',`prepared phrase split at media ${at}`);
+ }
+ c.player.currentTime=12.41;b.tick(0);
+ assert.equal(b.current.textContent,'');
+});
 test('word-timed original pages retain quotes, punctuation, and symbols outside ASR tokens',()=>{
  const b=browser({playerWidth:260,fontSize:30});
  const text='“One very long sentence reached 100% on Friday, then every durable filter passed.”';
@@ -1126,6 +1253,60 @@ test('advancing local recognition keeps the session alive without releasing unfi
  c.receiveMessage({type:'buffer',play_at:100});
  c.now=29000;c.syncPlaybackToBuffer();
  assert.match(c.failure,/15 秒没有进展/);
+});
+
+test('speech revised earlier than a verified silence still renews recognition progress',()=>{
+ const {context:c}=preparingMessageBrowser();
+ c.receiveMessage({type:'subtitle',sentence_id:18,revision:1,is_final:true,beg:215,end:216.05,text:'上一句。'});
+ c.receiveMessage({type:'buffer',play_at:241.6});
+ c.receiveMessage({type:'ready',original:true,buffered:true,start_at:0});
+ c.syncPlaybackToBuffer();
+ c.now=245298;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:12,is_final:false,beg:216.05,end:null,
+  text:'川普与习近平都没有正面回应。',words:[[224.73,224.89,'称']]});
+ c.now=245447;
+ c.receiveMessage({type:'buffer',play_at:241.6,
+  local_silence_from:245.4,local_silence_through:246.9});
+ c.now=245547;
+ c.receiveMessage({type:'buffer',play_at:241.6,
+  local_silence_from:245.4,local_silence_through:247.0});
+ c.now=245898;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:13,is_final:false,beg:216.05,end:null,
+  text:'川普与习近平都没有正面回应。',words:[[225.49,225.61,'平']]});
+ c.now=259299;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:40,is_final:false,beg:216.05,end:null,
+  text:'陆委会也批评中共侵略性行动才是造成台海紧张局势的根源。',words:[[244.97,245.05,'念']]});
+ c.now=259899;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:41,is_final:true,beg:216.05,end:245.29,
+  text:'陆委会也批评中共侵略性行动才是造成台海紧张局势的根源。',words:[[244.85,245.29,'根源']]});
+ c.player.currentTime=243.920067;
+ c.now=260651;
+ c.syncPlaybackToBuffer();
+ assert.equal(c.failure,undefined);
+});
+
+test('issue 103 recording replay keeps real caption progress after a silence watermark',
+ {skip:!process.env.LISCA_ISSUE103_RECORDING},()=>{
+ const recording=JSON.parse(fs.readFileSync(process.env.LISCA_ISSUE103_RECORDING,'utf8'));
+ const {context:c}=preparingMessageBrowser();
+ let accepted=0,acceptedPreviews=0;
+ const onSubtitle=c.onSubtitle,onPreview=c.onPreview;
+ c.onSubtitle=msg=>{const ok=onSubtitle(msg);if(ok)accepted++;return ok;};
+ c.onPreview=msg=>{const cue=onPreview(msg);if(cue)acceptedPreviews++;return cue;};
+ for(const event of recording.events){
+  if(!['subtitle','preview','buffer','ready'].includes(event.type))continue;
+  c.now=event.observed_after_ms;
+  c.receiveMessage(event);
+ }
+ c.player.currentTime=243.920067;
+ c.now=260651;
+ c.syncPlaybackToBuffer();
+ const result={accepted,acceptedPreviews,through:c.playbackGuard.through,
+  captionThrough:c.playbackGuard.captionThrough,lastProgress:c.playbackGuard.lastProgress,
+  action:c.failure?'timeout':'none',failure:c.failure};
+ console.log(JSON.stringify(result));
+ assert.equal(c.failure,undefined);
+ assert.equal(c.playbackGuard.lastProgress,259899);
 });
 
 test('recorded live final handoff follows the read 警方 boundary after timing and numeral revisions',()=>{

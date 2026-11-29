@@ -1,7 +1,10 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
 const {spawnSync}=require('node:child_process');
 const {CaptionLayout}=require('../../lisca/web/static/caption_presenter.js');
+const ISSUE103=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/issue103-seq21340.json'),'utf8'));
 
 function measure(text){
  return Array.from(text).reduce((sum,char)=>sum+(/\p{Script=Han}/u.test(char)?20:10),0);
@@ -150,4 +153,175 @@ test('cold long-caption pagination stays bounded and preserves every word',()=>{
  const child=spawnSync(process.execPath,['-e',script],{encoding:'utf8',timeout:5000});
  assert.equal(child.error?.code,undefined,'1000-word cold pagination must finish within five seconds');
  assert.equal(child.status,0,child.stderr||`child exited ${child.status}`);
+});
+
+// Node substitute for Canvas 2D metrics: deterministic, so fixture weights are
+// stable. It does not model real font shaping or browser timing; the call and
+// font-setter counters are the cost evidence.
+function installCanvas(){
+ const canvases=[];
+ globalThis.document={createElement(){
+  let font='10px sans-serif';
+  let fontSets=0;
+  let scale=1;
+  const requested=[];
+  const context={
+   get font(){return font;},
+   set font(value){font=value;fontSets++;},
+   measureText(value){
+    requested.push(value);
+    const size=(Number.parseFloat(String(font).match(/([\d.]+)px/)?.[1])||30)*scale;
+    const width=Array.from(value).reduce((sum,char)=>sum+(/[^\x00-\xff]/u.test(char)?size:size*.55),0);
+    return {width};
+   },
+  };
+  canvases.push({fontSets:()=>fontSets,requested:()=>requested.slice(),setScale:value=>{scale=value;}});
+  return {getContext:()=>context};
+ }};
+ return canvases;
+}
+function freshLayout(){
+ delete require.cache[require.resolve('../../lisca/web/static/caption_presenter.js')];
+ return require('../../lisca/web/static/caption_presenter.js').CaptionLayout;
+}
+function measurerFor(layout,config,canvases,byKey){
+ const key=`${config.font}|${config.letterSpacing}`;
+ const before=canvases.length;
+ const measureText=layout.createTextMeasurer(config.font,config.letterSpacing);
+ if(canvases.length>before) byKey.set(key,canvases.at(-1));
+ assert.ok(byKey.has(key),`missing canvas for ${key}`);
+ return {measureText,canvas:byKey.get(key)};
+}
+
+test('issue103 seq21340 timed pagination keeps baseline pages with far fewer native measurements',()=>{
+ const canvases=installCanvas();
+ const layout=freshLayout();
+ try{
+  const byKey=new Map();
+  for(const config of ISSUE103.timed){
+   const {measureText,canvas}=measurerFor(layout,config,canvases,byKey);
+   const before=canvas.requested().length;
+   const pages=layout.paginateTimedWords(ISSUE103.source.text,ISSUE103.source.alignedWords,
+    {maxWidth:config.maxWidth,measureText,maxLines:config.maxLines});
+   assert.deepEqual(pages,config.pages,config.id);
+   const calls=canvas.requested().slice(before);
+   assert.ok(calls.length<config.baselineNativeMeasureTextCalls,
+    `${config.id}: ${calls.length} native measurements, baseline ${config.baselineNativeMeasureTextCalls}`);
+   assert.equal(new Set(calls).size,calls.length,`${config.id}: duplicate native measurement within one pagination call`);
+  }
+  // Two font/spacing keys in this fixture, and each private canvas sets its font once.
+  assert.equal(canvases.length,2);
+  assert.equal(canvases.reduce((sum,canvas)=>sum+canvas.fontSets(),0),2);
+ } finally { delete globalThis.document; }
+});
+
+test('issue103 seq21340 plain pagination keeps baseline pages and shares measurements',()=>{
+ const canvases=installCanvas();
+ const layout=freshLayout();
+ try{
+  const byKey=new Map();
+  for(const config of ISSUE103.plain){
+   const {measureText,canvas}=measurerFor(layout,config,canvases,byKey);
+   const before=canvas.requested().length;
+   const pages=layout.paginateText(ISSUE103.source.text,
+    {maxWidth:config.maxWidth,measureText,maxLines:config.maxLines});
+   assert.deepEqual(pages,config.pages,config.id);
+   const calls=canvas.requested().slice(before);
+   assert.ok(calls.length<config.baselineNativeMeasureTextCalls,
+    `${config.id}: ${calls.length} native measurements, baseline ${config.baselineNativeMeasureTextCalls}`);
+   assert.equal(new Set(calls).size,calls.length,`${config.id}: duplicate native measurement within one pagination call`);
+  }
+ } finally { delete globalThis.document; }
+});
+
+test('issue103 mixed word boundaries keep baseline pages with letterSpacing',()=>{
+ const canvases=installCanvas();
+ const layout=freshLayout();
+ try{
+  const spec=ISSUE103.mixed;
+  const measureText=layout.createTextMeasurer(spec.font,spec.letterSpacing);
+  const canvas=canvases.at(-1);
+  const pages=layout.paginateTimedWords(spec.text,spec.spans,
+   {maxWidth:spec.maxWidth,measureText,maxLines:spec.maxLines});
+  assert.deepEqual(pages,spec.pages);
+  const calls=canvas.requested();
+  assert.ok(calls.length<spec.baselineNativeMeasureTextCalls,
+   `${calls.length} native measurements, baseline ${spec.baselineNativeMeasureTextCalls}`);
+  assert.equal(new Set(calls).size,calls.length);
+ } finally { delete globalThis.document; }
+});
+
+test('issue103 measurement reuse is scoped to one call and follows font metric changes',()=>{
+ const canvases=installCanvas();
+ const layout=freshLayout();
+ try{
+  const config=ISSUE103.timed.find(item=>item.id==='medium-140');
+  const measureText=layout.createTextMeasurer(config.font,config.letterSpacing);
+  const canvas=canvases.at(-1);
+  const run=()=>{
+   const before=canvas.requested().length;
+   const pages=layout.paginateTimedWords(ISSUE103.source.text,ISSUE103.source.alignedWords,
+    {maxWidth:config.maxWidth,measureText,maxLines:config.maxLines});
+   return {pages,calls:canvas.requested().length-before};
+  };
+  const first=run();
+  const second=run();
+  assert.deepEqual(second.pages,first.pages);
+  assert.equal(second.calls,first.calls);
+  assert.ok(second.calls>0,'a later call must measure again instead of reading an older call\'s cache');
+  // Same font, only spacing changes: a separate measurer must add the spacing
+  // to measured widths and affect pagination weight without reusing widths
+  // measured for the spacing-0 measurer. This check runs before font scale is
+  // changed, so the font metric itself is held constant.
+  const spacingZero=layout.createTextMeasurer(config.font,0);
+  const canvasCount=canvases.length;
+  const spacingTwo=layout.createTextMeasurer(config.font,2);
+  assert.equal(canvases.length,canvasCount+1,'spacing-2 must use an independent measurer');
+  assert.notEqual(spacingTwo,spacingZero);
+  const spacingCanvas=canvases.at(-1);
+  const sample='学生聚集聊天';
+  const expectedSpacing=2*(Array.from(sample).length-1);
+  assert.ok(Math.abs((spacingTwo(sample)-spacingZero(sample))-expectedSpacing)<1e-9,
+   'only letterSpacing must change the sampled width');
+  const spacingStart=spacingCanvas.requested().length;
+  const spacedPages=layout.paginateTimedWords(ISSUE103.source.text,ISSUE103.source.alignedWords,
+   {maxWidth:config.maxWidth,measureText:spacingTwo,maxLines:config.maxLines});
+  assert.ok(spacingCanvas.requested().length-spacingStart>0,
+   'spacing-2 measurer must perform native measurements, not reuse old widths');
+  const totalWeight=pages=>pages.reduce((sum,page)=>sum+page.weight,0);
+  assert.ok(totalWeight(spacedPages)>totalWeight(first.pages),
+   'letterSpacing must increase pagination weight');
+  assert.notDeepEqual(spacedPages.map(page=>page.weight),first.pages.map(page=>page.weight));
+  // A font that finishes loading between calls changes widths without changing
+  // the font string; the next call must observe the new metrics.
+  canvas.setScale(3);
+  const third=run();
+  assert.ok(third.calls>0);
+  assert.notDeepEqual(third.pages,first.pages);
+  // A different font/spacing measurer must not reuse this one's widths.
+  const large=ISSUE103.timed.find(item=>item.id==='large-64-spacing-2');
+  const largeMeasure=layout.createTextMeasurer(large.font,large.letterSpacing);
+  const largePages=layout.paginateTimedWords(ISSUE103.source.text,ISSUE103.source.alignedWords,
+   {maxWidth:large.maxWidth,measureText:largeMeasure,maxLines:large.maxLines});
+  assert.deepEqual(largePages,large.pages);
+  assert.notEqual(largePages[0].weight,first.pages[0].weight);
+ } finally { delete globalThis.document; }
+});
+
+test('issue103 one pagination call reuses the first width for the same text',()=>{
+ const volatile=()=>{
+  const counts=new Map();
+  return value=>{
+   const count=(counts.get(value)||0)+1;
+   counts.set(value,count);
+   return count===1?10:999;
+  };
+ };
+ const timed=CaptionLayout.paginateTimedWords('ab',[{beg:0,end:1,rawStart:0,rawEnd:2}],
+  {maxWidth:50,measureText:volatile(),maxLines:2});
+ assert.deepEqual(timed.map(page=>page.text),['ab']);
+ assert.equal(timed[0].weight,10);
+ const plain=CaptionLayout.paginateText('ab',{maxWidth:50,measureText:volatile(),maxLines:2});
+ assert.deepEqual(plain.map(page=>page.text),['ab']);
+ assert.equal(plain[0].weight,10);
 });

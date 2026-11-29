@@ -852,15 +852,18 @@
       }
 
       if (aligned && alignedWords.length) {
+        const breakTimes = [...(s.previewBreaks || [])];
+        if (previewSubs.includes(s) && Number.isFinite(s.pageBreakBeforeTail))
+          breakTimes.push(s.pageBreakBeforeTail);
         const result = CaptionLayout.paginateTimedWords(sourceText, alignedWords,
-          {...layout, breakTimes:s.previewBreaks || []});
+          {...layout, breakTimes});
         // Join tiny punctuation fragments to adjacent speech, never extend them
         // past the source interval or carry them over unrelated speech.
         for (let i = 0; i < result.length && result.length > 1; i++) {
           if (result[i].end - result[i].beg >= .6) continue;
           const first = i + 1 < result.length ? i : i - 1;
           const left = result[first], right = result[first + 1];
-          if ((s.previewBreaks || []).some(cut => left.end <= cut && cut < right.end)) continue;
+          if (breakTimes.some(cut => left.end <= cut && cut < right.end)) continue;
           if (right.beg - left.end > .15 || right.end - left.beg > 6) continue;
           const merged = CaptionLayout.paginateText(`${left.text} ${right.text}`, layout);
           if (merged.length !== 1) continue;
@@ -1322,13 +1325,48 @@
         !furthest.length || candidate.at(-1).source_end > furthest.at(-1).source_end
           ? candidate : furthest, []);
       const rangeStart = contiguous[0]?.source_start ?? rangeEnd;
-      const safe = CaptionLayout.completeRange(msg.source_text, rangeStart, rangeEnd);
       const normalize = text => text.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+      const allWords = contiguous.flatMap(item => item.words || []).filter(word =>
+        Array.isArray(word) && typeof word[2] === 'string');
+      const safe = CaptionLayout.completeRange(msg.source_text, rangeStart, rangeEnd);
       const before = normalize(sourceChars.slice(rangeStart, safe.start).join('')).length;
-      const through = normalize(sourceChars.slice(rangeStart, safe.end).join('')).length;
-      let offset = 0;
-      const timedWords = contiguous.flatMap(item => item.words || []).filter(word => {
-        if (!Array.isArray(word) || typeof word[2] !== 'string') return false;
+      const safeThrough = normalize(sourceChars.slice(rangeStart, safe.end).join('')).length;
+      // Only align the tail when the provider words actually describe this
+      // committed range. A missing or partial word list must keep the existing
+      // estimated-timing fallback for all of its text.
+      const wordsMatchRange = allWords.length > 0
+        && normalize(sourceChars.slice(rangeStart, rangeEnd).join(''))
+          === normalize(allWords.map(word => word[2]).join(''));
+      let offset = 0, wordThrough = before, startStraddles = false;
+      if (wordsMatchRange) {
+        for (const word of allWords) {
+          const start = offset;
+          offset += normalize(word[2]).length;
+          if (start < before && before < offset) startStraddles = true;
+          if (start >= before && offset <= safeThrough) wordThrough = offset;
+        }
+      }
+      // If safe.start falls inside a provider word, keep the pre-existing
+      // estimated-timing range instead of trimming its complete visible tail.
+      const tailAligned = wordsMatchRange && !startStraddles;
+      let safeEnd = safe.end;
+      if (tailAligned && wordThrough < safeThrough) {
+        // completeRange() can stop inside a provider word when captionTokens()
+        // joins two single-character words across a commit boundary (e.g. 的|嘛).
+        // Keeping that partial word in cue.text would make it disagree with
+        // cue.words; the next preview revision would then repaginate on
+        // estimated times and replay a page the viewer already read. Reserve the
+        // incomplete word for the next commit instead.
+        safeEnd = safe.start;
+        for (let count = 0; safeEnd < safe.end && count < wordThrough - before;) {
+          count += normalize(sourceChars[safeEnd]).length;
+          safeEnd++;
+        }
+        while (safeEnd < safe.end && !normalize(sourceChars[safeEnd]).length) safeEnd++;
+      }
+      const through = tailAligned ? wordThrough : safeThrough;
+      offset = 0;
+      const timedWords = allWords.filter(word => {
         const start = offset;
         offset += normalize(word[2]).length;
         return start >= before && offset <= through;
@@ -1336,13 +1374,20 @@
       const displayed = currentEl.originalPage;
       if (displayed?.source === cue && player.currentTime >= displayed.beg && player.currentTime < displayed.end)
         cue.previewBreaks = [...new Set([...(cue.previewBreaks || []), displayed.end])];
-      cue.text = sourceChars.slice(safe.start, safe.end).join('');
+      cue.text = sourceChars.slice(safe.start, safeEnd).join('');
       cue.words = timedWords;
       cue.beg = timedWords[0]?.[0] ?? contiguous[0]?.beg ?? msg.beg;
       cue.end = timedWords.at(-1)?.[1] ?? contiguous.at(-1)?.end ?? msg.end;
       cue.source_text = msg.source_text;
       cue.source_start = safe.start;
       cue.source_end = safe.end;
+      const tailCommit = contiguous.at(-1);
+      const tailFirst = tailCommit?.words?.[0], tailLast = tailCommit?.words?.at(-1);
+      // Only a short tail with known source text after it needs its own page edge; a complete short phrase keeps one page.
+      cue.pageBreakBeforeTail = contiguous.length > 1 && rangeEnd < sourceChars.length
+        && Number.isFinite(tailFirst?.[0]) && Number.isFinite(tailLast?.[1])
+        && tailLast[1] - tailFirst[0] < .6
+        ? tailFirst[0] : null;
       cue.unpreparedFrom = !cue.text.trim() ? cue.beg : safe.end < rangeEnd ? cue.end : null;
       const activePage = displayed?.source === cue;
       const readText = activePage ? displayed.text : cue.visibleText;
