@@ -269,6 +269,29 @@ test('issue103 measurement reuse is scoped to one call and follows font metric c
   assert.deepEqual(second.pages,first.pages);
   assert.equal(second.calls,first.calls);
   assert.ok(second.calls>0,'a later call must measure again instead of reading an older call\'s cache');
+  // Same font, only spacing changes: a separate measurer must add the spacing
+  // to measured widths and affect pagination weight without reusing widths
+  // measured for the spacing-0 measurer. This check runs before font scale is
+  // changed, so the font metric itself is held constant.
+  const spacingZero=layout.createTextMeasurer(config.font,0);
+  const canvasCount=canvases.length;
+  const spacingTwo=layout.createTextMeasurer(config.font,2);
+  assert.equal(canvases.length,canvasCount+1,'spacing-2 must use an independent measurer');
+  assert.notEqual(spacingTwo,spacingZero);
+  const spacingCanvas=canvases.at(-1);
+  const sample='学生聚集聊天';
+  const expectedSpacing=2*(Array.from(sample).length-1);
+  assert.ok(Math.abs((spacingTwo(sample)-spacingZero(sample))-expectedSpacing)<1e-9,
+   'only letterSpacing must change the sampled width');
+  const spacingStart=spacingCanvas.requested().length;
+  const spacedPages=layout.paginateTimedWords(ISSUE103.source.text,ISSUE103.source.alignedWords,
+   {maxWidth:config.maxWidth,measureText:spacingTwo,maxLines:config.maxLines});
+  assert.ok(spacingCanvas.requested().length-spacingStart>0,
+   'spacing-2 measurer must perform native measurements, not reuse old widths');
+  const totalWeight=pages=>pages.reduce((sum,page)=>sum+page.weight,0);
+  assert.ok(totalWeight(spacedPages)>totalWeight(first.pages),
+   'letterSpacing must increase pagination weight');
+  assert.notDeepEqual(spacedPages.map(page=>page.weight),first.pages.map(page=>page.weight));
   // A font that finishes loading between calls changes widths without changing
   // the font string; the next call must observe the new metrics.
   canvas.setScale(3);
