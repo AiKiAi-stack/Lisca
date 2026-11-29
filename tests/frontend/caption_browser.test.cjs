@@ -606,6 +606,68 @@ test('a preview with a real source range but missing or unmatched word times kee
   assert.equal(b.current.textContent,'Hello world',`${name}: after sync`);
  }
 });
+function replayTailFixture(fixtureCase){
+ const fixture=require('./fixtures/issue103-tail-duplicates.json');
+ const b=browser(fixture.layout),c=b.context;
+ const textAt=new Map();
+ for(const step of fixtureCase.steps){
+  c.player.currentTime=step.media_time;c.now=step.observed_after_ms;
+  if(step.message){if(step.message.type==='preview')b.preview(step.message);else b.push({...step.message,translated:false});}
+  b.tick(step.observed_after_ms);
+  textAt.set(step.observed_after_ms,c.currentEl.textContent);
+ }
+ const transitions=[];let previous=null;
+ for(const step of fixtureCase.steps){
+  const text=textAt.get(step.observed_after_ms);
+  if(text!==previous){if(text)transitions.push(text);previous=text;}
+ }
+ return {textAt,transitions};
+}
+test('a preview tail fragment does not appear early and then again inside its full word',()=>{
+ const fixture=require('./fixtures/issue103-tail-duplicates.json');
+ const fixtureCase=fixture.cases.find(item=>item.id==='s8-ming-tail');
+ const expected=fixtureCase.expected;
+ const {textAt,transitions}=replayTailFixture(fixtureCase);
+ const early=textAt.get(expected.early.observed_after_ms);
+ assert.equal(early,expected.early.text,
+  `the incomplete tail was shown before its full word: ${JSON.stringify(early)}`);
+ assert.equal(textAt.get(expected.later.observed_after_ms),expected.later.text,
+  'the completed word is missing from the later page');
+ assert.deepEqual(transitions,[expected.early.text,expected.later.text],
+  `the early fragment was replayed later: ${JSON.stringify(transitions)}`);
+});
+test('a short provisional preview tail does not show before its page',()=>{
+ const fixture=require('./fixtures/issue103-tail-duplicates.json');
+ const fixtureCase=fixture.cases.find(item=>item.id==='s59-dadao-tail');
+ const expected=fixtureCase.expected;
+ const {textAt,transitions}=replayTailFixture(fixtureCase);
+ assert.equal(textAt.get(expected.first.observed_after_ms),expected.first.text);
+ assert.equal(textAt.get(expected.before.observed_after_ms),expected.before.text);
+ for(const step of fixtureCase.steps){
+  if(step.observed_after_ms>=expected.later.observed_after_ms)break;
+  const text=textAt.get(step.observed_after_ms);
+  assert.ok(!text.includes('达到')||text.includes('达到减税'),
+   `a bare provisional tail was shown early at ${step.observed_after_ms} ms: ${JSON.stringify(text)}`);
+ }
+ assert.equal(textAt.get(expected.early.observed_after_ms),expected.early.text,
+  'the page lost the prefix when its provisional tail was held back');
+ assert.equal(textAt.get(expected.later.observed_after_ms),expected.later.text);
+ assert.deepEqual(transitions,[expected.first.text,expected.before.text,expected.early.text,expected.later.text],
+  `the provisional tail was replayed in a separate page: ${JSON.stringify(transitions)}`);
+ assert.equal(transitions.filter(text=>text.includes('达到减税')).length,1,
+  `the completed phrase appears more than once: ${JSON.stringify(transitions)}`);
+});
+test('a preview range crossing a provider word start keeps the visible complete token',()=>{
+ const b=browser(),c=b.context;c.player.currentTime=.5;
+ const message={type:'preview',sentence_id:1,commit_id:0,revision:1,
+  source_text:'abc def ghi',source_start:1,source_end:10,text:'bc def gh',
+  words:[[0,1,'bc def'],[1,2,'gh']],beg:0,end:2};
+ const cue=b.preview(message);
+ assert.ok(cue,'the preview is not dropped when safe.start crosses a provider word');
+ assert.equal(b.current.textContent,'def');
+ b.tick(0);
+ assert.equal(b.current.textContent,'def');
+});
 test('word-timed original pages retain quotes, punctuation, and symbols outside ASR tokens',()=>{
  const b=browser({playerWidth:260,fontSize:30});
  const text='“One very long sentence reached 100% on Friday, then every durable filter passed.”';

@@ -231,3 +231,142 @@ Node VM 边界：VM 的旧页结束在 904.26 秒，比真实 DOM 最后一个 r
 - `wordsMatchRange` 只覆盖“words 完整描述 committed range”的收紧场景；部分 words/起点落在 provider word 内部等既有回退行为保持不变，未新增实验。
 - 兼容用例使用 Codex 给出的同一条消息与 media=0.5；三种 words 形态覆盖空、缺省、无法对应。fixture 与 recording 身份未改；recording 实际 SHA-256 为 `1c35c24805202e…`，首字符笔误已由 host Codex 在 ba3 固定，本报告不重复改写。
 - `node_modules/`、`package.json`、`pnpm-lock.yaml` 为子树 setup 的未跟踪文件，不纳入交付。
+
+## 追加：两处 preview 短尾早显重复（4aa79ff 之后）
+
+基线 `4aa79ff59c40d0b59ae8d08905be99bd9eeb73e3`（保留前两个修复提交与全部失败原件）。本切片只处理 s8“明”、s59“达到”两处残留尾词可见重复：未启动浏览器/媒体解码/ASR/8002，未 commit/push；新日志全部另名，旧 `red-target.log`/`green-target.log`/`red-compat-optional-words.log` 哈希未变。
+
+### 真实序列与 RED
+
+同一真实 HTML VM/public `onPreview`/`onSubtitle` 入口重放真实事件。页面的 `setInterval(syncSubtitle, 100)` 与 DOM 50 ms 采样之间存在固定相位；用 `observed_after_ms % 100 === 51` 的 100 ms tick 后，VM 逐字复现真实 DOM 的媒体时间与页面文本（其余相位不匹配），故 fixture 采用该真实同步节奏，不是新门限。
+
+新增 `tests/frontend/fixtures/issue103-tail-duplicates.json`（2 例）与两条测试：
+
+- `a preview tail fragment does not appear early and then again inside its full word`（s8）
+- `a short provisional preview tail does not show before its page`（s59）
+
+fixture 保留所选 20/34 条真实 preview+final 事件的全部公开字段与到达顺序，tick 与 report `timeline_samples` 的 `observed_after_ms`/`media_time` 精确配对；`verify-tail-fixture.log` exit 0。fixture 无 session/URL/key。
+
+| 症状 | 真实 DOM 序列 | 基线 RED（同一 VM） |
+| --- | --- | --- |
+| s8“明” | 39851 ms 页尾“明”；40351 移除；media 38.379 再以“明年最低工资…”出现 | 39851 ms 显示 `…涌现人潮明`（`red-tail-s8-ming.log`，exit 1） |
+| s59“达到” | 1147051–.101 ms“如何透过制度化达到”；随后缩为“如何透过制度化”；media 1132.066“达到减税…” | 1147051 ms 显示“如何透过制度化达到”，早于该词 1131.95–1132.43 s（`red-tail-s59-dadao.log`，exit 1） |
+
+两条 RED 各自明确断言“已有可见前缀被拆出早显→消失→后续同一内容再现”；修复后分别 GREEN（`green-tail-s8-ming.log`/`green-tail-s59-dadao.log`，exit 0）。
+
+### 原因与区分实验
+
+三次短区分实验（本任务累计；每次观察都改变修复决定）：
+
+1. 同步节奏校准：50 ms tick 或其它 100 ms 相位不能复现真实页；`phase=51` 精确复现 s8/s59 全部真实页面与时间戳。决定：fixture 用它作为“真实可见采样”的驱动节奏。
+2. 页间大间隔分页（gap ≥1.5 s）：能拆开 s8 的“明”，但把真实句子停顿（29.75→31.47 s）也拆开，改变了原本正确的两行页。决定：放弃通用 gap 规则，避免误伤自然分句。
+3. 短尾 commit 不向后合并：只对“最后一个 commit 的 words 总时长 <0.6 s 且 cue 还有前文”加页边；s59 另发现 `<0.6 s` 合并保护只读 `previewBreaks`，会把该页边重新合并且以空格拼接，故保护改用本次实际 `breakTimes`。两例均不再早显，既有 125 条前端测试全绿。
+
+确认机制（两例同源）：非终稿 preview 的最后一个 commit 是短尾（s8“明”0.36 s；s59“达到”0.48 s）时，`paginateTimedWords` 为避免 <0.6 s 短页把它向后并入已显示的上一页；该词的实际语音时间远在其后，观众先看到它，下一 commit 到达后又重新分页把它移到后面的页，形成可见重复。s59 的后续源端逗号编辑使 commit 范围暂时失配，进一步触发页面缩短/重现；本次修复只保证短尾 commit 不向后合并，不改该源端改写语义。
+
+### 修复
+
+只改 `lisca/web/static/index.html`（10 行）：
+
+1. `onPreview()` 为 preview cue 记录 `pageBreakBeforeTail`：最后 contiguous commit 的 words 总时长 <0.6 s 且尚有前文时，取其第一个 word 起点。
+2. `captionSegments()` 对 preview cue 把该页边并入 `breakTimes`，并用同一 `breakTimes` 作为 <0.6 s 短页合并保护的判断，避免把刚保住的短尾重新合并。
+
+未改 `caption_presenter.js`/`caption_preview.py`、词时间、源文本、分页评分、等待预算、50/100 ms 采样或 collector；已审 Canvas 测宽优化保持。
+
+### GREEN 与兼容
+
+| 检查 | 结果 | 日志 |
+| --- | --- | --- |
+| 两条尾词回归 | 2/2 pass | `green-tail-s8-ming.log`/`green-tail-s59-dadao.log` |
+| s51 已读页重现、words 空/缺省/无法对应回退 | 2/2 pass | 既有 `green-target.log` 系列未改；本轮复跑通过 |
+| `caption_layout.test.cjs` | 15/15 pass | `green-caption-layout-tail.log` |
+| `caption_browser.test.cjs`（managed14 `822946e5…`） | 127/127 pass，0 skip | `green-caption-browser-tail.log` |
+| 全前端（同上身份） | 205/205 pass，0 skip | `green-all-frontend-tail.log` |
+
+兼容探针：s57“旗”空 commit 撤回窗口与基线逐字相同（`fixed-boundaries-tail.log`）；s51 仍不重现；现有撤回/替换、preview→final、resize/字距、seek 回看用例全绿。修复后真实序列：s8 早页不含“明”，media 38.379 只出现一次“明年最低工资…”；s59 `更要讨论`→`如何透过制度化`→空→`达到减税…` 各一次（`tail-duplicates-replay.log`）。
+
+### 最终身份
+
+| 文件 | blob | SHA-256 |
+| --- | --- | --- |
+| `lisca/web/static/index.html` | `484ca170f1d1f5c266ac8a63d799d5b56429a701` | `ba7edb44040d8efcb6a62d57cbfb49b1511f260e3df48056d8319a1f323933c1` |
+| `tests/frontend/caption_browser.test.cjs` | `a9a23ab359f102297d9d12b5649ed0222b7da038` | `7d4aaf16b5915d7f6db4d565a6b0088d60493ba50498a924b34d48c2fe96c4f8` |
+| `tests/frontend/fixtures/issue103-tail-duplicates.json` | `97215369df4ab46d700813267594440e14e568de` | `c9485eb5713c8228542faf18c33e44741f626a3823600dc3a019f18d059744da` |
+
+新日志（`logs/issue103-preview-reappearance/`）：
+
+- `red-tail-s8-ming.log` `e7c2f448…`；`red-tail-s59-dadao.log` `570d1125…`
+- `green-tail-s8-ming.log` `3005d252…`；`green-tail-s59-dadao.log` `0347afae…`
+- `green-caption-layout-tail.log` `eac8a64a…`；`green-caption-browser-tail.log` `6e85bba1…`；`green-all-frontend-tail.log` `fb09289f…`
+- `fixed-boundaries-tail.log` `bccb10cb…`；`tail-duplicates-replay.log` `d182276b…`；`fix-tail-duplicates-index.patch` `1f84783d…`
+- fixture 抽取/核对：`extract-tail-fixture.cjs` `5666a16d…`、`verify-tail-fixture.cjs` `6915ec9c…`、`verify-tail-fixture.log` `c69253b5…`
+
+### 保留未知与边界
+
+- 仍为离线 Node VM：没有真实 Chrome/像素复核；100 ms 相位 51 是对真实 DOM 序列的校准，不是产品参数。修复后的显示时刻由真实词时间与既有分页决定，未新增秒数门槛。
+- 修复只覆盖“最后 commit 为 <0.6 s 短尾”的非终稿 preview；更长的 provisional 尾、其他句子的类似重组未审计。`<0.6 s` 沿用分页现有常量，未改其含义。
+- s8 的“线→县”、s59 的“，”插入都是真实源端改写；本修复不伪装为撤回，也不改变其显示语义。
+- 不授予全片可读性、同步/覆盖或 #103 通过；`node_modules/`、`package.json`、`pnpm-lock.yaml` 为子树 setup 未跟踪文件，不纳入交付。
+
+## 追加：4aa 起点跨 provider word 兼容回归（Codex Review 补充）
+
+这是新代码兼容 Review 的独立问题，不与 s8/s59 的像素重复混同；不据此声称真实 provider 发送过该形状，也不扩为新的 provider/全片实验。`4aa79ff` 固定对象未改，未 commit/push/部署，仍不浏览器/媒体/ASR/8002。
+
+### 反例与 b9 契约
+
+Codex 给出的合法消息（media=0.5）：
+
+```json
+{"type":"preview","sentence_id":1,"commit_id":0,"revision":1,
+ "source_text":"abc def ghi","source_start":1,"source_end":10,"text":"bc def gh",
+ "words":[[0,1,"bc def"],[1,2,"gh"]],"beg":0,"end":2}
+```
+
+满足 `hasRange`、`wordsMatchRange`；`completeRange` 为 `safe.start=3`/`safe.end=8`，`before=2`、`safeThrough=5`。4aa 的新尾部对齐把 `wordThrough` 算成 2，进而把 `cue.text` 裁到只剩空格并返回 null；b9 则保留 `cue.text=" def "`、`words=[]` 并走既有 `estimatedCaptionWords` 回退，可见完整 token `def`（`probe-start-boundary.cjs` A/B 实测，媒体 0.5 s）。
+
+新增直接 spec 回归（`tests/frontend/caption_browser.test.cjs`）：
+
+```js
+test('a preview range crossing a provider word start keeps the visible complete token',()=>{ ... });
+```
+
+- 4aa RED：`red-start-boundary-token.log`，exit 1，`cue=null`、不可见。
+- 修订后 GREEN：`green-start-boundary-token.log`，exit 0，`cue` 非空且可见 `def`。
+
+### 修复
+
+只改 `lisca/web/static/index.html` 的既有 `onPreview()` 尾部对齐：扫描 provider words 的 normalized 累积区间时记录 `startStraddles`（`safe.start` 是否落在某个 provider word 内部）。仅当 `wordsMatchRange && !startStraddles` 时才收紧尾部；否则沿用 b9 的 `safe.end`/`safeThrough` 与原词过滤，保留该形状的估算回退。未改源文本、词时间、预算、采样、provider 或分页评分；起点侧底层估算问题未重写。
+
+s51 尾部对齐用例、s8/s59 短尾用例与 words 空/缺省/无法对应回退均保持通过；组合复跑 5/5 pass。
+
+### 最终身份与回归
+
+| 检查 | 结果 | 日志 |
+| --- | --- | --- |
+| 起点兼容回归 | 1/1 pass | `green-start-boundary-token.log` |
+| 组合定向（s51、words 回退、s8、s59、起点） | 5/5 pass | 见各 RED/GREEN 日志 |
+| `caption_layout.test.cjs` | 15/15 pass | `green-caption-layout-final.log` |
+| `caption_browser.test.cjs`（managed14 `822946e5…`） | 128/128 pass，0 skip | `green-caption-browser-final.log` |
+| 全前端（同上身份） | 206/206 pass，0 skip | `green-all-frontend-final.log` |
+
+当前最终工作树（相对 4aa，未提交）身份；上一节表格为加入本兼容修订前的历史身份：
+
+| 文件 | blob | SHA-256 |
+| --- | --- | --- |
+| `lisca/web/static/index.html` | `e8ef32e662d2e9c56bfa0dba3b43207b4fa3c03b` | `cee8704f42a570c28d2347a2ee413a52c434ac850a99cba1cd4531bfda2b5732` |
+| `tests/frontend/caption_browser.test.cjs` | `c216ffb47451bd0214de3d68055e061b1679684c` | `dadd06e3ec100cf7ba720bf466906758987ce8b769745f4eeea7dfff8ec92d0c` |
+| `tests/frontend/fixtures/issue103-tail-duplicates.json` | `97215369df4ab46d700813267594440e14e568de`（未改） | `c9485eb5713c8228542faf18c33e44741f626a3823600dc3a019f18d059744da` |
+
+新增日志与组合补丁（`logs/issue103-preview-reappearance/`）：
+
+- `red-start-boundary-token.log` `1359364f…`；`green-start-boundary-token.log` `508f80b3…`
+- `green-caption-layout-final.log` `e50ff959…`；`green-caption-browser-final.log` `54daf5db…`；`green-all-frontend-final.log` `f2796126…`
+- `probe-start-boundary.cjs` SHA-256 `81a4d65d552c6053216d6eef108d38c7b7537b5a29d13d7c5cd60653af646c3c`（b9/4aa A/B 探针）
+- `fix-all-three-index.patch` `8388d9c0…`（相对 4aa 的最终 69 行补丁；上一节 `fix-tail-duplicates-index.patch` 保留为 s8/s59 阶段历史）
+- s8/s59 原有 RED/GREEN 日志未覆盖（`red-tail-*`/`green-tail-*` 哈希与上一节一致）
+
+### 保留未知
+
+- 该形状在真实 provider 的出现频率没有证据；本次只固定 b9 已可显示的契约，不改变 provider 行为判断。
+- 起点侧未被 `completeRange` 覆盖的其它估算/对齐问题未修复；本修订只避免新尾部对齐在 `safe.start` 跨 provider word 时吞掉既有完整文本。
+- 仍为离线 Node VM；不授予全片可读性、同步/覆盖或 #103 通过。

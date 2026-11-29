@@ -1,0 +1,4326 @@
+{
+ "source": {
+  "recording": "zh-local-managed16.recording.json",
+  "recording_sha256": "1c35c24805202e387a8876ca36f1cf293d59c876b6b73fc891583279059a52f5",
+  "report": "zh-local-managed16.report.json",
+  "report_sha256": "a7556038908e383ad597a0082bececb1a4a2ed9c292744d07cba39c6bd14fb69",
+  "evidence_date": "2026-11-29"
+ },
+ "layout": {
+  "playerWidth": 1216,
+  "fontSize": 30,
+  "cssMaxWidth": "24em"
+ },
+ "cases": [
+  {
+   "id": "s8-ming-tail",
+   "sentence_id": 8,
+   "events": 20,
+   "expected": {
+    "early": {
+     "observed_after_ms": 39851,
+     "text": "川习闭门会议，中国官媒称习近平要求华府反台独\n中秋连假第一天，全台国道东流线涌现人潮"
+    },
+    "later": {
+     "observed_after_ms": 53051,
+     "text": "明年最低工资月薪3万零9万元，月薪两百零五元"
+    },
+    "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万零9万元，月薪两百零五元。"
+   },
+   "steps": [
+    {
+     "observed_after_ms": 31371,
+     "media_time": 16.67954,
+     "message": {
+      "type": "preview",
+      "beg": 24.75,
+      "end": 29.11,
+      "text": "川习闭门会议，中国官媒称习近平要求华府反",
+      "sentence_id": 8,
+      "words": [
+       [
+        25.11,
+        25.27,
+        "川"
+       ],
+       [
+        25.27,
+        25.47,
+        "习"
+       ],
+       [
+        25.47,
+        25.59,
+        "闭"
+       ],
+       [
+        25.59,
+        25.79,
+        "门"
+       ],
+       [
+        25.79,
+        26.11,
+        "会议"
+       ],
+       [
+        26.27,
+        26.63,
+        "中国"
+       ],
+       [
+        26.63,
+        26.75,
+        "官"
+       ],
+       [
+        26.75,
+        26.95,
+        "媒"
+       ],
+       [
+        26.95,
+        27.23,
+        "称"
+       ],
+       [
+        27.23,
+        27.71,
+        "习近平"
+       ],
+       [
+        27.71,
+        28.15,
+        "要"
+       ],
+       [
+        28.15,
+        28.376,
+        "求"
+       ],
+       [
+        28.376,
+        28.603,
+        "华"
+       ],
+       [
+        28.603,
+        28.83,
+        "府"
+       ],
+       [
+        28.83,
+        29.11,
+        "反"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独",
+      "source_start": 0,
+      "source_end": 20,
+      "commit_reason": "timeout",
+      "commit_id": 0,
+      "revision": 8,
+      "is_final": false,
+      "observed_after_ms": 31371
+     }
+    },
+    {
+     "observed_after_ms": 31523,
+     "media_time": 16.829546,
+     "message": {
+      "type": "preview",
+      "beg": 29.11,
+      "end": 29.95,
+      "text": "台独",
+      "sentence_id": 8,
+      "words": [
+       [
+        29.11,
+        29.35,
+        "台"
+       ],
+       [
+        29.35,
+        29.95,
+        "独"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独中秋联",
+      "source_start": 20,
+      "source_end": 22,
+      "commit_reason": "timeout",
+      "commit_id": 1,
+      "revision": 9,
+      "is_final": false,
+      "observed_after_ms": 31523
+     }
+    },
+    {
+     "observed_after_ms": 32223,
+     "media_time": 17.529554,
+     "message": {
+      "type": "preview",
+      "beg": 29.95,
+      "end": 31.95,
+      "text": "中秋联",
+      "sentence_id": 8,
+      "words": [
+       [
+        31.47,
+        31.63,
+        "中"
+       ],
+       [
+        31.63,
+        31.79,
+        "秋"
+       ],
+       [
+        31.79,
+        31.95,
+        "联"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独中秋联炸第一天",
+      "source_start": 22,
+      "source_end": 25,
+      "commit_reason": "timeout",
+      "commit_id": 2,
+      "revision": 10,
+      "is_final": false,
+      "observed_after_ms": 32223
+     }
+    },
+    {
+     "observed_after_ms": 32921,
+     "media_time": 18.22949,
+     "message": {
+      "type": "preview",
+      "beg": 29.11,
+      "end": 29.75,
+      "text": "台独",
+      "sentence_id": 8,
+      "words": [
+       [
+        29.11,
+        29.35,
+        "台"
+       ],
+       [
+        29.35,
+        29.75,
+        "独"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道",
+      "source_start": 20,
+      "source_end": 22,
+      "commit_reason": "timeout",
+      "commit_id": 1,
+      "revision": 11,
+      "is_final": false,
+      "observed_after_ms": 32921
+     }
+    },
+    {
+     "observed_after_ms": 33521,
+     "media_time": 18.829556,
+     "message": {
+      "type": "preview",
+      "beg": 31.47,
+      "end": 32.19,
+      "text": "。中秋连假",
+      "sentence_id": 8,
+      "words": [
+       [
+        31.47,
+        31.79,
+        "中秋"
+       ],
+       [
+        31.79,
+        31.95,
+        "连"
+       ],
+       [
+        31.95,
+        32.19,
+        "假"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流线",
+      "source_start": 22,
+      "source_end": 27,
+      "commit_reason": "timeout",
+      "commit_id": 2,
+      "revision": 12,
+      "is_final": false,
+      "observed_after_ms": 33521
+     }
+    },
+    {
+     "observed_after_ms": 33523,
+     "media_time": 18.829556,
+     "message": {
+      "type": "preview",
+      "beg": 32.19,
+      "end": 33.656,
+      "text": "第一天，全台国道",
+      "sentence_id": 8,
+      "words": [
+       [
+        32.19,
+        32.55,
+        "第"
+       ],
+       [
+        32.55,
+        32.59,
+        "一"
+       ],
+       [
+        32.59,
+        32.63,
+        "天"
+       ],
+       [
+        32.67,
+        32.87,
+        "全"
+       ],
+       [
+        32.87,
+        33.03,
+        "台"
+       ],
+       [
+        33.03,
+        33.51,
+        "国"
+       ],
+       [
+        33.51,
+        33.656,
+        "道"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流线",
+      "source_start": 27,
+      "source_end": 35,
+      "commit_reason": "timeout",
+      "commit_id": 3,
+      "revision": 12,
+      "is_final": false,
+      "observed_after_ms": 33523
+     }
+    },
+    {
+     "observed_after_ms": 34321,
+     "media_time": 19.629547,
+     "message": {
+      "type": "preview",
+      "beg": 32.19,
+      "end": 33.67,
+      "text": "第一天，全台国道",
+      "sentence_id": 8,
+      "words": [
+       [
+        32.19,
+        32.55,
+        "第"
+       ],
+       [
+        32.55,
+        32.59,
+        "一"
+       ],
+       [
+        32.59,
+        32.63,
+        "天"
+       ],
+       [
+        32.67,
+        32.87,
+        "全"
+       ],
+       [
+        32.87,
+        33.03,
+        "台"
+       ],
+       [
+        33.03,
+        33.51,
+        "国"
+       ],
+       [
+        33.51,
+        33.67,
+        "道"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流线永",
+      "source_start": 27,
+      "source_end": 35,
+      "commit_reason": "timeout",
+      "commit_id": 3,
+      "revision": 13,
+      "is_final": false,
+      "observed_after_ms": 34321
+     }
+    },
+    {
+     "observed_after_ms": 34322,
+     "media_time": 19.629547,
+     "message": {
+      "type": "preview",
+      "beg": 33.67,
+      "end": 34.47,
+      "text": "东流线",
+      "sentence_id": 8,
+      "words": [
+       [
+        33.67,
+        33.83,
+        "东"
+       ],
+       [
+        33.83,
+        33.99,
+        "流"
+       ],
+       [
+        33.99,
+        34.47,
+        "线"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流线永",
+      "source_start": 35,
+      "source_end": 38,
+      "commit_reason": "timeout",
+      "commit_id": 4,
+      "revision": 13,
+      "is_final": false,
+      "observed_after_ms": 34322
+     }
+    },
+    {
+     "observed_after_ms": 38422,
+     "media_time": 23.728799,
+     "message": {
+      "type": "preview",
+      "beg": 34.47,
+      "end": 35.95,
+      "text": "涌现人潮",
+      "sentence_id": 8,
+      "words": [
+       [
+        34.47,
+        35.15,
+        "涌现"
+       ],
+       [
+        35.15,
+        35.35,
+        "人"
+       ],
+       [
+        35.35,
+        35.95,
+        "潮"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流线涌现人潮明",
+      "source_start": 38,
+      "source_end": 42,
+      "commit_reason": "timeout",
+      "commit_id": 5,
+      "revision": 15,
+      "is_final": false,
+      "observed_after_ms": 38422
+     }
+    },
+    {
+     "observed_after_ms": 38451,
+     "media_time": 23.779561
+    },
+    {
+     "observed_after_ms": 38551,
+     "media_time": 23.879553
+    },
+    {
+     "observed_after_ms": 38651,
+     "media_time": 23.979564
+    },
+    {
+     "observed_after_ms": 38723,
+     "media_time": 24.029557,
+     "message": {
+      "type": "preview",
+      "beg": 35.95,
+      "end": 38.63,
+      "text": "明",
+      "sentence_id": 8,
+      "words": [
+       [
+        38.27,
+        38.63,
+        "明"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流线涌现人潮明最低工资",
+      "source_start": 42,
+      "source_end": 43,
+      "commit_reason": "timeout",
+      "commit_id": 6,
+      "revision": 16,
+      "is_final": false,
+      "observed_after_ms": 38723
+     }
+    },
+    {
+     "observed_after_ms": 38751,
+     "media_time": 24.079548
+    },
+    {
+     "observed_after_ms": 38851,
+     "media_time": 24.179543
+    },
+    {
+     "observed_after_ms": 38951,
+     "media_time": 24.279542
+    },
+    {
+     "observed_after_ms": 39051,
+     "media_time": 24.379545
+    },
+    {
+     "observed_after_ms": 39151,
+     "media_time": 24.479538
+    },
+    {
+     "observed_after_ms": 39251,
+     "media_time": 24.579545
+    },
+    {
+     "observed_after_ms": 39351,
+     "media_time": 24.679553
+    },
+    {
+     "observed_after_ms": 39451,
+     "media_time": 24.779602
+    },
+    {
+     "observed_after_ms": 39551,
+     "media_time": 24.87954
+    },
+    {
+     "observed_after_ms": 39651,
+     "media_time": 24.979539
+    },
+    {
+     "observed_after_ms": 39751,
+     "media_time": 25.079553
+    },
+    {
+     "observed_after_ms": 39851,
+     "media_time": 25.179539
+    },
+    {
+     "observed_after_ms": 39951,
+     "media_time": 25.279562
+    },
+    {
+     "observed_after_ms": 40051,
+     "media_time": 25.379543
+    },
+    {
+     "observed_after_ms": 40151,
+     "media_time": 25.479544
+    },
+    {
+     "observed_after_ms": 40251,
+     "media_time": 25.579529
+    },
+    {
+     "observed_after_ms": 40323,
+     "media_time": 25.629536,
+     "message": {
+      "type": "preview",
+      "beg": 33.67,
+      "end": 34.47,
+      "text": "东流县",
+      "sentence_id": 8,
+      "words": [
+       [
+        33.67,
+        33.83,
+        "东"
+       ],
+       [
+        33.83,
+        33.99,
+        "流"
+       ],
+       [
+        33.99,
+        34.47,
+        "县"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万元",
+      "source_start": 35,
+      "source_end": 38,
+      "commit_reason": "timeout",
+      "commit_id": 4,
+      "revision": 18,
+      "is_final": false,
+      "observed_after_ms": 40323
+     }
+    },
+    {
+     "observed_after_ms": 40324,
+     "media_time": 25.629536,
+     "message": {
+      "type": "preview",
+      "beg": 34.47,
+      "end": 35.71,
+      "text": "涌现人潮",
+      "sentence_id": 8,
+      "words": [
+       [
+        34.47,
+        35.15,
+        "涌现"
+       ],
+       [
+        35.15,
+        35.35,
+        "人"
+       ],
+       [
+        35.35,
+        35.71,
+        "潮"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万元",
+      "source_start": 38,
+      "source_end": 42,
+      "commit_reason": "timeout",
+      "commit_id": 5,
+      "revision": 18,
+      "is_final": false,
+      "observed_after_ms": 40324
+     }
+    },
+    {
+     "observed_after_ms": 40325,
+     "media_time": 25.629536,
+     "message": {
+      "type": "preview",
+      "beg": 38.27,
+      "end": 38.63,
+      "text": "。明年",
+      "sentence_id": 8,
+      "words": [
+       [
+        38.27,
+        38.63,
+        "明年"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万元",
+      "source_start": 42,
+      "source_end": 45,
+      "commit_reason": "timeout",
+      "commit_id": 6,
+      "revision": 18,
+      "is_final": false,
+      "observed_after_ms": 40325
+     }
+    },
+    {
+     "observed_after_ms": 40326,
+     "media_time": 25.629536,
+     "message": {
+      "type": "preview",
+      "beg": 38.63,
+      "end": 40.283,
+      "text": "最低工资月薪3万",
+      "sentence_id": 8,
+      "words": [
+       [
+        38.63,
+        38.91,
+        "最低"
+       ],
+       [
+        38.91,
+        39.27,
+        "工资"
+       ],
+       [
+        39.27,
+        39.67,
+        "月薪"
+       ],
+       [
+        39.67,
+        39.976,
+        "3"
+       ],
+       [
+        39.976,
+        40.283,
+        "万"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万元",
+      "source_start": 45,
+      "source_end": 53,
+      "commit_reason": "timeout",
+      "commit_id": 7,
+      "revision": 18,
+      "is_final": false,
+      "observed_after_ms": 40326
+     }
+    },
+    {
+     "observed_after_ms": 40351,
+     "media_time": 25.679553
+    },
+    {
+     "observed_after_ms": 40451,
+     "media_time": 25.779663
+    },
+    {
+     "observed_after_ms": 40551,
+     "media_time": 25.879541
+    },
+    {
+     "observed_after_ms": 40651,
+     "media_time": 25.979556
+    },
+    {
+     "observed_after_ms": 40751,
+     "media_time": 26.079543
+    },
+    {
+     "observed_after_ms": 40821,
+     "media_time": 26.129533,
+     "message": {
+      "type": "preview",
+      "beg": 38.63,
+      "end": 40.19,
+      "text": "最低工资月薪3万",
+      "sentence_id": 8,
+      "words": [
+       [
+        38.63,
+        38.91,
+        "最低"
+       ],
+       [
+        38.91,
+        39.27,
+        "工资"
+       ],
+       [
+        39.27,
+        39.63,
+        "月薪"
+       ],
+       [
+        39.63,
+        39.91,
+        "3"
+       ],
+       [
+        39.91,
+        40.19,
+        "万"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万元元，月薪",
+      "source_start": 45,
+      "source_end": 53,
+      "commit_reason": "timeout",
+      "commit_id": 7,
+      "revision": 19,
+      "is_final": false,
+      "observed_after_ms": 40821
+     }
+    },
+    {
+     "observed_after_ms": 40823,
+     "media_time": 26.129533,
+     "message": {
+      "type": "preview",
+      "beg": 40.19,
+      "end": 40.47,
+      "text": "元",
+      "sentence_id": 8,
+      "words": [
+       [
+        40.19,
+        40.47,
+        "元"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万元元，月薪",
+      "source_start": 53,
+      "source_end": 54,
+      "commit_reason": "timeout",
+      "commit_id": 8,
+      "revision": 19,
+      "is_final": false,
+      "observed_after_ms": 40823
+     }
+    },
+    {
+     "observed_after_ms": 40851,
+     "media_time": 26.179563
+    },
+    {
+     "observed_after_ms": 40951,
+     "media_time": 26.279535
+    },
+    {
+     "observed_after_ms": 41051,
+     "media_time": 26.379542
+    },
+    {
+     "observed_after_ms": 41151,
+     "media_time": 26.479537
+    },
+    {
+     "observed_after_ms": 41251,
+     "media_time": 26.579545
+    },
+    {
+     "observed_after_ms": 41351,
+     "media_time": 26.679559
+    },
+    {
+     "observed_after_ms": 41451,
+     "media_time": 26.77952
+    },
+    {
+     "observed_after_ms": 41551,
+     "media_time": 26.87953
+    },
+    {
+     "observed_after_ms": 41651,
+     "media_time": 26.979548
+    },
+    {
+     "observed_after_ms": 41723,
+     "media_time": 27.02954,
+     "message": {
+      "type": "preview",
+      "beg": 38.63,
+      "end": 39.995,
+      "text": "最低工资月薪3万",
+      "sentence_id": 8,
+      "words": [
+       [
+        38.63,
+        38.91,
+        "最低"
+       ],
+       [
+        38.91,
+        39.27,
+        "工资"
+       ],
+       [
+        39.27,
+        39.63,
+        "月薪"
+       ],
+       [
+        39.63,
+        39.812,
+        "3"
+       ],
+       [
+        39.812,
+        39.995,
+        "万"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万零9万元，月薪200",
+      "source_start": 45,
+      "source_end": 53,
+      "commit_reason": "timeout",
+      "commit_id": 7,
+      "revision": 20,
+      "is_final": false,
+      "observed_after_ms": 41723
+     }
+    },
+    {
+     "observed_after_ms": 41751,
+     "media_time": 27.079542
+    },
+    {
+     "observed_after_ms": 41851,
+     "media_time": 27.179547
+    },
+    {
+     "observed_after_ms": 41951,
+     "media_time": 27.279528
+    },
+    {
+     "observed_after_ms": 42051,
+     "media_time": 27.379509
+    },
+    {
+     "observed_after_ms": 42151,
+     "media_time": 27.479556
+    },
+    {
+     "observed_after_ms": 42251,
+     "media_time": 27.579523
+    },
+    {
+     "observed_after_ms": 42351,
+     "media_time": 27.67955
+    },
+    {
+     "observed_after_ms": 42451,
+     "media_time": 27.779581
+    },
+    {
+     "observed_after_ms": 42523,
+     "media_time": 27.829542,
+     "message": {
+      "type": "preview",
+      "beg": 39.995,
+      "end": 40.544,
+      "text": "零9万",
+      "sentence_id": 8,
+      "words": [
+       [
+        39.995,
+        40.178,
+        "零"
+       ],
+       [
+        40.178,
+        40.361,
+        "9"
+       ],
+       [
+        40.361,
+        40.544,
+        "万"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万零9万元，月薪2005元",
+      "source_start": 53,
+      "source_end": 56,
+      "commit_reason": "timeout",
+      "commit_id": 8,
+      "revision": 21,
+      "is_final": false,
+      "observed_after_ms": 42523
+     }
+    },
+    {
+     "observed_after_ms": 42523,
+     "media_time": 27.829542,
+     "message": {
+      "type": "preview",
+      "beg": 40.544,
+      "end": 41.59,
+      "text": "元，月薪",
+      "sentence_id": 8,
+      "words": [
+       [
+        40.544,
+        40.727,
+        "元"
+       ],
+       [
+        40.91,
+        41.59,
+        "月薪"
+       ]
+      ],
+      "source_text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万零9万元，月薪2005元",
+      "source_start": 56,
+      "source_end": 60,
+      "commit_reason": "timeout",
+      "commit_id": 9,
+      "revision": 21,
+      "is_final": false,
+      "observed_after_ms": 42523
+     }
+    },
+    {
+     "observed_after_ms": 42551,
+     "media_time": 27.879539
+    },
+    {
+     "observed_after_ms": 42651,
+     "media_time": 27.979577
+    },
+    {
+     "observed_after_ms": 42751,
+     "media_time": 28.079557
+    },
+    {
+     "observed_after_ms": 42851,
+     "media_time": 28.179532
+    },
+    {
+     "observed_after_ms": 42951,
+     "media_time": 28.279559
+    },
+    {
+     "observed_after_ms": 43051,
+     "media_time": 28.37954
+    },
+    {
+     "observed_after_ms": 43151,
+     "media_time": 28.479547
+    },
+    {
+     "observed_after_ms": 43251,
+     "media_time": 28.579538
+    },
+    {
+     "observed_after_ms": 43351,
+     "media_time": 28.679558
+    },
+    {
+     "observed_after_ms": 43451,
+     "media_time": 28.77955
+    },
+    {
+     "observed_after_ms": 43551,
+     "media_time": 28.87954
+    },
+    {
+     "observed_after_ms": 43651,
+     "media_time": 28.979543
+    },
+    {
+     "observed_after_ms": 43751,
+     "media_time": 29.07958
+    },
+    {
+     "observed_after_ms": 43851,
+     "media_time": 29.179585
+    },
+    {
+     "observed_after_ms": 43951,
+     "media_time": 29.279543
+    },
+    {
+     "observed_after_ms": 44051,
+     "media_time": 29.379551
+    },
+    {
+     "observed_after_ms": 44151,
+     "media_time": 29.479526
+    },
+    {
+     "observed_after_ms": 44251,
+     "media_time": 29.579541
+    },
+    {
+     "observed_after_ms": 44351,
+     "media_time": 29.67955
+    },
+    {
+     "observed_after_ms": 44451,
+     "media_time": 29.77956
+    },
+    {
+     "observed_after_ms": 44551,
+     "media_time": 29.879544
+    },
+    {
+     "observed_after_ms": 44622,
+     "media_time": 29.929543,
+     "message": {
+      "type": "subtitle",
+      "beg": 25.11,
+      "end": 42.63,
+      "text": "川习闭门会议，中国官媒称习近平要求华府反台独。中秋连假第一天，全台国道东流县涌现人潮。明年最低工资月薪3万零9万元，月薪两百零五元。",
+      "words": [
+       [
+        25.11,
+        25.27,
+        "川"
+       ],
+       [
+        25.27,
+        25.47,
+        "习"
+       ],
+       [
+        25.47,
+        25.59,
+        "闭"
+       ],
+       [
+        25.59,
+        25.79,
+        "门"
+       ],
+       [
+        25.79,
+        26.11,
+        "会议"
+       ],
+       [
+        26.27,
+        26.63,
+        "中国"
+       ],
+       [
+        26.63,
+        26.75,
+        "官"
+       ],
+       [
+        26.75,
+        26.95,
+        "媒"
+       ],
+       [
+        26.95,
+        27.23,
+        "称"
+       ],
+       [
+        27.23,
+        27.71,
+        "习近平"
+       ],
+       [
+        27.71,
+        28.15,
+        "要"
+       ],
+       [
+        28.15,
+        28.376,
+        "求"
+       ],
+       [
+        28.376,
+        28.603,
+        "华"
+       ],
+       [
+        28.603,
+        28.83,
+        "府"
+       ],
+       [
+        28.83,
+        29.11,
+        "反"
+       ],
+       [
+        29.11,
+        29.35,
+        "台"
+       ],
+       [
+        29.35,
+        29.75,
+        "独"
+       ],
+       [
+        31.47,
+        31.79,
+        "中秋"
+       ],
+       [
+        31.79,
+        31.95,
+        "连"
+       ],
+       [
+        31.95,
+        32.19,
+        "假"
+       ],
+       [
+        32.19,
+        32.55,
+        "第"
+       ],
+       [
+        32.55,
+        32.59,
+        "一"
+       ],
+       [
+        32.59,
+        32.63,
+        "天"
+       ],
+       [
+        32.67,
+        32.87,
+        "全"
+       ],
+       [
+        32.87,
+        33.03,
+        "台"
+       ],
+       [
+        33.03,
+        33.51,
+        "国"
+       ],
+       [
+        33.51,
+        33.67,
+        "道"
+       ],
+       [
+        33.67,
+        33.83,
+        "东"
+       ],
+       [
+        33.83,
+        33.99,
+        "流"
+       ],
+       [
+        33.99,
+        34.47,
+        "县"
+       ],
+       [
+        34.47,
+        35.15,
+        "涌现"
+       ],
+       [
+        35.15,
+        35.35,
+        "人"
+       ],
+       [
+        35.35,
+        35.71,
+        "潮"
+       ],
+       [
+        38.27,
+        38.63,
+        "明年"
+       ],
+       [
+        38.63,
+        38.91,
+        "最低"
+       ],
+       [
+        38.91,
+        39.27,
+        "工资"
+       ],
+       [
+        39.27,
+        39.63,
+        "月薪"
+       ],
+       [
+        39.63,
+        39.812,
+        "3"
+       ],
+       [
+        39.812,
+        39.995,
+        "万"
+       ],
+       [
+        39.995,
+        40.178,
+        "零"
+       ],
+       [
+        40.178,
+        40.361,
+        "9"
+       ],
+       [
+        40.361,
+        40.544,
+        "万"
+       ],
+       [
+        40.544,
+        40.727,
+        "元"
+       ],
+       [
+        40.91,
+        41.59,
+        "月薪"
+       ],
+       [
+        41.59,
+        41.83,
+        "两"
+       ],
+       [
+        41.83,
+        41.99,
+        "百"
+       ],
+       [
+        41.99,
+        42.15,
+        "零"
+       ],
+       [
+        42.15,
+        42.35,
+        "五"
+       ],
+       [
+        42.35,
+        42.63,
+        "元"
+       ]
+      ],
+      "is_final": true,
+      "sentence_id": 8,
+      "revision": 23,
+      "observed_after_ms": 44622
+     }
+    },
+    {
+     "observed_after_ms": 44651,
+     "media_time": 29.97956
+    },
+    {
+     "observed_after_ms": 44751,
+     "media_time": 30.079544
+    },
+    {
+     "observed_after_ms": 44851,
+     "media_time": 30.179526
+    },
+    {
+     "observed_after_ms": 44951,
+     "media_time": 30.279563
+    },
+    {
+     "observed_after_ms": 45051,
+     "media_time": 30.379542
+    },
+    {
+     "observed_after_ms": 45151,
+     "media_time": 30.479593
+    },
+    {
+     "observed_after_ms": 45251,
+     "media_time": 30.57958
+    },
+    {
+     "observed_after_ms": 45351,
+     "media_time": 30.679551
+    },
+    {
+     "observed_after_ms": 45451,
+     "media_time": 30.779545
+    },
+    {
+     "observed_after_ms": 45551,
+     "media_time": 30.879542
+    },
+    {
+     "observed_after_ms": 45651,
+     "media_time": 30.979545
+    },
+    {
+     "observed_after_ms": 45751,
+     "media_time": 31.079522
+    },
+    {
+     "observed_after_ms": 45851,
+     "media_time": 31.179559
+    },
+    {
+     "observed_after_ms": 45951,
+     "media_time": 31.279536
+    },
+    {
+     "observed_after_ms": 46051,
+     "media_time": 31.379599
+    },
+    {
+     "observed_after_ms": 46151,
+     "media_time": 31.479553
+    },
+    {
+     "observed_after_ms": 46251,
+     "media_time": 31.579543
+    },
+    {
+     "observed_after_ms": 46351,
+     "media_time": 31.679537
+    },
+    {
+     "observed_after_ms": 46451,
+     "media_time": 31.77954
+    },
+    {
+     "observed_after_ms": 46551,
+     "media_time": 31.879748
+    },
+    {
+     "observed_after_ms": 46651,
+     "media_time": 31.979554
+    },
+    {
+     "observed_after_ms": 46751,
+     "media_time": 32.079535
+    },
+    {
+     "observed_after_ms": 46851,
+     "media_time": 32.179544
+    },
+    {
+     "observed_after_ms": 46951,
+     "media_time": 32.279554
+    },
+    {
+     "observed_after_ms": 47051,
+     "media_time": 32.37954
+    },
+    {
+     "observed_after_ms": 47151,
+     "media_time": 32.479561
+    },
+    {
+     "observed_after_ms": 47251,
+     "media_time": 32.579537
+    },
+    {
+     "observed_after_ms": 47351,
+     "media_time": 32.679537
+    },
+    {
+     "observed_after_ms": 47451,
+     "media_time": 32.779542
+    },
+    {
+     "observed_after_ms": 47551,
+     "media_time": 32.879541
+    },
+    {
+     "observed_after_ms": 47651,
+     "media_time": 32.979538
+    },
+    {
+     "observed_after_ms": 47751,
+     "media_time": 33.079539
+    },
+    {
+     "observed_after_ms": 47851,
+     "media_time": 33.17955
+    },
+    {
+     "observed_after_ms": 47951,
+     "media_time": 33.279533
+    },
+    {
+     "observed_after_ms": 48051,
+     "media_time": 33.379546
+    },
+    {
+     "observed_after_ms": 48151,
+     "media_time": 33.479557
+    },
+    {
+     "observed_after_ms": 48251,
+     "media_time": 33.579535
+    },
+    {
+     "observed_after_ms": 48351,
+     "media_time": 33.679555
+    },
+    {
+     "observed_after_ms": 48451,
+     "media_time": 33.779546
+    },
+    {
+     "observed_after_ms": 48551,
+     "media_time": 33.879529
+    },
+    {
+     "observed_after_ms": 48651,
+     "media_time": 33.979532
+    },
+    {
+     "observed_after_ms": 48751,
+     "media_time": 34.079534
+    },
+    {
+     "observed_after_ms": 48851,
+     "media_time": 34.179541
+    },
+    {
+     "observed_after_ms": 48951,
+     "media_time": 34.279545
+    },
+    {
+     "observed_after_ms": 49051,
+     "media_time": 34.379553
+    },
+    {
+     "observed_after_ms": 49151,
+     "media_time": 34.479596
+    },
+    {
+     "observed_after_ms": 49251,
+     "media_time": 34.579539
+    },
+    {
+     "observed_after_ms": 49351,
+     "media_time": 34.679566
+    },
+    {
+     "observed_after_ms": 49451,
+     "media_time": 34.779556
+    },
+    {
+     "observed_after_ms": 49551,
+     "media_time": 34.879549
+    },
+    {
+     "observed_after_ms": 49651,
+     "media_time": 34.979531
+    },
+    {
+     "observed_after_ms": 49751,
+     "media_time": 35.079529
+    },
+    {
+     "observed_after_ms": 49851,
+     "media_time": 35.179537
+    },
+    {
+     "observed_after_ms": 49951,
+     "media_time": 35.279528
+    },
+    {
+     "observed_after_ms": 50051,
+     "media_time": 35.379545
+    },
+    {
+     "observed_after_ms": 50151,
+     "media_time": 35.479552
+    },
+    {
+     "observed_after_ms": 50251,
+     "media_time": 35.579529
+    },
+    {
+     "observed_after_ms": 50351,
+     "media_time": 35.679567
+    },
+    {
+     "observed_after_ms": 50451,
+     "media_time": 35.779558
+    },
+    {
+     "observed_after_ms": 50551,
+     "media_time": 35.879553
+    },
+    {
+     "observed_after_ms": 50651,
+     "media_time": 35.979553
+    },
+    {
+     "observed_after_ms": 50751,
+     "media_time": 36.079527
+    },
+    {
+     "observed_after_ms": 50851,
+     "media_time": 36.179544
+    },
+    {
+     "observed_after_ms": 50951,
+     "media_time": 36.279549
+    },
+    {
+     "observed_after_ms": 51051,
+     "media_time": 36.379539
+    },
+    {
+     "observed_after_ms": 51151,
+     "media_time": 36.479531
+    },
+    {
+     "observed_after_ms": 51251,
+     "media_time": 36.57953
+    },
+    {
+     "observed_after_ms": 51351,
+     "media_time": 36.679504
+    },
+    {
+     "observed_after_ms": 51451,
+     "media_time": 36.779547
+    },
+    {
+     "observed_after_ms": 51551,
+     "media_time": 36.879521
+    },
+    {
+     "observed_after_ms": 51651,
+     "media_time": 36.979542
+    },
+    {
+     "observed_after_ms": 51751,
+     "media_time": 37.079525
+    },
+    {
+     "observed_after_ms": 51851,
+     "media_time": 37.179537
+    },
+    {
+     "observed_after_ms": 51951,
+     "media_time": 37.279543
+    },
+    {
+     "observed_after_ms": 52051,
+     "media_time": 37.379544
+    },
+    {
+     "observed_after_ms": 52151,
+     "media_time": 37.479538
+    },
+    {
+     "observed_after_ms": 52251,
+     "media_time": 37.579549
+    },
+    {
+     "observed_after_ms": 52351,
+     "media_time": 37.679541
+    },
+    {
+     "observed_after_ms": 52451,
+     "media_time": 37.779554
+    },
+    {
+     "observed_after_ms": 52551,
+     "media_time": 37.87956
+    },
+    {
+     "observed_after_ms": 52651,
+     "media_time": 37.979542
+    },
+    {
+     "observed_after_ms": 52751,
+     "media_time": 38.079541
+    },
+    {
+     "observed_after_ms": 52851,
+     "media_time": 38.179558
+    },
+    {
+     "observed_after_ms": 52951,
+     "media_time": 38.27955
+    },
+    {
+     "observed_after_ms": 53051,
+     "media_time": 38.379534
+    },
+    {
+     "observed_after_ms": 53151,
+     "media_time": 38.479548
+    },
+    {
+     "observed_after_ms": 53251,
+     "media_time": 38.57954
+    },
+    {
+     "observed_after_ms": 53351,
+     "media_time": 38.679549
+    }
+   ]
+  },
+  {
+   "id": "s59-dadao-tail",
+   "sentence_id": 59,
+   "events": 34,
+   "expected": {
+    "early": {
+     "observed_after_ms": 1147051,
+     "text": "如何透过制度化"
+    },
+    "later": {
+     "observed_after_ms": 1148751,
+     "text": "达到减税、合理分配预算等等的制度"
+    },
+    "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化，达到减税、合理分配预算等等的制度。",
+    "before": {
+     "observed_after_ms": 1146451,
+     "text": "更要讨论"
+    },
+    "first": {
+     "observed_after_ms": 1145651,
+     "text": "这一些全民共享经济的一个成果。希望朝野在新的\n会期，不只是讨论一次要发多少钱"
+    }
+   },
+   "steps": [
+    {
+     "observed_after_ms": 1137351,
+     "media_time": 1120.665831
+    },
+    {
+     "observed_after_ms": 1137421,
+     "media_time": 1120.71582,
+     "message": {
+      "type": "preview",
+      "beg": 1105.55,
+      "end": 1107.03,
+      "text": "并具体说明裁员。",
+      "sentence_id": 59,
+      "words": [
+       [
+        1105.79,
+        1105.99,
+        "并"
+       ],
+       [
+        1105.99,
+        1106.31,
+        "具体"
+       ],
+       [
+        1106.31,
+        1106.67,
+        "说"
+       ],
+       [
+        1106.67,
+        1106.79,
+        "明"
+       ],
+       [
+        1106.79,
+        1106.91,
+        "裁"
+       ],
+       [
+        1106.91,
+        1107.03,
+        "员"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响",
+      "source_start": 0,
+      "source_end": 8,
+      "commit_reason": "sentence_end",
+      "commit_id": 0,
+      "revision": 4,
+      "is_final": false,
+      "observed_after_ms": 1137421
+     }
+    },
+    {
+     "observed_after_ms": 1137451,
+     "media_time": 1120.765821
+    },
+    {
+     "observed_after_ms": 1137551,
+     "media_time": 1120.865822
+    },
+    {
+     "observed_after_ms": 1137651,
+     "media_time": 1120.96582
+    },
+    {
+     "observed_after_ms": 1137751,
+     "media_time": 1121.065819
+    },
+    {
+     "observed_after_ms": 1137851,
+     "media_time": 1121.165826
+    },
+    {
+     "observed_after_ms": 1137951,
+     "media_time": 1121.26582
+    },
+    {
+     "observed_after_ms": 1138051,
+     "media_time": 1121.365831
+    },
+    {
+     "observed_after_ms": 1138151,
+     "media_time": 1121.465815
+    },
+    {
+     "observed_after_ms": 1138251,
+     "media_time": 1121.565816
+    },
+    {
+     "observed_after_ms": 1138351,
+     "media_time": 1121.665829
+    },
+    {
+     "observed_after_ms": 1138451,
+     "media_time": 1121.765826
+    },
+    {
+     "observed_after_ms": 1138551,
+     "media_time": 1121.865833
+    },
+    {
+     "observed_after_ms": 1138651,
+     "media_time": 1121.965828
+    },
+    {
+     "observed_after_ms": 1138751,
+     "media_time": 1122.065843
+    },
+    {
+     "observed_after_ms": 1138851,
+     "media_time": 1122.165827
+    },
+    {
+     "observed_after_ms": 1138951,
+     "media_time": 1122.265826
+    },
+    {
+     "observed_after_ms": 1139051,
+     "media_time": 1122.365817
+    },
+    {
+     "observed_after_ms": 1139151,
+     "media_time": 1122.465819
+    },
+    {
+     "observed_after_ms": 1139251,
+     "media_time": 1122.565812
+    },
+    {
+     "observed_after_ms": 1139351,
+     "media_time": 1122.665835
+    },
+    {
+     "observed_after_ms": 1139451,
+     "media_time": 1122.765825
+    },
+    {
+     "observed_after_ms": 1139551,
+     "media_time": 1122.865842
+    },
+    {
+     "observed_after_ms": 1139651,
+     "media_time": 1122.96583
+    },
+    {
+     "observed_after_ms": 1139751,
+     "media_time": 1123.06581
+    },
+    {
+     "observed_after_ms": 1139851,
+     "media_time": 1123.165846
+    },
+    {
+     "observed_after_ms": 1139951,
+     "media_time": 1123.265818
+    },
+    {
+     "observed_after_ms": 1140051,
+     "media_time": 1123.365816
+    },
+    {
+     "observed_after_ms": 1140151,
+     "media_time": 1123.465832
+    },
+    {
+     "observed_after_ms": 1140251,
+     "media_time": 1123.565816
+    },
+    {
+     "observed_after_ms": 1140351,
+     "media_time": 1123.665842
+    },
+    {
+     "observed_after_ms": 1140451,
+     "media_time": 1123.765883
+    },
+    {
+     "observed_after_ms": 1140551,
+     "media_time": 1123.865824
+    },
+    {
+     "observed_after_ms": 1140651,
+     "media_time": 1123.965829
+    },
+    {
+     "observed_after_ms": 1140751,
+     "media_time": 1124.065867
+    },
+    {
+     "observed_after_ms": 1140851,
+     "media_time": 1124.165832
+    },
+    {
+     "observed_after_ms": 1140951,
+     "media_time": 1124.265826
+    },
+    {
+     "observed_after_ms": 1141051,
+     "media_time": 1124.365838
+    },
+    {
+     "observed_after_ms": 1141151,
+     "media_time": 1124.465817
+    },
+    {
+     "observed_after_ms": 1141251,
+     "media_time": 1124.565839
+    },
+    {
+     "observed_after_ms": 1141351,
+     "media_time": 1124.665851
+    },
+    {
+     "observed_after_ms": 1141451,
+     "media_time": 1124.765825
+    },
+    {
+     "observed_after_ms": 1141551,
+     "media_time": 1124.865826
+    },
+    {
+     "observed_after_ms": 1141651,
+     "media_time": 1124.965964
+    },
+    {
+     "observed_after_ms": 1141751,
+     "media_time": 1125.065825
+    },
+    {
+     "observed_after_ms": 1141821,
+     "media_time": 1125.115818,
+     "message": {
+      "type": "preview",
+      "beg": 1107.03,
+      "end": 1114.19,
+      "text": "对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。",
+      "sentence_id": 59,
+      "words": [
+       [
+        1107.19,
+        1107.35,
+        "对"
+       ],
+       [
+        1107.35,
+        1107.67,
+        "其他"
+       ],
+       [
+        1107.67,
+        1107.99,
+        "支出"
+       ],
+       [
+        1107.99,
+        1108.39,
+        "的影响"
+       ],
+       [
+        1108.39,
+        1108.55,
+        "要"
+       ],
+       [
+        1108.55,
+        1108.75,
+        "讲"
+       ],
+       [
+        1108.75,
+        1109.15,
+        "清楚"
+       ],
+       [
+        1109.15,
+        1109.27,
+        "啊"
+       ],
+       [
+        1109.47,
+        1109.59,
+        "你"
+       ],
+       [
+        1109.59,
+        1109.87,
+        "不是"
+       ],
+       [
+        1109.87,
+        1110.03,
+        "说"
+       ],
+       [
+        1110.03,
+        1110.43,
+        "数字"
+       ],
+       [
+        1110.43,
+        1110.63,
+        "喊"
+       ],
+       [
+        1110.63,
+        1110.99,
+        "完了"
+       ],
+       [
+        1111.19,
+        1111.43,
+        "那"
+       ],
+       [
+        1111.43,
+        1111.71,
+        "账"
+       ],
+       [
+        1111.71,
+        1111.87,
+        "就"
+       ],
+       [
+        1111.87,
+        1112.15,
+        "全部"
+       ],
+       [
+        1112.15,
+        1112.63,
+        "留给"
+       ],
+       [
+        1112.63,
+        1112.83,
+        "啊"
+       ],
+       [
+        1112.83,
+        1113.11,
+        "行政"
+       ],
+       [
+        1113.11,
+        1113.27,
+        "院"
+       ],
+       [
+        1113.27,
+        1113.55,
+        "自己"
+       ],
+       [
+        1113.55,
+        1113.79,
+        "去"
+       ],
+       [
+        1113.79,
+        1114.19,
+        "算了"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设军工教",
+      "source_start": 8,
+      "source_end": 49,
+      "commit_reason": "sentence_end",
+      "commit_id": 1,
+      "revision": 18,
+      "is_final": false,
+      "observed_after_ms": 1141821
+     }
+    },
+    {
+     "observed_after_ms": 1141851,
+     "media_time": 1125.165844
+    },
+    {
+     "observed_after_ms": 1141951,
+     "media_time": 1125.265871
+    },
+    {
+     "observed_after_ms": 1142021,
+     "media_time": 1125.315808,
+     "message": {
+      "type": "preview",
+      "beg": 1107.19,
+      "end": 1114.19,
+      "text": "对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。",
+      "sentence_id": 59,
+      "words": [
+       [
+        1107.19,
+        1107.35,
+        "对"
+       ],
+       [
+        1107.35,
+        1107.67,
+        "其他"
+       ],
+       [
+        1107.67,
+        1107.99,
+        "支出"
+       ],
+       [
+        1107.99,
+        1108.39,
+        "的影响"
+       ],
+       [
+        1108.39,
+        1108.55,
+        "要"
+       ],
+       [
+        1108.55,
+        1108.75,
+        "讲"
+       ],
+       [
+        1108.75,
+        1109.15,
+        "清楚"
+       ],
+       [
+        1109.15,
+        1109.27,
+        "啊"
+       ],
+       [
+        1109.47,
+        1109.59,
+        "你"
+       ],
+       [
+        1109.59,
+        1109.87,
+        "不是"
+       ],
+       [
+        1109.87,
+        1110.03,
+        "说"
+       ],
+       [
+        1110.03,
+        1110.43,
+        "数字"
+       ],
+       [
+        1110.43,
+        1110.63,
+        "喊"
+       ],
+       [
+        1110.63,
+        1110.99,
+        "完了"
+       ],
+       [
+        1111.19,
+        1111.43,
+        "那"
+       ],
+       [
+        1111.43,
+        1111.71,
+        "账"
+       ],
+       [
+        1111.71,
+        1111.87,
+        "就"
+       ],
+       [
+        1111.87,
+        1112.15,
+        "全部"
+       ],
+       [
+        1112.15,
+        1112.63,
+        "留给"
+       ],
+       [
+        1112.63,
+        1112.83,
+        "啊"
+       ],
+       [
+        1112.83,
+        1113.11,
+        "行政"
+       ],
+       [
+        1113.11,
+        1113.27,
+        "院"
+       ],
+       [
+        1113.27,
+        1113.55,
+        "自己"
+       ],
+       [
+        1113.55,
+        1113.79,
+        "去"
+       ],
+       [
+        1113.79,
+        1114.19,
+        "算了"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设军工教调薪跟",
+      "source_start": 8,
+      "source_end": 49,
+      "commit_reason": "sentence_end",
+      "commit_id": 1,
+      "revision": 19,
+      "is_final": false,
+      "observed_after_ms": 1142021
+     }
+    },
+    {
+     "observed_after_ms": 1142051,
+     "media_time": 1125.36582
+    },
+    {
+     "observed_after_ms": 1142151,
+     "media_time": 1125.465845
+    },
+    {
+     "observed_after_ms": 1142251,
+     "media_time": 1125.565816
+    },
+    {
+     "observed_after_ms": 1142351,
+     "media_time": 1125.665824
+    },
+    {
+     "observed_after_ms": 1142451,
+     "media_time": 1125.765874
+    },
+    {
+     "observed_after_ms": 1142551,
+     "media_time": 1125.865949
+    },
+    {
+     "observed_after_ms": 1142651,
+     "media_time": 1125.965828
+    },
+    {
+     "observed_after_ms": 1142751,
+     "media_time": 1126.065805
+    },
+    {
+     "observed_after_ms": 1142851,
+     "media_time": 1126.16487
+    },
+    {
+     "observed_after_ms": 1142921,
+     "media_time": 1126.215809,
+     "message": {
+      "type": "preview",
+      "beg": 1114.19,
+      "end": 1121.39,
+      "text": "补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支",
+      "sentence_id": 59,
+      "words": [
+       [
+        1114.35,
+        1114.55,
+        "补"
+       ],
+       [
+        1114.55,
+        1114.75,
+        "发"
+       ],
+       [
+        1114.75,
+        1115.05,
+        "1"
+       ],
+       [
+        1115.05,
+        1115.35,
+        "万"
+       ],
+       [
+        1115.35,
+        1115.65,
+        "是"
+       ],
+       [
+        1115.65,
+        1115.95,
+        "在"
+       ],
+       [
+        1115.95,
+        1116.15,
+        "你"
+       ],
+       [
+        1116.15,
+        1116.55,
+        "政府"
+       ],
+       [
+        1116.55,
+        1116.79,
+        "编"
+       ],
+       [
+        1116.79,
+        1117.03,
+        "列"
+       ],
+       [
+        1117.03,
+        1117.35,
+        "完"
+       ],
+       [
+        1117.35,
+        1118.03,
+        "国防"
+       ],
+       [
+        1118.03,
+        1118.47,
+        "建设"
+       ],
+       [
+        1118.63,
+        1118.99,
+        "军工"
+       ],
+       [
+        1118.99,
+        1119.23,
+        "教"
+       ],
+       [
+        1119.23,
+        1119.47,
+        "调"
+       ],
+       [
+        1119.47,
+        1119.75,
+        "薪"
+       ],
+       [
+        1119.75,
+        1120.23,
+        "跟"
+       ],
+       [
+        1120.23,
+        1120.71,
+        "民生"
+       ],
+       [
+        1120.71,
+        1120.95,
+        "等"
+       ],
+       [
+        1120.95,
+        1121.07,
+        "必"
+       ],
+       [
+        1121.07,
+        1121.27,
+        "要"
+       ],
+       [
+        1121.27,
+        1121.39,
+        "支"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后",
+      "source_start": 49,
+      "source_end": 78,
+      "commit_reason": "timeout",
+      "commit_id": 2,
+      "revision": 22,
+      "is_final": false,
+      "observed_after_ms": 1142921
+     }
+    },
+    {
+     "observed_after_ms": 1142951,
+     "media_time": 1126.26581
+    },
+    {
+     "observed_after_ms": 1143051,
+     "media_time": 1126.365824
+    },
+    {
+     "observed_after_ms": 1143122,
+     "media_time": 1126.414025,
+     "message": {
+      "type": "preview",
+      "beg": 1114.35,
+      "end": 1121.67,
+      "text": "补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出",
+      "sentence_id": 59,
+      "words": [
+       [
+        1114.35,
+        1114.55,
+        "补"
+       ],
+       [
+        1114.55,
+        1114.75,
+        "发"
+       ],
+       [
+        1114.75,
+        1115.05,
+        "1"
+       ],
+       [
+        1115.05,
+        1115.35,
+        "万"
+       ],
+       [
+        1115.35,
+        1115.65,
+        "是"
+       ],
+       [
+        1115.65,
+        1115.95,
+        "在"
+       ],
+       [
+        1115.95,
+        1116.15,
+        "你"
+       ],
+       [
+        1116.15,
+        1116.55,
+        "政府"
+       ],
+       [
+        1116.55,
+        1116.79,
+        "编"
+       ],
+       [
+        1116.79,
+        1117.03,
+        "列"
+       ],
+       [
+        1117.03,
+        1117.35,
+        "完"
+       ],
+       [
+        1117.35,
+        1118.03,
+        "国防"
+       ],
+       [
+        1118.03,
+        1118.47,
+        "建设"
+       ],
+       [
+        1118.63,
+        1118.99,
+        "军工"
+       ],
+       [
+        1118.99,
+        1119.23,
+        "教"
+       ],
+       [
+        1119.23,
+        1119.47,
+        "调"
+       ],
+       [
+        1119.47,
+        1119.75,
+        "薪"
+       ],
+       [
+        1119.75,
+        1120.23,
+        "跟"
+       ],
+       [
+        1120.23,
+        1120.71,
+        "民生"
+       ],
+       [
+        1120.71,
+        1120.95,
+        "等"
+       ],
+       [
+        1120.95,
+        1121.27,
+        "必要"
+       ],
+       [
+        1121.27,
+        1121.67,
+        "支出"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全",
+      "source_start": 49,
+      "source_end": 79,
+      "commit_reason": "timeout",
+      "commit_id": 2,
+      "revision": 23,
+      "is_final": false,
+      "observed_after_ms": 1143122
+     }
+    },
+    {
+     "observed_after_ms": 1143123,
+     "media_time": 1126.414025,
+     "message": {
+      "type": "preview",
+      "beg": 1121.67,
+      "end": 1121.99,
+      "text": "以后",
+      "sentence_id": 59,
+      "words": [
+       [
+        1121.67,
+        1121.99,
+        "以后"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全",
+      "source_start": 79,
+      "source_end": 81,
+      "commit_reason": "timeout",
+      "commit_id": 3,
+      "revision": 23,
+      "is_final": false,
+      "observed_after_ms": 1143123
+     }
+    },
+    {
+     "observed_after_ms": 1143151,
+     "media_time": 1126.465822
+    },
+    {
+     "observed_after_ms": 1143251,
+     "media_time": 1126.56582
+    },
+    {
+     "observed_after_ms": 1143351,
+     "media_time": 1126.665765
+    },
+    {
+     "observed_after_ms": 1143423,
+     "media_time": 1126.715811,
+     "message": {
+      "type": "preview",
+      "beg": 1121.99,
+      "end": 1122.87,
+      "text": "，这一些全",
+      "sentence_id": 59,
+      "words": [
+       [
+        1122.23,
+        1122.51,
+        "这"
+       ],
+       [
+        1122.51,
+        1122.63,
+        "一"
+       ],
+       [
+        1122.63,
+        1122.75,
+        "些"
+       ],
+       [
+        1122.75,
+        1122.87,
+        "全"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经",
+      "source_start": 81,
+      "source_end": 86,
+      "commit_reason": "timeout",
+      "commit_id": 4,
+      "revision": 24,
+      "is_final": false,
+      "observed_after_ms": 1143423
+     }
+    },
+    {
+     "observed_after_ms": 1143451,
+     "media_time": 1126.765959
+    },
+    {
+     "observed_after_ms": 1143551,
+     "media_time": 1126.865799
+    },
+    {
+     "observed_after_ms": 1143651,
+     "media_time": 1126.96582
+    },
+    {
+     "observed_after_ms": 1143723,
+     "media_time": 1127.015815,
+     "message": {
+      "type": "preview",
+      "beg": 1122.23,
+      "end": 1122.83,
+      "text": "，这一些全",
+      "sentence_id": 59,
+      "words": [
+       [
+        1122.23,
+        1122.51,
+        "这"
+       ],
+       [
+        1122.51,
+        1122.616,
+        "一"
+       ],
+       [
+        1122.616,
+        1122.723,
+        "些"
+       ],
+       [
+        1122.723,
+        1122.83,
+        "全"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果",
+      "source_start": 81,
+      "source_end": 86,
+      "commit_reason": "timeout",
+      "commit_id": 4,
+      "revision": 25,
+      "is_final": false,
+      "observed_after_ms": 1143723
+     }
+    },
+    {
+     "observed_after_ms": 1143723,
+     "media_time": 1127.015815,
+     "message": {
+      "type": "preview",
+      "beg": 1122.83,
+      "end": 1123.59,
+      "text": "民共享经",
+      "sentence_id": 59,
+      "words": [
+       [
+        1122.83,
+        1123.07,
+        "民"
+       ],
+       [
+        1123.07,
+        1123.19,
+        "共"
+       ],
+       [
+        1123.19,
+        1123.47,
+        "享"
+       ],
+       [
+        1123.47,
+        1123.59,
+        "经"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果",
+      "source_start": 86,
+      "source_end": 90,
+      "commit_reason": "timeout",
+      "commit_id": 5,
+      "revision": 25,
+      "is_final": false,
+      "observed_after_ms": 1143723
+     }
+    },
+    {
+     "observed_after_ms": 1143751,
+     "media_time": 1127.065812
+    },
+    {
+     "observed_after_ms": 1143851,
+     "media_time": 1127.165009
+    },
+    {
+     "observed_after_ms": 1143951,
+     "media_time": 1127.265834
+    },
+    {
+     "observed_after_ms": 1144022,
+     "media_time": 1127.31581,
+     "message": {
+      "type": "preview",
+      "beg": 1122.23,
+      "end": 1122.96,
+      "text": "，这一些全",
+      "sentence_id": 59,
+      "words": [
+       [
+        1122.23,
+        1122.51,
+        "这"
+       ],
+       [
+        1122.51,
+        1122.66,
+        "一"
+       ],
+       [
+        1122.66,
+        1122.81,
+        "些"
+       ],
+       [
+        1122.81,
+        1122.96,
+        "全"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望",
+      "source_start": 81,
+      "source_end": 86,
+      "commit_reason": "timeout",
+      "commit_id": 4,
+      "revision": 26,
+      "is_final": false,
+      "observed_after_ms": 1144022
+     }
+    },
+    {
+     "observed_after_ms": 1144022,
+     "media_time": 1127.31581,
+     "message": {
+      "type": "preview",
+      "beg": 1122.96,
+      "end": 1123.75,
+      "text": "民共享经济",
+      "sentence_id": 59,
+      "words": [
+       [
+        1122.96,
+        1123.11,
+        "民"
+       ],
+       [
+        1123.11,
+        1123.47,
+        "共享"
+       ],
+       [
+        1123.47,
+        1123.75,
+        "经济"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望",
+      "source_start": 86,
+      "source_end": 91,
+      "commit_reason": "timeout",
+      "commit_id": 5,
+      "revision": 26,
+      "is_final": false,
+      "observed_after_ms": 1144022
+     }
+    },
+    {
+     "observed_after_ms": 1144023,
+     "media_time": 1127.31581,
+     "message": {
+      "type": "preview",
+      "beg": 1123.75,
+      "end": 1124.43,
+      "text": "的一个成果",
+      "sentence_id": 59,
+      "words": [
+       [
+        1123.75,
+        1124.07,
+        "的"
+       ],
+       [
+        1124.07,
+        1124.16,
+        "一"
+       ],
+       [
+        1124.16,
+        1124.25,
+        "个"
+       ],
+       [
+        1124.25,
+        1124.34,
+        "成"
+       ],
+       [
+        1124.34,
+        1124.43,
+        "果"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望",
+      "source_start": 91,
+      "source_end": 96,
+      "commit_reason": "timeout",
+      "commit_id": 6,
+      "revision": 26,
+      "is_final": false,
+      "observed_after_ms": 1144023
+     }
+    },
+    {
+     "observed_after_ms": 1144051,
+     "media_time": 1127.365815
+    },
+    {
+     "observed_after_ms": 1144123,
+     "media_time": 1127.415808,
+     "message": {
+      "type": "preview",
+      "beg": 1124.43,
+      "end": 1125.03,
+      "text": "。希望",
+      "sentence_id": 59,
+      "words": [
+       [
+        1124.67,
+        1125.03,
+        "希望"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝也在希",
+      "source_start": 96,
+      "source_end": 99,
+      "commit_reason": "timeout",
+      "commit_id": 7,
+      "revision": 27,
+      "is_final": false,
+      "observed_after_ms": 1144123
+     }
+    },
+    {
+     "observed_after_ms": 1144151,
+     "media_time": 1127.465838
+    },
+    {
+     "observed_after_ms": 1144222,
+     "media_time": 1127.515824,
+     "message": {
+      "type": "preview",
+      "beg": 1124.71,
+      "end": 1125.03,
+      "text": "。希望",
+      "sentence_id": 59,
+      "words": [
+       [
+        1124.71,
+        1125.03,
+        "希望"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝也在希的惠旗",
+      "source_start": 96,
+      "source_end": 99,
+      "commit_reason": "timeout",
+      "commit_id": 7,
+      "revision": 28,
+      "is_final": false,
+      "observed_after_ms": 1144222
+     }
+    },
+    {
+     "observed_after_ms": 1144223,
+     "media_time": 1127.515824,
+     "message": {
+      "type": "preview",
+      "beg": 1125.03,
+      "end": 1125.87,
+      "text": "朝也在希",
+      "sentence_id": 59,
+      "words": [
+       [
+        1125.03,
+        1125.23,
+        "朝"
+       ],
+       [
+        1125.23,
+        1125.43,
+        "也"
+       ],
+       [
+        1125.43,
+        1125.67,
+        "在"
+       ],
+       [
+        1125.67,
+        1125.87,
+        "希"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝也在希的惠旗",
+      "source_start": 99,
+      "source_end": 103,
+      "commit_reason": "timeout",
+      "commit_id": 8,
+      "revision": 28,
+      "is_final": false,
+      "observed_after_ms": 1144223
+     }
+    },
+    {
+     "observed_after_ms": 1144251,
+     "media_time": 1127.565865
+    },
+    {
+     "observed_after_ms": 1144351,
+     "media_time": 1127.66566
+    },
+    {
+     "observed_after_ms": 1144451,
+     "media_time": 1127.76581
+    },
+    {
+     "observed_after_ms": 1144551,
+     "media_time": 1127.865798
+    },
+    {
+     "observed_after_ms": 1144651,
+     "media_time": 1127.965821
+    },
+    {
+     "observed_after_ms": 1144723,
+     "media_time": 1128.01581,
+     "message": {
+      "type": "preview",
+      "beg": 1122.23,
+      "end": 1122.93,
+      "text": "，这一些全",
+      "sentence_id": 59,
+      "words": [
+       [
+        1122.23,
+        1122.51,
+        "这"
+       ],
+       [
+        1122.51,
+        1122.65,
+        "一"
+       ],
+       [
+        1122.65,
+        1122.79,
+        "些"
+       ],
+       [
+        1122.79,
+        1122.93,
+        "全"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期不只是",
+      "source_start": 81,
+      "source_end": 86,
+      "commit_reason": "timeout",
+      "commit_id": 4,
+      "revision": 29,
+      "is_final": false,
+      "observed_after_ms": 1144723
+     }
+    },
+    {
+     "observed_after_ms": 1144723,
+     "media_time": 1128.01581,
+     "message": {
+      "type": "preview",
+      "beg": 1122.93,
+      "end": 1123.75,
+      "text": "民共享经济",
+      "sentence_id": 59,
+      "words": [
+       [
+        1122.93,
+        1123.07,
+        "民"
+       ],
+       [
+        1123.07,
+        1123.47,
+        "共享"
+       ],
+       [
+        1123.47,
+        1123.75,
+        "经济"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期不只是",
+      "source_start": 86,
+      "source_end": 91,
+      "commit_reason": "timeout",
+      "commit_id": 5,
+      "revision": 29,
+      "is_final": false,
+      "observed_after_ms": 1144723
+     }
+    },
+    {
+     "observed_after_ms": 1144751,
+     "media_time": 1128.065828
+    },
+    {
+     "observed_after_ms": 1144823,
+     "media_time": 1128.115823,
+     "message": {
+      "type": "preview",
+      "beg": 1125.03,
+      "end": 1126.07,
+      "text": "朝野在新的",
+      "sentence_id": 59,
+      "words": [
+       [
+        1125.03,
+        1125.23,
+        "朝"
+       ],
+       [
+        1125.23,
+        1125.43,
+        "野"
+       ],
+       [
+        1125.43,
+        1125.67,
+        "在"
+       ],
+       [
+        1125.67,
+        1126.07,
+        "新的"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期不只是讨论一次",
+      "source_start": 99,
+      "source_end": 104,
+      "commit_reason": "timeout",
+      "commit_id": 8,
+      "revision": 30,
+      "is_final": false,
+      "observed_after_ms": 1144823
+     }
+    },
+    {
+     "observed_after_ms": 1144824,
+     "media_time": 1128.115823,
+     "message": {
+      "type": "preview",
+      "beg": 1126.07,
+      "end": 1127.31,
+      "text": "会期不只是",
+      "sentence_id": 59,
+      "words": [
+       [
+        1126.07,
+        1126.31,
+        "会"
+       ],
+       [
+        1126.31,
+        1126.75,
+        "期"
+       ],
+       [
+        1126.75,
+        1127.31,
+        "不只是"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期不只是讨论一次",
+      "source_start": 104,
+      "source_end": 109,
+      "commit_reason": "timeout",
+      "commit_id": 9,
+      "revision": 30,
+      "is_final": false,
+      "observed_after_ms": 1144824
+     }
+    },
+    {
+     "observed_after_ms": 1144851,
+     "media_time": 1128.165816
+    },
+    {
+     "observed_after_ms": 1144951,
+     "media_time": 1128.265803
+    },
+    {
+     "observed_after_ms": 1145023,
+     "media_time": 1128.31581,
+     "message": {
+      "type": "preview",
+      "beg": 1127.31,
+      "end": 1128.07,
+      "text": "讨论一次",
+      "sentence_id": 59,
+      "words": [
+       [
+        1127.31,
+        1127.47,
+        "讨"
+       ],
+       [
+        1127.47,
+        1127.75,
+        "论"
+       ],
+       [
+        1127.75,
+        1127.87,
+        "一"
+       ],
+       [
+        1127.87,
+        1128.07,
+        "次"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期不只是讨论一次要发多",
+      "source_start": 109,
+      "source_end": 113,
+      "commit_reason": "timeout",
+      "commit_id": 10,
+      "revision": 31,
+      "is_final": false,
+      "observed_after_ms": 1145023
+     }
+    },
+    {
+     "observed_after_ms": 1145051,
+     "media_time": 1128.365819
+    },
+    {
+     "observed_after_ms": 1145151,
+     "media_time": 1128.465818
+    },
+    {
+     "observed_after_ms": 1145251,
+     "media_time": 1128.565816
+    },
+    {
+     "observed_after_ms": 1145351,
+     "media_time": 1128.665824
+    },
+    {
+     "observed_after_ms": 1145451,
+     "media_time": 1128.765812
+    },
+    {
+     "observed_after_ms": 1145551,
+     "media_time": 1128.865818
+    },
+    {
+     "observed_after_ms": 1145622,
+     "media_time": 1128.915808,
+     "message": {
+      "type": "preview",
+      "beg": 1126.07,
+      "end": 1127.31,
+      "text": "会期，不只是",
+      "sentence_id": 59,
+      "words": [
+       [
+        1126.07,
+        1126.31,
+        "会"
+       ],
+       [
+        1126.31,
+        1126.51,
+        "期"
+       ],
+       [
+        1126.75,
+        1127.31,
+        "不只是"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱更要讨",
+      "source_start": 104,
+      "source_end": 110,
+      "commit_reason": "timeout",
+      "commit_id": 9,
+      "revision": 33,
+      "is_final": false,
+      "observed_after_ms": 1145622
+     }
+    },
+    {
+     "observed_after_ms": 1145622,
+     "media_time": 1128.915808,
+     "message": {
+      "type": "preview",
+      "beg": 1127.31,
+      "end": 1128.07,
+      "text": "讨论一次",
+      "sentence_id": 59,
+      "words": [
+       [
+        1127.31,
+        1127.75,
+        "讨论"
+       ],
+       [
+        1127.75,
+        1128.07,
+        "一次"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱更要讨",
+      "source_start": 110,
+      "source_end": 114,
+      "commit_reason": "timeout",
+      "commit_id": 10,
+      "revision": 33,
+      "is_final": false,
+      "observed_after_ms": 1145622
+     }
+    },
+    {
+     "observed_after_ms": 1145632,
+     "media_time": 1128.965833,
+     "message": {
+      "type": "preview",
+      "beg": 1128.07,
+      "end": 1129.47,
+      "text": "要发多少钱",
+      "sentence_id": 59,
+      "words": [
+       [
+        1128.07,
+        1128.27,
+        "要"
+       ],
+       [
+        1128.27,
+        1128.51,
+        "发"
+       ],
+       [
+        1128.51,
+        1129.47,
+        "多少钱"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱更要讨",
+      "source_start": 114,
+      "source_end": 119,
+      "commit_reason": "timeout",
+      "commit_id": 11,
+      "revision": 33,
+      "is_final": false,
+      "observed_after_ms": 1145632
+     }
+    },
+    {
+     "observed_after_ms": 1145651,
+     "media_time": 1128.965833
+    },
+    {
+     "observed_after_ms": 1145724,
+     "media_time": 1129.015771,
+     "message": {
+      "type": "preview",
+      "beg": 1129.47,
+      "end": 1130.03,
+      "text": "更要讨",
+      "sentence_id": 59,
+      "words": [
+       [
+        1129.47,
+        1129.71,
+        "更"
+       ],
+       [
+        1129.71,
+        1129.91,
+        "要"
+       ],
+       [
+        1129.91,
+        1130.03,
+        "讨"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱更要讨論如何透",
+      "source_start": 119,
+      "source_end": 122,
+      "commit_reason": "timeout",
+      "commit_id": 12,
+      "revision": 34,
+      "is_final": false,
+      "observed_after_ms": 1145724
+     }
+    },
+    {
+     "observed_after_ms": 1145751,
+     "media_time": 1129.065838
+    },
+    {
+     "observed_after_ms": 1145851,
+     "media_time": 1129.165428
+    },
+    {
+     "observed_after_ms": 1145951,
+     "media_time": 1129.265821
+    },
+    {
+     "observed_after_ms": 1146051,
+     "media_time": 1129.36581
+    },
+    {
+     "observed_after_ms": 1146151,
+     "media_time": 1129.46581
+    },
+    {
+     "observed_after_ms": 1146224,
+     "media_time": 1129.515814,
+     "message": {
+      "type": "preview",
+      "beg": 1128.07,
+      "end": 1129.15,
+      "text": "要发多少钱",
+      "sentence_id": 59,
+      "words": [
+       [
+        1128.07,
+        1128.27,
+        "要"
+       ],
+       [
+        1128.27,
+        1128.51,
+        "发"
+       ],
+       [
+        1128.51,
+        1129.15,
+        "多少钱"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化",
+      "source_start": 114,
+      "source_end": 119,
+      "commit_reason": "timeout",
+      "commit_id": 11,
+      "revision": 35,
+      "is_final": false,
+      "observed_after_ms": 1146224
+     }
+    },
+    {
+     "observed_after_ms": 1146251,
+     "media_time": 1129.56584
+    },
+    {
+     "observed_after_ms": 1146351,
+     "media_time": 1129.665778
+    },
+    {
+     "observed_after_ms": 1146429,
+     "media_time": 1129.765808,
+     "message": {
+      "type": "preview",
+      "beg": 1129.47,
+      "end": 1130.31,
+      "text": "，更要讨论",
+      "sentence_id": 59,
+      "words": [
+       [
+        1129.47,
+        1129.91,
+        "更要"
+       ],
+       [
+        1129.91,
+        1130.31,
+        "讨论"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化达到",
+      "source_start": 119,
+      "source_end": 124,
+      "commit_reason": "timeout",
+      "commit_id": 12,
+      "revision": 36,
+      "is_final": false,
+      "observed_after_ms": 1146429
+     }
+    },
+    {
+     "observed_after_ms": 1146430,
+     "media_time": 1129.765808,
+     "message": {
+      "type": "preview",
+      "beg": 1130.31,
+      "end": 1131.91,
+      "text": "如何透过制度化",
+      "sentence_id": 59,
+      "words": [
+       [
+        1130.31,
+        1130.67,
+        "如何"
+       ],
+       [
+        1130.67,
+        1131.07,
+        "透过"
+       ],
+       [
+        1131.07,
+        1131.43,
+        "制度"
+       ],
+       [
+        1131.43,
+        1131.91,
+        "化"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化达到",
+      "source_start": 124,
+      "source_end": 131,
+      "commit_reason": "timeout",
+      "commit_id": 13,
+      "revision": 36,
+      "is_final": false,
+      "observed_after_ms": 1146430
+     }
+    },
+    {
+     "observed_after_ms": 1146451,
+     "media_time": 1129.765808
+    },
+    {
+     "observed_after_ms": 1146551,
+     "media_time": 1129.865813
+    },
+    {
+     "observed_after_ms": 1146651,
+     "media_time": 1129.965814
+    },
+    {
+     "observed_after_ms": 1146751,
+     "media_time": 1130.065825
+    },
+    {
+     "observed_after_ms": 1146822,
+     "media_time": 1130.115822,
+     "message": {
+      "type": "preview",
+      "beg": 1130.31,
+      "end": 1131.95,
+      "text": "如何透过制度化",
+      "sentence_id": 59,
+      "words": [
+       [
+        1130.31,
+        1130.67,
+        "如何"
+       ],
+       [
+        1130.67,
+        1131.07,
+        "透过"
+       ],
+       [
+        1131.07,
+        1131.43,
+        "制度"
+       ],
+       [
+        1131.43,
+        1131.95,
+        "化"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化达到減稅",
+      "source_start": 124,
+      "source_end": 131,
+      "commit_reason": "timeout",
+      "commit_id": 13,
+      "revision": 37,
+      "is_final": false,
+      "observed_after_ms": 1146822
+     }
+    },
+    {
+     "observed_after_ms": 1146824,
+     "media_time": 1130.115822,
+     "message": {
+      "type": "preview",
+      "beg": 1131.95,
+      "end": 1132.43,
+      "text": "达到",
+      "sentence_id": 59,
+      "words": [
+       [
+        1131.95,
+        1132.11,
+        "达"
+       ],
+       [
+        1132.11,
+        1132.43,
+        "到"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化达到減稅",
+      "source_start": 131,
+      "source_end": 133,
+      "commit_reason": "timeout",
+      "commit_id": 14,
+      "revision": 37,
+      "is_final": false,
+      "observed_after_ms": 1146824
+     }
+    },
+    {
+     "observed_after_ms": 1146851,
+     "media_time": 1130.165503
+    },
+    {
+     "observed_after_ms": 1146951,
+     "media_time": 1130.265833
+    },
+    {
+     "observed_after_ms": 1147051,
+     "media_time": 1130.365807
+    },
+    {
+     "observed_after_ms": 1147128,
+     "media_time": 1130.465808,
+     "message": {
+      "type": "preview",
+      "beg": 1130.31,
+      "end": 1131.67,
+      "text": "如何透过制度化",
+      "sentence_id": 59,
+      "words": [
+       [
+        1130.31,
+        1130.67,
+        "如何"
+       ],
+       [
+        1130.67,
+        1131.07,
+        "透过"
+       ],
+       [
+        1131.07,
+        1131.43,
+        "制度"
+       ],
+       [
+        1131.43,
+        1131.67,
+        "化"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化，达到减税合理分",
+      "source_start": 124,
+      "source_end": 131,
+      "commit_reason": "timeout",
+      "commit_id": 13,
+      "revision": 38,
+      "is_final": false,
+      "observed_after_ms": 1147128
+     }
+    },
+    {
+     "observed_after_ms": 1147151,
+     "media_time": 1130.465808
+    },
+    {
+     "observed_after_ms": 1147251,
+     "media_time": 1130.565809
+    },
+    {
+     "observed_after_ms": 1147322,
+     "media_time": 1130.615799,
+     "message": {
+      "type": "preview",
+      "beg": 1131.95,
+      "end": 1132.43,
+      "text": "，达到",
+      "sentence_id": 59,
+      "words": [
+       [
+        1131.95,
+        1132.43,
+        "达到"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化，达到减税合理分配預算",
+      "source_start": 131,
+      "source_end": 134,
+      "commit_reason": "timeout",
+      "commit_id": 14,
+      "revision": 39,
+      "is_final": false,
+      "observed_after_ms": 1147322
+     }
+    },
+    {
+     "observed_after_ms": 1147323,
+     "media_time": 1130.615799,
+     "message": {
+      "type": "preview",
+      "beg": 1132.43,
+      "end": 1133.67,
+      "text": "减税合理分",
+      "sentence_id": 59,
+      "words": [
+       [
+        1132.43,
+        1132.71,
+        "减"
+       ],
+       [
+        1132.71,
+        1133.07,
+        "税"
+       ],
+       [
+        1133.07,
+        1133.51,
+        "合"
+       ],
+       [
+        1133.51,
+        1133.59,
+        "理"
+       ],
+       [
+        1133.59,
+        1133.67,
+        "分"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化，达到减税合理分配預算",
+      "source_start": 134,
+      "source_end": 139,
+      "commit_reason": "timeout",
+      "commit_id": 15,
+      "revision": 39,
+      "is_final": false,
+      "observed_after_ms": 1147323
+     }
+    },
+    {
+     "observed_after_ms": 1147351,
+     "media_time": 1130.665742
+    },
+    {
+     "observed_after_ms": 1147451,
+     "media_time": 1130.76581
+    },
+    {
+     "observed_after_ms": 1147524,
+     "media_time": 1130.815817,
+     "message": {
+      "type": "preview",
+      "beg": 1133.67,
+      "end": 1134.59,
+      "text": "配預算",
+      "sentence_id": 59,
+      "words": [
+       [
+        1133.67,
+        1133.95,
+        "配"
+       ],
+       [
+        1133.95,
+        1134.11,
+        "預"
+       ],
+       [
+        1134.11,
+        1134.59,
+        "算"
+       ]
+      ],
+      "source_text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化，达到减税合理分配預算等等的",
+      "source_start": 139,
+      "source_end": 142,
+      "commit_reason": "timeout",
+      "commit_id": 16,
+      "revision": 40,
+      "is_final": false,
+      "observed_after_ms": 1147524
+     }
+    },
+    {
+     "observed_after_ms": 1147551,
+     "media_time": 1130.865849
+    },
+    {
+     "observed_after_ms": 1147651,
+     "media_time": 1130.965817
+    },
+    {
+     "observed_after_ms": 1147751,
+     "media_time": 1131.065811
+    },
+    {
+     "observed_after_ms": 1147851,
+     "media_time": 1131.164625
+    },
+    {
+     "observed_after_ms": 1147923,
+     "media_time": 1131.215812,
+     "message": {
+      "type": "subtitle",
+      "beg": 1105.79,
+      "end": 1135.51,
+      "text": "并具体说明裁员。对其他支出的影响要讲清楚啊，你不是说数字喊完了，那账就全部留给啊行政院自己去算了。补发1万是在你政府编列完国防建设、军工教调薪跟民生等必要支出以后，这一些全民共享经济的一个成果。希望朝野在新的会期，不只是讨论一次要发多少钱，更要讨论如何透过制度化，达到减税、合理分配预算等等的制度。",
+      "words": [
+       [
+        1105.79,
+        1105.99,
+        "并"
+       ],
+       [
+        1105.99,
+        1106.31,
+        "具体"
+       ],
+       [
+        1106.31,
+        1106.67,
+        "说"
+       ],
+       [
+        1106.67,
+        1106.79,
+        "明"
+       ],
+       [
+        1106.79,
+        1106.91,
+        "裁"
+       ],
+       [
+        1106.91,
+        1107.03,
+        "员"
+       ],
+       [
+        1107.19,
+        1107.35,
+        "对"
+       ],
+       [
+        1107.35,
+        1107.67,
+        "其他"
+       ],
+       [
+        1107.67,
+        1107.99,
+        "支出"
+       ],
+       [
+        1107.99,
+        1108.39,
+        "的影响"
+       ],
+       [
+        1108.39,
+        1108.55,
+        "要"
+       ],
+       [
+        1108.55,
+        1108.75,
+        "讲"
+       ],
+       [
+        1108.75,
+        1109.15,
+        "清楚"
+       ],
+       [
+        1109.15,
+        1109.27,
+        "啊"
+       ],
+       [
+        1109.47,
+        1109.59,
+        "你"
+       ],
+       [
+        1109.59,
+        1109.87,
+        "不是"
+       ],
+       [
+        1109.87,
+        1110.03,
+        "说"
+       ],
+       [
+        1110.03,
+        1110.43,
+        "数字"
+       ],
+       [
+        1110.43,
+        1110.63,
+        "喊"
+       ],
+       [
+        1110.63,
+        1110.99,
+        "完了"
+       ],
+       [
+        1111.19,
+        1111.43,
+        "那"
+       ],
+       [
+        1111.43,
+        1111.71,
+        "账"
+       ],
+       [
+        1111.71,
+        1111.87,
+        "就"
+       ],
+       [
+        1111.87,
+        1112.15,
+        "全部"
+       ],
+       [
+        1112.15,
+        1112.63,
+        "留给"
+       ],
+       [
+        1112.63,
+        1112.83,
+        "啊"
+       ],
+       [
+        1112.83,
+        1113.11,
+        "行政"
+       ],
+       [
+        1113.11,
+        1113.27,
+        "院"
+       ],
+       [
+        1113.27,
+        1113.55,
+        "自己"
+       ],
+       [
+        1113.55,
+        1113.79,
+        "去"
+       ],
+       [
+        1113.79,
+        1114.19,
+        "算了"
+       ],
+       [
+        1114.35,
+        1114.55,
+        "补"
+       ],
+       [
+        1114.55,
+        1114.75,
+        "发"
+       ],
+       [
+        1114.75,
+        1115.05,
+        "1"
+       ],
+       [
+        1115.05,
+        1115.35,
+        "万"
+       ],
+       [
+        1115.35,
+        1115.65,
+        "是"
+       ],
+       [
+        1115.65,
+        1115.95,
+        "在"
+       ],
+       [
+        1115.95,
+        1116.15,
+        "你"
+       ],
+       [
+        1116.15,
+        1116.55,
+        "政府"
+       ],
+       [
+        1116.55,
+        1116.79,
+        "编"
+       ],
+       [
+        1116.79,
+        1117.03,
+        "列"
+       ],
+       [
+        1117.03,
+        1117.35,
+        "完"
+       ],
+       [
+        1117.35,
+        1118.03,
+        "国防"
+       ],
+       [
+        1118.03,
+        1118.47,
+        "建设"
+       ],
+       [
+        1118.63,
+        1118.99,
+        "军工"
+       ],
+       [
+        1118.99,
+        1119.23,
+        "教"
+       ],
+       [
+        1119.23,
+        1119.47,
+        "调"
+       ],
+       [
+        1119.47,
+        1119.75,
+        "薪"
+       ],
+       [
+        1119.75,
+        1120.23,
+        "跟"
+       ],
+       [
+        1120.23,
+        1120.71,
+        "民生"
+       ],
+       [
+        1120.71,
+        1120.95,
+        "等"
+       ],
+       [
+        1120.95,
+        1121.27,
+        "必要"
+       ],
+       [
+        1121.27,
+        1121.67,
+        "支出"
+       ],
+       [
+        1121.67,
+        1121.99,
+        "以后"
+       ],
+       [
+        1122.23,
+        1122.51,
+        "这"
+       ],
+       [
+        1122.51,
+        1122.65,
+        "一"
+       ],
+       [
+        1122.65,
+        1122.79,
+        "些"
+       ],
+       [
+        1122.79,
+        1122.93,
+        "全"
+       ],
+       [
+        1122.93,
+        1123.07,
+        "民"
+       ],
+       [
+        1123.07,
+        1123.47,
+        "共享"
+       ],
+       [
+        1123.47,
+        1123.75,
+        "经济"
+       ],
+       [
+        1123.75,
+        1124.07,
+        "的"
+       ],
+       [
+        1124.07,
+        1124.16,
+        "一"
+       ],
+       [
+        1124.16,
+        1124.25,
+        "个"
+       ],
+       [
+        1124.25,
+        1124.34,
+        "成"
+       ],
+       [
+        1124.34,
+        1124.43,
+        "果"
+       ],
+       [
+        1124.71,
+        1125.03,
+        "希望"
+       ],
+       [
+        1125.03,
+        1125.23,
+        "朝"
+       ],
+       [
+        1125.23,
+        1125.43,
+        "野"
+       ],
+       [
+        1125.43,
+        1125.67,
+        "在"
+       ],
+       [
+        1125.67,
+        1126.07,
+        "新的"
+       ],
+       [
+        1126.07,
+        1126.31,
+        "会"
+       ],
+       [
+        1126.31,
+        1126.51,
+        "期"
+       ],
+       [
+        1126.75,
+        1127.31,
+        "不只是"
+       ],
+       [
+        1127.31,
+        1127.75,
+        "讨论"
+       ],
+       [
+        1127.75,
+        1128.07,
+        "一次"
+       ],
+       [
+        1128.07,
+        1128.27,
+        "要"
+       ],
+       [
+        1128.27,
+        1128.51,
+        "发"
+       ],
+       [
+        1128.51,
+        1129.15,
+        "多少钱"
+       ],
+       [
+        1129.47,
+        1129.91,
+        "更要"
+       ],
+       [
+        1129.91,
+        1130.31,
+        "讨论"
+       ],
+       [
+        1130.31,
+        1130.67,
+        "如何"
+       ],
+       [
+        1130.67,
+        1131.07,
+        "透过"
+       ],
+       [
+        1131.07,
+        1131.43,
+        "制度"
+       ],
+       [
+        1131.43,
+        1131.67,
+        "化"
+       ],
+       [
+        1131.95,
+        1132.43,
+        "达到"
+       ],
+       [
+        1132.43,
+        1132.71,
+        "减"
+       ],
+       [
+        1132.71,
+        1132.91,
+        "税"
+       ],
+       [
+        1133.07,
+        1133.51,
+        "合"
+       ],
+       [
+        1133.51,
+        1133.656,
+        "理"
+       ],
+       [
+        1133.656,
+        1133.803,
+        "分"
+       ],
+       [
+        1133.803,
+        1133.95,
+        "配"
+       ],
+       [
+        1133.95,
+        1134.59,
+        "预"
+       ],
+       [
+        1134.59,
+        1134.736,
+        "算"
+       ],
+       [
+        1134.736,
+        1134.883,
+        "等"
+       ],
+       [
+        1134.883,
+        1135.03,
+        "等"
+       ],
+       [
+        1135.03,
+        1135.23,
+        "的"
+       ],
+       [
+        1135.23,
+        1135.51,
+        "制度"
+       ]
+      ],
+      "is_final": true,
+      "sentence_id": 59,
+      "revision": 41,
+      "observed_after_ms": 1147923
+     }
+    },
+    {
+     "observed_after_ms": 1147951,
+     "media_time": 1131.265806
+    },
+    {
+     "observed_after_ms": 1148051,
+     "media_time": 1131.365816
+    },
+    {
+     "observed_after_ms": 1148151,
+     "media_time": 1131.465812
+    },
+    {
+     "observed_after_ms": 1148251,
+     "media_time": 1131.565811
+    },
+    {
+     "observed_after_ms": 1148351,
+     "media_time": 1131.665807
+    },
+    {
+     "observed_after_ms": 1148451,
+     "media_time": 1131.765814
+    },
+    {
+     "observed_after_ms": 1148551,
+     "media_time": 1131.865823
+    },
+    {
+     "observed_after_ms": 1148651,
+     "media_time": 1131.965818
+    },
+    {
+     "observed_after_ms": 1148751,
+     "media_time": 1132.065839
+    },
+    {
+     "observed_after_ms": 1148851,
+     "media_time": 1132.165812
+    },
+    {
+     "observed_after_ms": 1148951,
+     "media_time": 1132.265813
+    },
+    {
+     "observed_after_ms": 1149051,
+     "media_time": 1132.365818
+    },
+    {
+     "observed_after_ms": 1149151,
+     "media_time": 1132.465809
+    },
+    {
+     "observed_after_ms": 1149251,
+     "media_time": 1132.56581
+    },
+    {
+     "observed_after_ms": 1149351,
+     "media_time": 1132.664941
+    },
+    {
+     "observed_after_ms": 1149451,
+     "media_time": 1132.765817
+    },
+    {
+     "observed_after_ms": 1149551,
+     "media_time": 1132.865817
+    }
+   ]
+  }
+ ]
+}
