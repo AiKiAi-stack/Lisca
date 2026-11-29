@@ -12,7 +12,7 @@ from urllib.parse import parse_qsl, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 import av
-import websockets
+from websockets.asyncio.client import ClientConnection, connect
 
 
 URL_PATTERN = re.compile(r"(?i)\b(?:https?|wss?|rtmps?|ftps?|mms)://[^\s<>\"']+")
@@ -187,6 +187,31 @@ def write_recording(path, output_path, events, status, completion_signal, comple
     return result
 
 
+def tracked_connection_factory(connections):
+    """Create ClientConnections that an interrupted opening can still abort."""
+    def create_connection(protocol, **kwargs):
+        connection = ClientConnection(protocol, **kwargs)
+        connections.append(connection)
+        return connection
+
+    return create_connection
+
+
+def abort_interrupted_opening(connections):
+    """Abort a WebSocket interrupted while its context manager was still opening.
+
+    websockets aborts its transport when opening raises CancelledError, but on
+    Python 3.10 a SIGINT can raise KeyboardInterrupt inside the opening coroutine
+    (3.11's asyncio.Runner cancels the main task instead). Abort the tracked
+    connection so the session DELETE cannot be blocked behind a WebSocket that
+    never closed.
+    """
+    for connection in connections:
+        transport = getattr(connection, "transport", None)
+        if transport is not None:
+            transport.abort()
+
+
 async def run(path, label, output_path, server_url):
     root = Path(__file__).resolve().parents[2]
     directory = root / "logs" / "original-caption-acceptance"
@@ -206,6 +231,8 @@ async def run(path, label, output_path, server_url):
     completion_signal = None
     completion_reason = None
     ticket = None
+    opening_connections = []
+    socket = None
     secrets = _url_secret_values(path) | _url_secret_values(server_url)
     try:
         if not is_remote:
@@ -222,8 +249,10 @@ async def run(path, label, output_path, server_url):
             ticket = json.load(response)
         if ticket.get("session"):
             secrets.add(ticket["session"])
-        async with websockets.connect(websocket_url + "/ws?session=" + ticket["session"],
-                                      max_size=2**23, close_timeout=1) as socket:
+        connector = connect(
+            websocket_url + "/ws?session=" + ticket["session"], max_size=2**23, close_timeout=1,
+            create_connection=tracked_connection_factory(opening_connections))
+        async with connector as socket:
             while True:
                 message = await asyncio.wait_for(socket.recv(), timeout=90)
                 event = json.loads(message)
@@ -243,6 +272,10 @@ async def run(path, label, output_path, server_url):
         status, completion_signal, completion_reason = "cancelled", "cancelled", "cancelled"
         errors.append({"type": "cancelled", "message": "Recording cancelled by operator"})
     except KeyboardInterrupt:
+        if socket is None:
+            # Interrupted before the async-with body opened: release the socket
+            # so the cleanup DELETE is not blocked by the still-open WebSocket.
+            abort_interrupted_opening(opening_connections)
         status, completion_signal, completion_reason = "cancelled", "cancelled", "cancelled"
         errors.append({"type": "cancelled", "message": "Recording cancelled by operator"})
     except Exception as exc:

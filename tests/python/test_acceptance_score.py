@@ -22,6 +22,42 @@ import uvicorn
 from score_original_acceptance import edit_distance, score, tokens
 
 
+SESSION_READY_WRAPPER = """
+import os
+import runpy
+import sys
+from pathlib import Path
+from websockets.asyncio.client import ClientConnection
+
+marker = Path(os.environ["ACCEPTANCE_SESSION_READY"])
+original_recv = ClientConnection.recv
+async def recv(self, *args, **kwargs):
+    marker.write_text("ready", encoding="utf-8")
+    return await original_recv(self, *args, **kwargs)
+ClientConnection.recv = recv
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+OPENING_INTERRUPT_WRAPPER = """
+import asyncio
+import os
+import runpy
+import signal
+import sys
+from websockets.asyncio.client import ClientConnection
+
+original_handshake = ClientConnection.handshake
+async def interrupt_handshake(self, *args, **kwargs):
+    await original_handshake(self, *args, **kwargs)
+    os.kill(os.getpid(), signal.SIGINT)
+    await asyncio.sleep(1)
+ClientConnection.handshake = interrupt_handshake
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+
 class FakeRecognitionService:
     def __init__(self, events, hold_events=False, close_reason=None, hold_cleanup=False):
         self.connected = threading.Event()
@@ -187,6 +223,15 @@ def write_wav(path, sample=b"\0\0"):
         wav.setsampwidth(2)
         wav.setframerate(8000)
         wav.writeframes(sample * 800)
+
+
+def wait_for_file(path, timeout):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if path.exists():
+            return True
+        time.sleep(0.01)
+    return path.exists()
 
 
 def run_score_cli(tmp_path, manifest, recording, language="en"):
@@ -424,6 +469,7 @@ def test_recording_and_scoring_clis_mark_user_cancellation_as_incomplete(
     input_path = tmp_path / "sample.wav"
     write_wav(input_path)
     recording_path = tmp_path / "recording.json"
+    session_ready = tmp_path / "session-ready"
     service = WithheldCloseService() if withhold_close else FakeRecognitionService([], hold_events=True)
     with service:
         command = [
@@ -446,9 +492,22 @@ ClientConnection.handshake = hold_handshake
 sys.argv = sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name="__main__")
 """]
-        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        elif withhold_close:
+            # websockets replies to a Ping inside the protocol layer while connect()
+            # is still opening, so the Pong does not prove the session body started.
+            # Cancel only after the recorder's first recv() call; an interrupt while
+            # opening is opening-cancel semantics, not active cancellation.
+            command[1:1] = ["-c", SESSION_READY_WRAPPER]
+        env = ({**os.environ, "ACCEPTANCE_SESSION_READY": str(session_ready)}
+               if withhold_close and not hold_handshake else None)
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   text=True, env=env)
         try:
-            assert service.connected.wait(5), "recorder did not become active at the WebSocket peer"
+            if withhold_close and not hold_handshake:
+                assert wait_for_file(session_ready, 5), "recorder did not enter the session body"
+                assert service.connected.wait(5), "recorder did not answer the WebSocket Pong"
+            else:
+                assert service.connected.wait(5), "recorder did not become active at the WebSocket peer"
             process.send_signal(signal.SIGINT)
             stdout, stderr = process.communicate(timeout=10)
         except subprocess.TimeoutExpired:
@@ -478,6 +537,39 @@ runpy.run_path(sys.argv[0], run_name="__main__")
     assert recording["input_unchanged"] is True
     assert report["session_without_errors"] is False
     assert report["transcription_accuracy_passed"] is False
+
+
+def test_recording_cli_closes_websocket_interrupted_during_opening(tmp_path):
+    input_path = tmp_path / "sample.wav"
+    write_wav(input_path)
+    recording_path = tmp_path / "recording.json"
+    with WithheldCloseService() as service:
+        command = [
+            sys.executable, "-c", OPENING_INTERRUPT_WRAPPER,
+            str(Path(__file__).parents[1] / "acceptance" / "run_original_acceptance.py"),
+            str(input_path), "--server-url", service.url, "--output", str(recording_path),
+        ]
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            stdout, stderr = process.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            pytest.fail("opening cancellation exceeded the 10-second deadline")
+        finally:
+            if process.poll() is None:
+                process.kill()
+            process.communicate(timeout=5)
+        assert service.tcp_closed.wait(5)
+        assert service.deleted.wait(5)
+        assert not service.close_received.is_set()
+
+    assert process.returncode != 0, stdout + stderr
+    recording = json.loads(recording_path.read_text(encoding="utf-8"))
+    assert recording["recording_status"] == "cancelled"
+    assert recording["completion_signal"] == "cancelled"
+    assert recording["completion_reason"] == "cancelled"
+    assert recording["errors"] == [
+        {"type": "cancelled", "message": "Recording cancelled by operator"}]
+    assert recording["input_unchanged"] is True
 
 
 def test_recording_cli_preserves_cancellation_during_session_cleanup(tmp_path):
