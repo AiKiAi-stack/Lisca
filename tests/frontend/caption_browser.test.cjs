@@ -668,6 +668,23 @@ test('a preview range crossing a provider word start keeps the visible complete 
  b.tick(0);
  assert.equal(b.current.textContent,'def');
 });
+test('a fully prepared short phrase keeps its single page instead of splitting at the last commit',()=>{
+ const b=browser(),c=b.context;c.player.currentTime=0;
+ b.preview({type:'preview',sentence_id:1,commit_id:0,revision:1,
+  source_text:'Hello world.',source_start:0,source_end:5,text:'Hello',beg:10,end:12,
+  words:[[10,12,'Hello']]});
+ b.preview({type:'preview',sentence_id:1,commit_id:1,revision:2,
+  source_text:'Hello world.',source_start:5,source_end:12,text:' world.',beg:12,end:12.4,
+  words:[[12,12.4,'world']]});
+ c.player.currentTime=0.5;b.tick(0);
+ assert.equal(b.current.textContent,'');
+ for(const at of [10.5,11.9,12.01,12.39]){
+  c.player.currentTime=at;b.tick(0);
+  assert.equal(b.current.textContent,'Hello world',`prepared phrase split at media ${at}`);
+ }
+ c.player.currentTime=12.41;b.tick(0);
+ assert.equal(b.current.textContent,'');
+});
 test('word-timed original pages retain quotes, punctuation, and symbols outside ASR tokens',()=>{
  const b=browser({playerWidth:260,fontSize:30});
  const text='“One very long sentence reached 100% on Friday, then every durable filter passed.”';

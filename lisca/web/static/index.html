@@ -1383,8 +1383,10 @@
       cue.source_end = safe.end;
       const tailCommit = contiguous.at(-1);
       const tailFirst = tailCommit?.words?.[0], tailLast = tailCommit?.words?.at(-1);
-      cue.pageBreakBeforeTail = contiguous.length > 1 && Number.isFinite(tailFirst?.[0])
-        && Number.isFinite(tailLast?.[1]) && tailLast[1] - tailFirst[0] < .6
+      // Only a short tail with known source text after it needs its own page edge; a complete short phrase keeps one page.
+      cue.pageBreakBeforeTail = contiguous.length > 1 && rangeEnd < sourceChars.length
+        && Number.isFinite(tailFirst?.[0]) && Number.isFinite(tailLast?.[1])
+        && tailLast[1] - tailFirst[0] < .6
         ? tailFirst[0] : null;
       cue.unpreparedFrom = !cue.text.trim() ? cue.beg : safe.end < rangeEnd ? cue.end : null;
       const activePage = displayed?.source === cue;

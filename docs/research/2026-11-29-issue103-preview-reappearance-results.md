@@ -370,3 +370,85 @@ s51 尾部对齐用例、s8/s59 短尾用例与 words 空/缺省/无法对应回
 - 该形状在真实 provider 的出现频率没有证据；本次只固定 b9 已可显示的契约，不改变 provider 行为判断。
 - 起点侧未被 `completeRange` 覆盖的其它估算/对齐问题未修复；本修订只避免新尾部对齐在 `safe.start` 跨 provider word 时吞掉既有完整文本。
 - 仍为离线 Node VM；不授予全片可读性、同步/覆盖或 #103 通过。
+
+## 追加：2a98a90 提前准备短句兼容（Codex Review）
+
+基线 `2a98a9079f6e0684235e96adf0437541a06f49c3`。Codex 独立 VM/public `onPreview` A/B 发现：两条正常公开 preview 在 media=0 全部提前到达、之后无输入变动时，候选把本可整页呈现的短句拆出 0.4 s 末页（首 `Hello` 页为 2 s）；b9 保持一页。未启动浏览器/媒体/ASR/8002，未 commit/push；此前 s8/s59、起点兼容的 RED/GREEN 日志未覆盖。
+
+### 反例与 b9 契约
+
+```json
+{"type":"preview","sentence_id":1,"commit_id":0,"revision":1,"source_text":"Hello world.","source_start":0,"source_end":5,"text":"Hello","beg":10,"end":12,"words":[[10,12,"Hello"]]}
+{"type":"preview","sentence_id":1,"commit_id":1,"revision":2,"source_text":"Hello world.","source_start":5,"source_end":12,"text":" world.","beg":12,"end":12.4,"words":[[12,12.4,"world"]]}
+```
+
+media 10.5/11.9/12.01/12.39/12.41 的 A/B（`probe-prepared-short-phrase.cjs`）：
+
+| 候选 | 10.5/11.9 | 12.01/12.39 | 12.41 |
+| --- | --- | --- | --- |
+| b9 | `Hello world` | `Hello world` | 空 |
+| 2a98 | `Hello` | `world` | 空 |
+
+2a98 的 `pageBreakBeforeTail` 在最后一个 commit（`world`）总时长 0.4 s <0.6 s 时把 commit 边界 `12` 变成强制页边；两页分别为 `[10,12]`、`[12,12.4]`。两条消息都提前到达、字/词/时间精确对应、正常宽度可整页容纳，且没有积压/迟到/源端改写，属于应该保留的原行为。
+
+### RED 与修复
+
+新增测试（`tests/frontend/caption_browser.test.cjs`）：
+
+```js
+test('a fully prepared short phrase keeps its single page instead of splitting at the last commit',()=>{ ... });
+```
+
+- 2a98 RED：`red-prepared-short-phrase.log`，exit 1，media 10.5 实测 `Hello` 而非 `Hello world`。
+- 修订后 GREEN：`green-prepared-short-phrase.log`，exit 0；10.5/11.9/12.01/12.39 均为 `Hello world`，12.41 为空。
+
+修复只收紧 `pageBreakBeforeTail` 的成立条件（`lisca/web/static/index.html`，5 行 diff）：新增 `rangeEnd < sourceChars.length`。含义是“已提交范围停在已知 source 文本末尾之前”，即尾部 commit 是**句中暂定尾段**；若提交范围已经到达已知 source 末尾，尾部可能是已准备完整的短句，应保留 b9 的单页行为。修复不是针对 `Hello` 文本的特例，也没有新增字数/时长阈值；`<0.6 s` 仍是原分页常量，只作为结构条件的一部分。
+
+### `<0.6 s` 短尾规则的真实适用边界
+
+`pageBreakBeforeTail` 仅在以下条件全部满足时成立：
+
+1. 消息走非终稿 preview cue（`onPreview`，`previewSubs.includes(s)`），不作用于 final；
+2. 已有前文（`contiguous.length > 1`）；
+3. 最后一个 contiguous commit 的 words 总时长 <0.6 s（沿用分页既有短页常量）；
+4. 已提交范围 `rangeEnd` 小于 `source_text` 长度，即 source 已有后续已知文本、该 commit 是句中暂定尾段。
+
+因此它不是“所有短词/短促语音都要独立翻页”的规则：提前准备好的完整短句、终稿、words 为空/无法对应走估算回退的形状均不触发。本次只证明该结构条件对应两条真实重复与这条反例；不据此授予其它句子或全片可读性。
+
+### 回归与最终身份
+
+| 检查 | 结果 | 日志 |
+| --- | --- | --- |
+| 提前短句兼容 | 1/1 pass | `green-prepared-short-phrase.log` |
+| 组合定向（提前短句、s51、words 回退、s8、s59、起点） | 6/6 pass | 见各日志 |
+| `caption_layout.test.cjs` | 15/15 pass | `green-caption-layout-prepared.log` |
+| `caption_browser.test.cjs`（managed14 `822946e5…`） | 129/129 pass，0 skip | `green-caption-browser-prepared.log` |
+| 全前端（同上身份） | 207/207 pass，0 skip | `green-all-frontend-prepared.log` |
+
+| 文件 | blob | SHA-256 |
+| --- | --- | --- |
+| `lisca/web/static/index.html` | `117021067bf36edd973b1b583f76a780d06efe13` | `4ff20854a5b4968cfd2a9276280174d568e7013b22b5460eef4f798faa511faa` |
+| `tests/frontend/caption_browser.test.cjs` | `0875a4f34c7ab9678c8f00eaf88bac4609d3f965` | `259385e78130510def090baab38224c5245ba51e9775a43d12b56d9de76d8fce` |
+| `tests/frontend/fixtures/issue103-tail-duplicates.json` | `97215369df4ab46d700813267594440e14e568de`（未改） | `c9485eb5713c8228542faf18c33e44741f626a3823600dc3a019f18d059744da` |
+
+新增日志与增量补丁（`logs/issue103-preview-reappearance/`）：
+
+- `red-prepared-short-phrase.log` `9cb38654…`；`green-prepared-short-phrase.log` `5d0e1b66…`
+- `green-caption-layout-prepared.log` `62f7d1da…`；`green-caption-browser-prepared.log` `03a77403…`；`green-all-frontend-prepared.log` `bb764840…`
+- `probe-prepared-short-phrase.cjs` `4d86e22c…`（b9/2a98 A/B 探针）
+- `fix-prepared-short-phrase-index.patch` `10426c94…`（相对 2a98 的 5 行条件收紧；此前的 `fix-all-three-index.patch` 与 s8/s59 日志保留为历史）
+
+### 保留未知
+
+- 仍为离线 Node VM；无真实 Chrome/像素复核，未做真实浏览器短窗验证。
+- 规则的新结构条件只覆盖“已知 source 后仍有文本的短尾 commit”；source 末尾的暂定短句、其它句子、真实 provider 形状分布与本片其它时段未审计。
+- 不授予全片可读性、同步/覆盖或 #103 通过；`node_modules/`、`package.json`、`pnpm-lock.yaml` 为子树 setup 未跟踪文件，不纳入交付。
+
+## 最终状态四层（2026-11-29，收束）
+
+- **代码**：本地前端回归 207/207 pass；使用既有真实输入录制身份（managed14 `822946e5…`、managed16 事件 fixture），未改词时间或源文本。
+- **CI**：最新 preview 候选尚未 push，未运行远端 CI；历史 b9 的 CI 绿只属于 b9，不能支持本候选。
+- **运行时**：该 preview 修订尚未在真实 Chrome/媒体/8002 验证；本任务未启动浏览器、媒体解码或真实 ASR。
+- **产品**：全片可读性及 #103 仍未通过；新增 ASR 额度已用于 managed16，不再启动 ASR。
+
+对应 Standards 发现 AGENTS.md:33：代码、CI、运行时与产品验收分别报告。
