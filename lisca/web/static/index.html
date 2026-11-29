@@ -1328,14 +1328,22 @@
       const safe = CaptionLayout.completeRange(msg.source_text, rangeStart, rangeEnd);
       const before = normalize(sourceChars.slice(rangeStart, safe.start).join('')).length;
       const safeThrough = normalize(sourceChars.slice(rangeStart, safe.end).join('')).length;
+      // Only align the tail when the provider words actually describe this
+      // committed range. A missing or partial word list must keep the existing
+      // estimated-timing fallback for all of its text.
+      const wordsMatchRange = allWords.length > 0
+        && normalize(sourceChars.slice(rangeStart, rangeEnd).join(''))
+          === normalize(allWords.map(word => word[2]).join(''));
       let offset = 0, wordThrough = before;
-      for (const word of allWords) {
-        const start = offset;
-        offset += normalize(word[2]).length;
-        if (start >= before && offset <= safeThrough) wordThrough = offset;
+      if (wordsMatchRange) {
+        for (const word of allWords) {
+          const start = offset;
+          offset += normalize(word[2]).length;
+          if (start >= before && offset <= safeThrough) wordThrough = offset;
+        }
       }
       let safeEnd = safe.end;
-      if (wordThrough < safeThrough) {
+      if (wordsMatchRange && wordThrough < safeThrough) {
         // completeRange() can stop inside a provider word when captionTokens()
         // joins two single-character words across a commit boundary (e.g. 的|嘛).
         // Keeping that partial word in cue.text would make it disagree with
@@ -1349,7 +1357,7 @@
         }
         while (safeEnd < safe.end && !normalize(sourceChars[safeEnd]).length) safeEnd++;
       }
-      const through = wordThrough;
+      const through = wordsMatchRange ? wordThrough : safeThrough;
       offset = 0;
       const timedWords = allWords.filter(word => {
         const start = offset;

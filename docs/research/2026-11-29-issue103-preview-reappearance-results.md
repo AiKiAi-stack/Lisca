@@ -158,3 +158,76 @@ Codex 已完成 managed16 全部 256 状态图、8 短段连续帧及 1589 范�
 - `baseline-boundaries.log` SHA-256 `15455591c193242eb21b0afeeefeb4e9f5ac84d4fa8da39cab3ceb0a1472ea7f`
 - `fixed-boundaries.log` SHA-256 `2793bee8cd91bcf59f225c2a6c5e8bdb0be65a65238ffd4a58af0d13eb3b90d8`
 - `probe-boundaries.cjs` SHA-256 `2dddeed9e188f77f8ec5f36fc7a2dcb6b6199942f80a7aa152b14e8c10468bc6`
+
+## 追加：Codex Review 两项具体修订（ba3fff3 之后）
+
+固定候选 `ba3fff3fdb508ff07db855b0de74cf6a844b0d1b`；Standards/Spec 并行只读审核未等待批准。按 Review 只做两项最小修订，未改 fixture，未启动浏览器/媒体/ASR/8002，未 git add/commit/push。新日志全部另名保存；`red-target.log`（`829a49f4…`）与 `green-target.log`（`dc757454…`）等原始日志哈希未变。
+
+### 1. 兼容回归：有合法 source 范围但 words 缺失/无法对应的 preview 不得被裁空
+
+Codex 用同一真实 HTML VM/public `onPreview` A/B 给出的消息为 `{sentence_id:'missing-timestamps',commit_id:0,revision:1,source_text:'Hello world.',source_start:0,source_end:12,text:'Hello world.',beg:0,end:2,words:[]}`（media=0.5）。`ba3fff3` 的 `wordThrough` 无条件生效：`allWords` 为空时 `wordThrough=before=0 < safeThrough`，于是 `cue.text` 被裁成空、`onPreview` 返回 null；b9 则保留完整文本并在 `captionSegments()` 走既有 `estimatedCaptionWords()` 回退。入口 `hasRange` 从未要求 words，把“词时间未齐”一律当作“范围尾部落在完整 provider word 中间”是本次修订要修的回归。
+
+新增直接 spec 回归（`tests/frontend/caption_browser.test.cjs`）：
+
+```js
+test('a preview with a real source range but missing or unmatched word times keeps its text',()=>{
+ // 每次新建 browser，media=0.5，同一 message；words 分别为 []、缺省、无法对应 [[0,1,'Goodbye']]
+ // 断言 preview 返回 cue，且同步前后都可见 'Hello world'
+});
+```
+
+RED/GREEN 与 A/B：
+
+- 同一测试在 b9（`index.html` SHA-256 `c86364ea…`）通过：`compat-test-on-b9.log`，exit 0；说明断言编码的是 b9 的既有行为，不是实现自证。
+- 在 ba3（SHA-256 `d616ccc…`）失败：`red-compat-optional-words.log`，exit 1，`actual:null`。
+- 修订后通过：`green-compat-optional-words.log`，exit 0。
+
+修复（`lisca/web/static/index.html`）：新增 `wordsMatchRange` 条件——仅当 provider words 的 normalized 拼接等于 `source[rangeStart,rangeEnd)` 的 normalized 文本（即 words 确实描述本段 committed range）时，才计算 `wordThrough` 并执行尾部对齐；否则保留 `safe.end`/`safeThrough` 与原词过滤，即 b9 的缺省/无法对应回退。未引入参数或抽象，未调整词时间。
+
+### 2. 定向回归补齐 clear 断言
+
+原新测试只收集非空文字转换，一个“旧页一直保留到下一页、从未清空”的错误修复也可能通过。现逐个真实采样记录 `currentEl.textContent` 并补充：
+
+- 断言真实 clear 采样 `919051`/`919101` 为空；
+- 断言第一个 clear 之后旧页不再出现；`replayWindowObservedAfterMs`（`919151`/`919501`）显式断言不是旧页，但不要求整个 replay 窗口为空——下一页可按真实词时间更早出现；
+- 保留旧页先可见（首次出现不晚于 `readPageLastObservedAfterMs`）、下一页不丢失/不重复、旧页+下一页覆盖 source 前缀。
+
+Node VM 边界：VM 的旧页结束在 904.26 秒，比真实 DOM 最后一个 readPage 采样 `919001`（904.33 秒）早一个 50 ms 样本；因此不要求 `919001` 在 VM 中必为旧页，只用真实 clear 采样与“清空后不得重现”。该边界原始失败探针保留为 `boundary-readpage-last-sample.log`。
+
+### 回归与最终身份
+
+| 检查 | 命令/身份 | 结果 | 日志 |
+| --- | --- | --- | --- |
+| 兼容回归 | 上方新增用例 | 1/1 pass | `green-compat-optional-words.log` |
+| 定向回归（含 clear 断言） | `--test-name-pattern="preview revision after a read page"` | 1/1 pass | `green-target-clear-assert.log` |
+| 分页小测试 | `node --test tests/frontend/caption_layout.test.cjs` | 15/15 pass | `green-caption-layout-followup.log` |
+| 现有前端文件 | managed14 recording（SHA-256 `822946e549c3da1d8bd159fd334ff7574d4d2b2caf4afedffbc9ec15f1cae996`） | 125/125 pass，0 skip | `green-caption-browser-followup.log` |
+| 全前端 | 同上 | 203/203 pass，0 skip | `green-all-frontend-followup.log` |
+
+最终工作树（相对 ba3，未提交）：
+
+| 文件 | blob | SHA-256 |
+| --- | --- | --- |
+| `lisca/web/static/index.html` | `18a3807b2ba725a0d46c1d8180dc8b4f8b992747` | `8d07ed79a2f8c62c6418b266f134c342d605e0f148f5d394bfe05d93f496ea67` |
+| `tests/frontend/caption_browser.test.cjs` | `a9b37d693d1ec9557be5ecf2bc09acd56064334b` | `e167dca6f25f61dc83ddec6aeb56d0fdd03127bc272dcfe1d17ab21846f8bb2b` |
+| `tests/frontend/fixtures/issue103-preview-reappearance.json` | `23793799cd8e58d0292209ac7468aa33808e4712`（未改） | `369f0c334364b8fd9f2a01def3b9873bf2d5699034358bebc8f503e4428c859c` |
+
+新增日志（`logs/issue103-preview-reappearance/`）：
+
+- `red-compat-optional-words.log` SHA-256 `2363a6b7154638a4d104b20c36547cd2c02d85cb2c7056feb0a7a3e308b59ac7`
+- `green-compat-optional-words.log` SHA-256 `2b1946ae94417dbfe43f5ea6e903b935b28f63e4ebaaed8b2c187ca44145bf3f`
+- `green-target-clear-assert.log` SHA-256 `093221fd8b6c6d9987ced9ea4367b0f235112a715975dffcb04cd564c3b1b351`
+- `green-caption-layout-followup.log` SHA-256 `4c442db446cd96fefd4ec54a0d6ba4e9958b581f4d972651b721d5677800d6ab`
+- `green-caption-browser-followup.log` SHA-256 `67322e4e8403ecb2768840b9d145079a85b0193f25002968af14ba7aaa19a8f2`
+- `green-all-frontend-followup.log` SHA-256 `39c24d1fd597c7f71898cfbf77fd40e3e01be3fd6d2b098e1d2c71ae50c3f197`
+- `compat-test-on-b9.log` SHA-256 `7a67b6d6f3d77ec46a4c979710a5d65bac6eaeedaaa751191ff1a2806c2e6fec`
+- `fixed-boundaries-followup.log` SHA-256 `2793bee8cd91bcf59f225c2a6c5e8bdb0be65a65238ffd4a58af0d13eb3b90d8`（与基线 A/B 仍只在 s51 有差异，s8/s57/s59 逐字相同）
+- `boundary-readpage-last-sample.log` SHA-256 `83ee7ee2308e9b6f872ddcb07a24c802dcb966047d9d533a59b17c96b8fa255f`
+- `fix-followup-index.patch` SHA-256 `612f11cf7cd311541f78f38f3da14ff55bbbcd18bd0c554d756609e4352ee126`
+
+### 保留未知与边界
+
+- 仍为离线 Node VM 单场景：无真实浏览器、媒体解码、像素或 ASR 证据；本修订不支持 #103 或全片可读性通过。
+- `wordsMatchRange` 只覆盖“words 完整描述 committed range”的收紧场景；部分 words/起点落在 provider word 内部等既有回退行为保持不变，未新增实验。
+- 兼容用例使用 Codex 给出的同一条消息与 media=0.5；三种 words 形态覆盖空、缺省、无法对应。fixture 与 recording 身份未改；recording 实际 SHA-256 为 `1c35c24805202e…`，首字符笔误已由 host Codex 在 ba3 固定，本报告不重复改写。
+- `node_modules/`、`package.json`、`pnpm-lock.yaml` 为子树 setup 的未跟踪文件，不纳入交付。
