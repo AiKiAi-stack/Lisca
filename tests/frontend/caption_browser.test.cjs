@@ -1128,6 +1128,60 @@ test('advancing local recognition keeps the session alive without releasing unfi
  assert.match(c.failure,/15 秒没有进展/);
 });
 
+test('speech revised earlier than a verified silence still renews recognition progress',()=>{
+ const {context:c}=preparingMessageBrowser();
+ c.receiveMessage({type:'subtitle',sentence_id:18,revision:1,is_final:true,beg:215,end:216.05,text:'上一句。'});
+ c.receiveMessage({type:'buffer',play_at:241.6});
+ c.receiveMessage({type:'ready',original:true,buffered:true,start_at:0});
+ c.syncPlaybackToBuffer();
+ c.now=245298;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:12,is_final:false,beg:216.05,end:null,
+  text:'川普与习近平都没有正面回应。',words:[[224.73,224.89,'称']]});
+ c.now=245447;
+ c.receiveMessage({type:'buffer',play_at:241.6,
+  local_silence_from:245.4,local_silence_through:246.9});
+ c.now=245547;
+ c.receiveMessage({type:'buffer',play_at:241.6,
+  local_silence_from:245.4,local_silence_through:247.0});
+ c.now=245898;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:13,is_final:false,beg:216.05,end:null,
+  text:'川普与习近平都没有正面回应。',words:[[225.49,225.61,'平']]});
+ c.now=259299;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:40,is_final:false,beg:216.05,end:null,
+  text:'陆委会也批评中共侵略性行动才是造成台海紧张局势的根源。',words:[[244.97,245.05,'念']]});
+ c.now=259899;
+ c.receiveMessage({type:'subtitle',sentence_id:19,revision:41,is_final:true,beg:216.05,end:245.29,
+  text:'陆委会也批评中共侵略性行动才是造成台海紧张局势的根源。',words:[[244.85,245.29,'根源']]});
+ c.player.currentTime=243.920067;
+ c.now=260651;
+ c.syncPlaybackToBuffer();
+ assert.equal(c.failure,undefined);
+});
+
+test('issue 103 recording replay keeps real caption progress after a silence watermark',
+ {skip:!process.env.LISCA_ISSUE103_RECORDING},()=>{
+ const recording=JSON.parse(fs.readFileSync(process.env.LISCA_ISSUE103_RECORDING,'utf8'));
+ const {context:c}=preparingMessageBrowser();
+ let accepted=0,acceptedPreviews=0;
+ const onSubtitle=c.onSubtitle,onPreview=c.onPreview;
+ c.onSubtitle=msg=>{const ok=onSubtitle(msg);if(ok)accepted++;return ok;};
+ c.onPreview=msg=>{const cue=onPreview(msg);if(cue)acceptedPreviews++;return cue;};
+ for(const event of recording.events){
+  if(!['subtitle','preview','buffer','ready'].includes(event.type))continue;
+  c.now=event.observed_after_ms;
+  c.receiveMessage(event);
+ }
+ c.player.currentTime=243.920067;
+ c.now=260651;
+ c.syncPlaybackToBuffer();
+ const result={accepted,acceptedPreviews,through:c.playbackGuard.through,
+  captionThrough:c.playbackGuard.captionThrough,lastProgress:c.playbackGuard.lastProgress,
+  action:c.failure?'timeout':'none',failure:c.failure};
+ console.log(JSON.stringify(result));
+ assert.equal(c.failure,undefined);
+ assert.equal(c.playbackGuard.lastProgress,259899);
+});
+
 test('recorded live final handoff follows the read 警方 boundary after timing and numeral revisions',()=>{
  const fixture=require('./fixtures/zh-live-caption-handoff.json');
  const {context:c}=preparingMessageBrowser({live:true});

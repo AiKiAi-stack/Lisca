@@ -259,3 +259,23 @@ test('live startup uses its media hold budget instead of the local 15s recogniti
  assert.equal(guard.tick({now:18000,time:15,limit:15,ready:false,userPaused:false}),'degrade');
  assert.equal(guard.failed,false);
 });
+
+test('repeated silence and duplicate captions cannot renew the local recognition deadline',()=>{
+ const guard=new CaptionPlaybackGuard();
+ guard.reset({now:0,live:false});
+ guard.verifiedSilence(10,20,1000);
+ guard.captionProgress('same',10,20,1100);
+ guard.captionProgress('same',10,20,5000);
+ guard.progress(20,9000);
+ guard.verifiedSilence(10,20,10000);
+ assert.equal(guard.tick({now:16100,time:20,limit:24,ready:true,userPaused:false}),'timeout');
+});
+
+test('a genuine 15s stall after verified silence still times out',()=>{
+ const guard=new CaptionPlaybackGuard();
+ guard.reset({now:0,live:false});
+ guard.captionProgress('spoken',0,10,1000);
+ guard.verifiedSilence(10,14,2000);
+ assert.equal(guard.tick({now:16999,time:10,limit:14,ready:true,userPaused:false}),'none');
+ assert.equal(guard.tick({now:17000,time:10,limit:14,ready:true,userPaused:false}),'timeout');
+});
