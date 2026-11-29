@@ -1,0 +1,648 @@
+{
+  "source": {
+    "recording": "/media/wbb/KEKE/LiscaAcceptance/caption-rd-20261129/zh-local-managed15/zh-local-managed15.recording.json",
+    "recordingSha256": "0ed7c51bb858cdc6ce5155273df026302230ae739444038cc5e2022376c2187f",
+    "seq": 21340,
+    "sentenceId": 77,
+    "revision": 5,
+    "recordedMs": 1518029,
+    "text": "学生聚集聊天，突然出现骚动，一名国三少年涉嫌",
+    "wireWords": [
+      [
+        1514.76,
+        1515.16,
+        "学生"
+      ],
+      [
+        1515.16,
+        1515.44,
+        "聚集"
+      ],
+      [
+        1515.44,
+        1515.72,
+        "聊"
+      ],
+      [
+        1515.72,
+        1515.78,
+        "天"
+      ],
+      [
+        1515.84,
+        1516.24,
+        "突然"
+      ],
+      [
+        1516.24,
+        1516.6,
+        "出现"
+      ],
+      [
+        1516.6,
+        1516.72,
+        "骚"
+      ],
+      [
+        1516.72,
+        1516.92,
+        "动"
+      ],
+      [
+        1516.96,
+        1517.28,
+        "一名"
+      ],
+      [
+        1517.28,
+        1517.48,
+        "国"
+      ],
+      [
+        1517.48,
+        1517.68,
+        "三"
+      ],
+      [
+        1517.68,
+        1518.12,
+        "少年"
+      ],
+      [
+        1518.12,
+        1518.52,
+        "涉嫌"
+      ]
+    ],
+    "alignedWords": [
+      {
+        "beg": 1514.76,
+        "end": 1515.16,
+        "start": 0,
+        "rawStart": 0,
+        "rawEnd": 2
+      },
+      {
+        "beg": 1515.16,
+        "end": 1515.44,
+        "start": 2,
+        "rawStart": 2,
+        "rawEnd": 4
+      },
+      {
+        "beg": 1515.44,
+        "end": 1515.72,
+        "start": 4,
+        "rawStart": 4,
+        "rawEnd": 5
+      },
+      {
+        "beg": 1515.72,
+        "end": 1515.78,
+        "start": 5,
+        "rawStart": 5,
+        "rawEnd": 7
+      },
+      {
+        "beg": 1515.84,
+        "end": 1516.24,
+        "start": 6,
+        "rawStart": 7,
+        "rawEnd": 9
+      },
+      {
+        "beg": 1516.24,
+        "end": 1516.6,
+        "start": 8,
+        "rawStart": 9,
+        "rawEnd": 11
+      },
+      {
+        "beg": 1516.6,
+        "end": 1516.72,
+        "start": 10,
+        "rawStart": 11,
+        "rawEnd": 12
+      },
+      {
+        "beg": 1516.72,
+        "end": 1516.92,
+        "start": 11,
+        "rawStart": 12,
+        "rawEnd": 14
+      },
+      {
+        "beg": 1516.96,
+        "end": 1517.28,
+        "start": 12,
+        "rawStart": 14,
+        "rawEnd": 16
+      },
+      {
+        "beg": 1517.28,
+        "end": 1517.48,
+        "start": 14,
+        "rawStart": 16,
+        "rawEnd": 17
+      },
+      {
+        "beg": 1517.48,
+        "end": 1517.68,
+        "start": 15,
+        "rawStart": 17,
+        "rawEnd": 18
+      },
+      {
+        "beg": 1517.68,
+        "end": 1518.12,
+        "start": 16,
+        "rawStart": 18,
+        "rawEnd": 20
+      },
+      {
+        "beg": 1518.12,
+        "end": 1518.52,
+        "start": 18,
+        "rawStart": 20,
+        "rawEnd": 22
+      }
+    ]
+  },
+  "measureModel": "node Canvas substitute in caption_layout.test.cjs: Han=fontSize, other=0.55*fontSize, plus letterSpacing between code points",
+  "timed": [
+    {
+      "id": "narrow-76",
+      "font": "normal 600 30px Arial, sans-serif",
+      "letterSpacing": 0,
+      "maxWidth": 76,
+      "maxLines": 2,
+      "baselineNativeMeasureTextCalls": 127,
+      "pages": [
+        {
+          "beg": 1514.76,
+          "end": 1515.44,
+          "text": "学生\n聚集",
+          "weight": 120
+        },
+        {
+          "beg": 1515.44,
+          "end": 1515.78,
+          "text": "聊天\n，",
+          "weight": 90
+        },
+        {
+          "beg": 1515.84,
+          "end": 1516.6,
+          "text": "突然\n出现",
+          "weight": 120
+        },
+        {
+          "beg": 1516.6,
+          "end": 1516.92,
+          "text": "骚动\n，",
+          "weight": 90
+        },
+        {
+          "beg": 1516.96,
+          "end": 1517.68,
+          "text": "一名\n国三",
+          "weight": 120
+        },
+        {
+          "beg": 1517.68,
+          "end": 1518.52,
+          "text": "少年\n涉嫌",
+          "weight": 120
+        }
+      ]
+    },
+    {
+      "id": "medium-140",
+      "font": "normal 600 30px Arial, sans-serif",
+      "letterSpacing": 0,
+      "maxWidth": 140,
+      "maxLines": 2,
+      "baselineNativeMeasureTextCalls": 210,
+      "pages": [
+        {
+          "beg": 1514.76,
+          "end": 1515.78,
+          "text": "学生聚集\n聊天，",
+          "weight": 210
+        },
+        {
+          "beg": 1515.84,
+          "end": 1516.92,
+          "text": "突然出现\n骚动，",
+          "weight": 210
+        },
+        {
+          "beg": 1516.96,
+          "end": 1518.52,
+          "text": "一名国三\n少年涉嫌",
+          "weight": 240
+        }
+      ]
+    },
+    {
+      "id": "large-64-spacing-2",
+      "font": "normal 600 64px \"Arial Black\", sans-serif",
+      "letterSpacing": 2,
+      "maxWidth": 220,
+      "maxLines": 2,
+      "baselineNativeMeasureTextCalls": 149,
+      "pages": [
+        {
+          "beg": 1514.76,
+          "end": 1515.44,
+          "text": "学生\n聚集",
+          "weight": 260
+        },
+        {
+          "beg": 1515.44,
+          "end": 1516.24,
+          "text": "聊天，\n突然",
+          "weight": 326
+        },
+        {
+          "beg": 1516.24,
+          "end": 1516.92,
+          "text": "出现\n骚动，",
+          "weight": 326
+        },
+        {
+          "beg": 1516.96,
+          "end": 1517.68,
+          "text": "一名\n国三",
+          "weight": 260
+        },
+        {
+          "beg": 1517.68,
+          "end": 1518.52,
+          "text": "少年\n涉嫌",
+          "weight": 260
+        }
+      ]
+    },
+    {
+      "id": "full-720",
+      "font": "normal 600 30px Arial, sans-serif",
+      "letterSpacing": 0,
+      "maxWidth": 720,
+      "maxLines": 2,
+      "baselineNativeMeasureTextCalls": 728,
+      "pages": [
+        {
+          "beg": 1514.76,
+          "end": 1518.52,
+          "text": "学生聚集聊天，突然出现骚动，一名国三少年涉嫌",
+          "weight": 660
+        }
+      ]
+    }
+  ],
+  "plain": [
+    {
+      "id": "narrow-76",
+      "font": "normal 600 30px Arial, sans-serif",
+      "letterSpacing": 0,
+      "maxWidth": 76,
+      "maxLines": 2,
+      "baselineNativeMeasureTextCalls": 58,
+      "pages": [
+        {
+          "text": "学生\n聚集",
+          "weight": 120
+        },
+        {
+          "text": "聊天\n，",
+          "weight": 90
+        },
+        {
+          "text": "突然\n出现",
+          "weight": 120
+        },
+        {
+          "text": "骚动\n，",
+          "weight": 90
+        },
+        {
+          "text": "一名\n国三",
+          "weight": 120
+        },
+        {
+          "text": "少年\n涉嫌",
+          "weight": 120
+        }
+      ]
+    },
+    {
+      "id": "medium-140",
+      "font": "normal 600 30px Arial, sans-serif",
+      "letterSpacing": 0,
+      "maxWidth": 140,
+      "maxLines": 2,
+      "baselineNativeMeasureTextCalls": 47,
+      "pages": [
+        {
+          "text": "学生聚集\n聊天，",
+          "weight": 210
+        },
+        {
+          "text": "突然出现\n骚动，",
+          "weight": 210
+        },
+        {
+          "text": "一名国三\n少年涉嫌",
+          "weight": 240
+        }
+      ]
+    }
+  ],
+  "mixed": {
+    "text": "今天达到25℃，OpenAI's GPT-4.1达到3.5kg。",
+    "spans": [
+      {
+        "beg": 0,
+        "end": 1,
+        "rawStart": 0,
+        "rawEnd": 1
+      },
+      {
+        "beg": 1,
+        "end": 2,
+        "rawStart": 1,
+        "rawEnd": 2
+      },
+      {
+        "beg": 2,
+        "end": 3,
+        "rawStart": 2,
+        "rawEnd": 3
+      },
+      {
+        "beg": 3,
+        "end": 4,
+        "rawStart": 3,
+        "rawEnd": 4
+      },
+      {
+        "beg": 4,
+        "end": 5,
+        "rawStart": 4,
+        "rawEnd": 5
+      },
+      {
+        "beg": 5,
+        "end": 6,
+        "rawStart": 5,
+        "rawEnd": 6
+      },
+      {
+        "beg": 6,
+        "end": 7,
+        "rawStart": 6,
+        "rawEnd": 7
+      },
+      {
+        "beg": 7,
+        "end": 8,
+        "rawStart": 7,
+        "rawEnd": 8
+      },
+      {
+        "beg": 8,
+        "end": 9,
+        "rawStart": 8,
+        "rawEnd": 9
+      },
+      {
+        "beg": 9,
+        "end": 10,
+        "rawStart": 9,
+        "rawEnd": 10
+      },
+      {
+        "beg": 10,
+        "end": 11,
+        "rawStart": 10,
+        "rawEnd": 11
+      },
+      {
+        "beg": 11,
+        "end": 12,
+        "rawStart": 11,
+        "rawEnd": 12
+      },
+      {
+        "beg": 12,
+        "end": 13,
+        "rawStart": 12,
+        "rawEnd": 13
+      },
+      {
+        "beg": 13,
+        "end": 14,
+        "rawStart": 13,
+        "rawEnd": 14
+      },
+      {
+        "beg": 14,
+        "end": 15,
+        "rawStart": 14,
+        "rawEnd": 15
+      },
+      {
+        "beg": 15,
+        "end": 16,
+        "rawStart": 15,
+        "rawEnd": 16
+      },
+      {
+        "beg": 16,
+        "end": 17,
+        "rawStart": 16,
+        "rawEnd": 17
+      },
+      {
+        "beg": 17,
+        "end": 18,
+        "rawStart": 17,
+        "rawEnd": 18
+      },
+      {
+        "beg": 18,
+        "end": 19,
+        "rawStart": 18,
+        "rawEnd": 19
+      },
+      {
+        "beg": 19,
+        "end": 20,
+        "rawStart": 19,
+        "rawEnd": 20
+      },
+      {
+        "beg": 20,
+        "end": 21,
+        "rawStart": 20,
+        "rawEnd": 21
+      },
+      {
+        "beg": 21,
+        "end": 22,
+        "rawStart": 21,
+        "rawEnd": 22
+      },
+      {
+        "beg": 22,
+        "end": 23,
+        "rawStart": 22,
+        "rawEnd": 23
+      },
+      {
+        "beg": 23,
+        "end": 24,
+        "rawStart": 23,
+        "rawEnd": 24
+      },
+      {
+        "beg": 24,
+        "end": 25,
+        "rawStart": 24,
+        "rawEnd": 25
+      },
+      {
+        "beg": 25,
+        "end": 26,
+        "rawStart": 25,
+        "rawEnd": 26
+      },
+      {
+        "beg": 26,
+        "end": 27,
+        "rawStart": 26,
+        "rawEnd": 27
+      },
+      {
+        "beg": 27,
+        "end": 28,
+        "rawStart": 27,
+        "rawEnd": 28
+      },
+      {
+        "beg": 28,
+        "end": 29,
+        "rawStart": 28,
+        "rawEnd": 29
+      },
+      {
+        "beg": 29,
+        "end": 30,
+        "rawStart": 29,
+        "rawEnd": 30
+      },
+      {
+        "beg": 30,
+        "end": 31,
+        "rawStart": 30,
+        "rawEnd": 31
+      },
+      {
+        "beg": 31,
+        "end": 32,
+        "rawStart": 31,
+        "rawEnd": 32
+      }
+    ],
+    "font": "normal 600 30px Arial, sans-serif",
+    "letterSpacing": 1.5,
+    "maxWidth": 60,
+    "maxLines": 2,
+    "baselineNativeMeasureTextCalls": 151,
+    "pages": [
+      {
+        "beg": 0,
+        "end": 2,
+        "text": "今\n天",
+        "weight": 60
+      },
+      {
+        "beg": 2,
+        "end": 4,
+        "text": "达\n到",
+        "weight": 60
+      },
+      {
+        "beg": 4,
+        "end": 7,
+        "text": "25\n℃",
+        "weight": 64.5,
+        "splitUnit": true,
+        "timing": "estimated"
+      },
+      {
+        "beg": 7,
+        "end": 8,
+        "text": "，",
+        "weight": 30,
+        "splitUnit": true,
+        "timing": "estimated"
+      },
+      {
+        "beg": 8,
+        "end": 14,
+        "text": "Ope\nnAI",
+        "weight": 105,
+        "splitUnit": true,
+        "timing": "estimated"
+      },
+      {
+        "beg": 14,
+        "end": 16,
+        "text": "'s",
+        "weight": 34.5,
+        "splitUnit": true,
+        "timing": "estimated"
+      },
+      {
+        "beg": 17,
+        "end": 23,
+        "text": "GPT\n-4.",
+        "weight": 105,
+        "splitUnit": true,
+        "timing": "estimated"
+      },
+      {
+        "beg": 23,
+        "end": 24,
+        "text": "1",
+        "weight": 16.5,
+        "splitUnit": true,
+        "timing": "estimated"
+      },
+      {
+        "beg": 24,
+        "end": 26,
+        "text": "达\n到",
+        "weight": 60
+      },
+      {
+        "beg": 26,
+        "end": 31,
+        "text": "3.5\nkg",
+        "weight": 87,
+        "splitUnit": true,
+        "timing": "estimated"
+      },
+      {
+        "beg": 31,
+        "end": 32,
+        "text": "。",
+        "weight": 30,
+        "splitUnit": true,
+        "timing": "estimated"
+      }
+    ]
+  }
+}
