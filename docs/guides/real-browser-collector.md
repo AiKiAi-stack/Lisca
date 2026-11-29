@@ -62,6 +62,32 @@ retain the recognition end event, `video_eof_observed`, and
 have capped playback observation; use the actual sampled media range when
 assessing its tail. Errors and cancellation keep their existing stop rules.
 
+For continuous full-viewport evidence, add `--capture-readability-video`. It is off
+by default, records the actual 1280x800 page viewport at Playwright's default
+25 fps, and saves `<label>.readability.webm` after explicitly closing that page's
+context. An existing `<label>.readability.webm` is refused before the browser
+starts; the original file is kept, the run fails with
+`readability_video_target_exists`, and no session POST is made. Playwright also
+leaves its working recording under `<label>.readability-frames/`; delete that
+directory after verifying the saved file. It does not require the audio or clock
+checks of `--capture-playback-evidence`, and its frames do not decide the
+`readability` metric: review them separately. A failed save or a missing/empty
+file fails the run. The report's `readability_video` entry records the file path,
+size, SHA-256, viewport, candidate revision/worktree state, and the observed input
+identity. It also records same-host monotonic brackets around page creation and
+DOM sampler start, but does not confirm the WebM PTS zero: frame-to-DOM mapping
+stays `unknown` and must be checked from visible transitions, not assumed from
+Playwright defaults. The video is raw page pixels and, unlike checkpoint
+screenshots, is not masked, so it can show the visible source URL; keep it local
+and review it before publishing. Use `ffprobe` for duration and actual frame rate.
+
+For a bounded real trial, add `--max-session-posts <positive integer>` (default
+unlimited). A recognition session POST beyond the limit is refused before
+forwarding; reports record the forwarded `session_post_start_count`, the
+`session_post_rejected_count`, and `max_session_posts`, and the run fails with
+`session_post_limit_exceeded`. Refused attempts are not provider calls. A real
+trial that expects exactly one session can pass `--max-session-posts 1`.
+
 The artifact explicitly leaves acoustic synchronization and whether a human
 heard the source unassessed. Accuracy is marked tested only when a completed
 recording was scored against the supplied reference. Checkpoints use cached

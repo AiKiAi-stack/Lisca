@@ -7,6 +7,8 @@ sources stop at ``--seconds`` and are recorded as cancelled by that cap.
 within the same cap, while retaining every error and a failed run status.
 ``--observe-completed-playback`` keeps remote playback observation after normal
 recognition completion until media EOF or the same observation cap.
+``--capture-readability-video`` records the actual 1280x800 viewport as WebM for
+later readability review; it is off by default.
 """
 import argparse
 from datetime import datetime, timezone
@@ -65,6 +67,8 @@ PROVIDER_KEY_PATTERN = re.compile(r"(?i)\bsk-[a-z0-9_-]{16,}\b")
 RECOVERY_BACKOFF_GRACE_SECONDS = 2.5
 CAPTURE_CLOCK_MAX_ESTIMATED_UNCERTAINTY_MS = 50
 CAPTURE_CLOCK_MAX_ORIGIN_DRIFT_MS = 50
+CAPTURE_VIEWPORT = {"width": 1280, "height": 800}
+READABILITY_VIDEO_FPS = 25
 CAPTURE_CLOCK_READ = r"""() => {
   const started = window.__realAcceptanceSampler?.started;
   return {now: performance.now(), started: Number.isFinite(started) ? started : null};
@@ -641,6 +645,8 @@ def collect(args):
     events, errors, samples, checkpoints, page_errors = [], [], [], [], []
     diagnostics, websocket_errors, session_post_failures = [], [], []
     posts = {"count": 0, "started": None}
+    max_session_posts = getattr(args, "max_session_posts", None)
+    session_limits = {"allowed": 0, "rejected": 0}
     session_post_statuses = []
     delete_responses = []
     connection_generation = {"latest": 0}
@@ -659,6 +665,7 @@ def collect(args):
     start_clicked = False
     sync_capture = bool(getattr(args, "capture_acoustic_sync", False))
     playback_evidence = bool(getattr(args, "capture_playback_evidence", False))
+    readability_video = bool(getattr(args, "capture_readability_video", False))
     capture_enabled = sync_capture or playback_evidence
     acoustic_capture = ({"mode": "browser_web_audio_media_element", "audio": None,
                          "screenshots": [], "screenshot_transition_count": 0}
@@ -671,8 +678,28 @@ def collect(args):
             "clock_calibration": None,
         })
     screenshot_state = {"value": ("", False), "index": 1}
-    candidate_revision, candidate_dirty = (_candidate_identity()
-                                           if capture_enabled else (None, None))
+    candidate_revision, candidate_dirty = (
+        _candidate_identity() if capture_enabled or readability_video else (None, None))
+    readability_video_path = (Path(output_dir).expanduser() / f"{args.label}.readability.webm"
+                              if readability_video else None)
+    readability_video_dir = (Path(output_dir).expanduser()
+                             / f"{args.label}.readability-frames"
+                             if readability_video else None)
+    readability_capture = ({
+        "status": "requested",
+        "path": str(readability_video_path),
+        "viewport": dict(CAPTURE_VIEWPORT),
+        "candidate_revision": candidate_revision,
+        "candidate_worktree_dirty": candidate_dirty,
+        "clock_relation": {
+            "status": "unknown",
+            "video_pts_zero_confirmed": False,
+            "reason": "video/DOM clock relation was not bracketed",
+        },
+    } if readability_video else None)
+    video_clock = ({"page_context_created_monotonic_ns": None,
+                    "dom_sampler_start_monotonic_ns": None}
+                   if readability_capture is not None else None)
     next_progress_at = 0.0
     progress_path = Path(output_dir).expanduser() / f"{args.label}.progress.json"
 
@@ -696,6 +723,7 @@ def collect(args):
             "label": args.label, "running": True,
             "elapsed_seconds": round(now - started, 3),
             "session_post_start_count": posts["count"],
+            "session_post_rejected_count": session_limits["rejected"],
             "sample_count": len(samples),
             "media_time": latest.get("media_time"),
             "paused": latest.get("paused"), "buffering": latest.get("buffering"),
@@ -771,7 +799,17 @@ def collect(args):
 
     def count_session_post(route):
         if route.request.method.upper() == "POST":
+            if max_session_posts is not None and posts["count"] >= max_session_posts:
+                session_limits["rejected"] += 1
+                if not any(error.get("type") == "session_post_limit_exceeded"
+                           for error in errors):
+                    errors.append({"type": "session_post_limit_exceeded",
+                                   "limit": max_session_posts})
+                # Refuse before the request reaches the recognition provider.
+                route.abort()
+                return
             posts["count"] += 1
+            session_limits["allowed"] += 1
             posts["started"] = posts["started"] or time.monotonic()
         route.continue_()
 
@@ -867,6 +905,30 @@ def collect(args):
             stop_state["delete_status"] = delete_responses[-1]
         return True
 
+    def capture_readability_video():
+        video = page.video if page is not None else None
+        if video is None:
+            readability_capture.update({"status": "failed",
+                                        "reason": "page has no video recorder"})
+            capture_error("readability_video_unavailable")
+            return
+        try:
+            # The saved WebM is finalized only after this page's context closes.
+            page.context.close()
+            video.save_as(str(readability_video_path))
+            if (not readability_video_path.is_file()
+                    or readability_video_path.stat().st_size <= 0):
+                raise RuntimeError("saved readability video is missing or empty")
+            readability_capture.update({
+                "status": "captured",
+                "size_bytes": readability_video_path.stat().st_size,
+                "sha256": sha256_file(readability_video_path),
+            })
+        except Exception as exc:
+            readability_capture.update({"status": "failed",
+                                        "reason": sanitize_text(str(exc))})
+            capture_error("readability_video_unavailable")
+
     def close_browser():
         if page is not None:
             if not stop_state["requested"]:
@@ -905,15 +967,37 @@ def collect(args):
                 except Exception:
                     acoustic_capture["audio"] = {"status": "capture_failed"}
                     capture_error("playback_audio_capture_unavailable")
+            if readability_capture is not None:
+                capture_readability_video()
         if browser is not None:
             browser.close()
+
+    if readability_capture is not None and readability_video_path.exists():
+        # Refuse before the browser or any recognition session starts; keep the old file.
+        readability_capture.update({
+            "status": "failed",
+            "reason": "readability video target already exists; refusing to overwrite",
+        })
+        errors.append({"type": "readability_video_target_exists"})
 
     try:
         if not errors:
             with sync_playwright() as playwright:
                 try:
                     browser = launch_browser(playwright)
-                    page = browser.new_page(viewport={"width": 1280, "height": 800})
+                    page_options = {"viewport": dict(CAPTURE_VIEWPORT)}
+                    if readability_capture is not None:
+                        readability_video_dir.mkdir(parents=True, exist_ok=True)
+                        page_options.update({
+                            "record_video_dir": str(readability_video_dir),
+                            "record_video_size": dict(CAPTURE_VIEWPORT),
+                        })
+                    video_create_before = (time.monotonic_ns()
+                                           if readability_capture is not None else None)
+                    page = browser.new_page(**page_options)
+                    if readability_capture is not None:
+                        video_clock["page_context_created_monotonic_ns"] = [
+                            video_create_before, time.monotonic_ns()]
                     page.set_default_timeout(10_000)
                     page.route("**/api/cloud/sessions", count_session_post)
                     page.on("response", observe_response)
@@ -925,8 +1009,26 @@ def collect(args):
                     page.locator("#url").fill(args.media)
                     started_at = datetime.now(timezone.utc).isoformat()
                     started = time.monotonic()
+                    video_sampler_before = (time.monotonic_ns()
+                                            if readability_capture is not None else None)
                     page.evaluate(SAMPLER_START)
                     sampler_started = True
+                    if readability_capture is not None:
+                        sampler_bracket = [video_sampler_before, time.monotonic_ns()]
+                        created_bracket = video_clock["page_context_created_monotonic_ns"]
+                        video_clock["dom_sampler_start_monotonic_ns"] = sampler_bracket
+                        readability_capture["clock_relation"] = {
+                            "status": "unknown",
+                            "video_pts_zero_confirmed": False,
+                            "reason": "WebM PTS zero is set inside page creation and shares "
+                                      "no clock with the DOM sampler",
+                            "page_context_created_monotonic_ns": created_bracket,
+                            "dom_sampler_start_monotonic_ns": sampler_bracket,
+                            "dom_sampler_start_after_context_creation_ms": {
+                                "min": round((sampler_bracket[0] - created_bracket[1]) / 1e6, 3),
+                                "max": round((sampler_bracket[1] - created_bracket[0]) / 1e6, 3),
+                            },
+                        }
                     if playback_evidence:
                         acoustic_capture["clock_calibration"] = _calibrate_capture_clock(
                             page, None, "start")
@@ -959,6 +1061,8 @@ def collect(args):
                     while preflight_ok:
                         drain()
                         write_progress()
+                        if session_limits["rejected"]:
+                            break
                         if acoustic_capture is not None:
                             capture_status = page.evaluate("() => window.__acousticCapture?.status()")
                             if capture_status == "clock_error":
@@ -1073,6 +1177,10 @@ def collect(args):
                     close_browser()
     except Exception as exc:
         errors.append({"type": "collector_error", "message": sanitize_text(str(exc))})
+    if readability_capture is not None and readability_capture.get("status") == "requested":
+        readability_capture.update({"status": "failed",
+                                    "reason": "video capture did not complete"})
+        capture_error("readability_video_unavailable")
     if (playback_evidence
             and (acoustic_capture.get("clock_calibration") or {}).get("status") != "calibrated"):
         capture_error("playback_capture_clock_unknown")
@@ -1111,7 +1219,10 @@ def collect(args):
         item.get("within_sampling_tolerance") is False for item in checkpoints)
     metadata = {"language": args.language, "media_kind": "remote_stream" if remote else "local_file",
                 "sample_interval_ms": 50, "sampling_tolerance_seconds": 0.1,
-                "session_post_start_count": posts["count"], "video_eof_observed": video_eof,
+                "session_post_start_count": posts["count"],
+                "session_post_rejected_count": session_limits["rejected"],
+                "max_session_posts": max_session_posts,
+                "video_eof_observed": video_eof,
                 "live_seconds_cap_reached": live_cap,
                 "observe_completed_playback": observe_completed_playback,
                 "operator_stop": stop_state.copy()}
@@ -1121,6 +1232,15 @@ def collect(args):
     recording = write_browser_recording(media_path, recording_path, events, status, signal, reason,
                                         errors, started_at, started, metadata, source_before)
     errors = recording.get("errors", errors)
+    if readability_capture is not None:
+        readability_capture["input"] = {
+            "source_kind": recording.get("source_kind"),
+            "value": recording.get("input"),
+            "sha256": recording.get("input_sha256"),
+            "identity_before": recording.get("input_identity_before"),
+            "identity_after": recording.get("input_identity_after"),
+            "unchanged": recording.get("input_unchanged"),
+        }
     metrics = build_metric_evidence(
         browser_observed=sampler_started,
         sampling_valid=not measurement_invalid,
@@ -1166,7 +1286,10 @@ def collect(args):
         "source_verified": score_result.get("source_verified") if score_result else None,
         "source_verified_from": "score_original_acceptance.score" if score_result else None,
         "score_path": str(score_path) if score_result else None,
-        "session_post_start_count": posts["count"], "operator_stop": stop_state.copy(),
+        "session_post_start_count": posts["count"],
+        "session_post_rejected_count": session_limits["rejected"],
+        "max_session_posts": max_session_posts,
+        "operator_stop": stop_state.copy(),
         "session_delete_statuses": delete_responses.copy(),
         "session_post_starts_during_completed_seek": checkpoint_post_delta,
         "video_eof_observed": video_eof, "live_seconds_cap_reached": live_cap,
@@ -1199,6 +1322,10 @@ def collect(args):
             report["playback_evidence"]["physical_output_latency"] = "unknown"
             report["playback_evidence"]["candidate_revision"] = candidate_revision
             report["playback_evidence"]["candidate_worktree_dirty"] = candidate_dirty
+    if readability_capture is not None:
+        report["readability_video"] = _safe_value(readability_capture)
+        report["readability_video"]["actual_fps_verified"] = False
+        report["readability_video"]["playwright_default_fps"] = READABILITY_VIDEO_FPS
     _write_json(report_path, report)
     _write_json(progress_path, {
         "label": args.label, "running": False,
@@ -1237,8 +1364,12 @@ def parse_args(argv=None):
                                help="Capture fixed-reference browser audio and caption pixels")
     capture_group.add_argument("--capture-playback-evidence", action="store_true",
                                help="Capture unscored long-playback audio/pixels; clock requires <=50 ms estimated uncertainty and start/end drift")
+    parser.add_argument("--capture-readability-video", action="store_true",
+                        help="Record the actual 1280x800 page viewport as WebM for later readability review")
     parser.add_argument("--checkpoints", type=parse_checkpoints, default=[],
                         help="Optional comma-separated local seek checkpoints, such as 5.1,23.8")
+    parser.add_argument("--max-session-posts", type=int, default=None,
+                        help="Refuse recognition session POSTs after this positive count; default unlimited")
     parser.add_argument("--stop-file", type=Path,
                         help="Cancel only this observation if the file appears; preserve its report")
     args = parser.parse_args(argv)
@@ -1258,6 +1389,8 @@ def parse_args(argv=None):
         parser.error("--seconds must be a finite positive duration")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a finite positive duration")
+    if args.max_session_posts is not None and args.max_session_posts <= 0:
+        parser.error("--max-session-posts must be a positive integer")
     if args.reference and not args.language:
         parser.error("--language is required with --reference")
     if args.capture_acoustic_sync and args.media.startswith(("http://", "https://")):
